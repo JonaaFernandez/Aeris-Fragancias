@@ -1,0 +1,9 @@
+INSTRUCCIONES RÁPIDAS - AERIS FRAGANCIAS
+
+1. Descomprimí este archivo ZIP.
+2. Dentro de la carpeta "aeris-fragancias", creá una carpeta llamada "img".
+3. Adentro de "img" meté:
+   - Tu logo renombrado como: logo.jpeg
+   - Las carpetas descomprimidas de tus perfumes: "Dorgeval Hombre" y "Dorgeval Mujer"
+   - Las 3 fotos del carrusel renombradas como: banner1.jpg, banner2.jpg y banner3.jpg
+4. Hacé doble clic en index.html para abrir el sitio en tu navegador.
