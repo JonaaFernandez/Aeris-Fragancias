@@ -10,6 +10,16 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <!-- CANVAS NIEVE Y BOTÓN -->
+  <canvas id="snow-canvas"></canvas>
+  <button id="btn-toggle-snow" class="btn-snow-toggle" type="button">
+    <i class="bi bi-snow2 me-1"></i> Pausar nieve
+  </button>
+
+  <!-- CINTA SUPERIOR NAVIDEÑA -->
+  <div class="top-xmas-banner text-center py-2 px-3">
+    🎄 <strong>Especial Navidad en Aeris Fragancias:</strong> Encontrá el regalo perfecto con entrega inmediata ✨
+  </div>
 
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-aeris sticky-top py-3">
@@ -23,21 +33,23 @@
       </button>
       <div class="collapse navbar-collapse" id="menuPrincipal">
         <ul class="navbar-nav ms-auto gap-lg-3 text-center mt-3 mt-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link " href="index.html">Inicio</a></li>
           <li class="nav-item"><a class="nav-link active" href="hombre.html">Hombre</a></li>
-          <li class="nav-item"><a class="nav-link" href="mujer.html">Mujer</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link " href="mujer.html">Mujer</a></li>
+          <li class="nav-item"><a class="nav-link " href="contacto.html">Contacto</a></li>
         </ul>
       </div>
     </div>
   </nav>
+  <!-- GUIRNALDA DE LUCES -->
+  <div id="luces-navidad" class="xmas-lights"></div>
 
   <!-- CATÁLOGO HOMBRE -->
   <main class="container my-5">
     <div class="row align-items-center mb-4 g-3">
       <div class="col-md-7">
-        <h1 class="display-5 mb-1">Fragancias Masculinas</h1>
-        <p class="mb-0" style="color: var(--aeris-muted);">Elegí tu esencia y consultá disponibilidad directo por WhatsApp.</p>
+        <h1 class="display-5 mb-1">🎄 Fragancias Masculinas</h1>
+        <p class="mb-0" style="color: var(--aeris-muted);">Elegí tu esencia o el regalo ideal y consultá disponibilidad directo por WhatsApp.</p>
       </div>
       <div class="col-md-5">
         <input type="text" id="buscador" class="form-control form-control-lg buscador-aeris" placeholder="Buscar perfume por nombre...">
@@ -52,8 +64,8 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-6 mb-3 mb-md-0">
-          <h5 class="mb-1" style="color: var(--aeris-gold);">AERIS FRAGANCIAS</h5>
-          <small style="color: var(--aeris-muted);">Emprendimiento familiar dedicado a acercarte las mejores esencias.</small>
+          <h5 class="mb-1" style="color: var(--aeris-gold);">🎄 AERIS FRAGANCIAS</h5>
+          <small style="color: var(--aeris-muted);">Emprendimiento familiar dedicado a acercarte las mejores esencias estas fiestas.</small>
         </div>
         <div class="col-md-6 text-md-end">
           <a href="https://wa.me/5492494246373" target="_blank" class="btn btn-aeris btn-sm">

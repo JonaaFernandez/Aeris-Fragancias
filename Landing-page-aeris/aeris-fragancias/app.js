@@ -194,7 +194,7 @@ function renderizarCatalogo(listaArchivos, carpeta, idContenedor) {
           <div class="card-body d-flex flex-column justify-content-between text-center">
             <h5 class="card-title fs-6 mb-3" style="color: var(--aeris-text);">${titulo}</h5>
             <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
-              <i class="bi bi-whatsapp me-1"></i> Comprar
+              <i class="bi bi-whatsapp me-1"></i> Consultar
             </a>
           </div>
         </div>
@@ -205,8 +205,93 @@ function renderizarCatalogo(listaArchivos, carpeta, idContenedor) {
   contenedor.innerHTML = html;
 }
 
+// Genera guirnalda de luces navideñas debajo del navbar
+function iniciarLucesNavidenas() {
+  const contenedorLuces = document.getElementById("luces-navidad");
+  if (!contenedorLuces) return;
+  const cantidad = window.innerWidth < 768 ? 16 : 34;
+  let html = "";
+  for (let i = 0; i < cantidad; i++) {
+    html += `<span class="xmas-bulb"></span>`;
+  }
+  contenedorLuces.innerHTML = html;
+}
+
+// Animación suave de nieve blanca y dorada
+function iniciarNieve() {
+  const canvas = document.getElementById("snow-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+  let nieveActiva = true;
+
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const copos = [];
+  const totalCopos = window.innerWidth < 768 ? 35 : 65;
+
+  for (let i = 0; i < totalCopos; i++) {
+    copos.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.6 + 1,
+      d: Math.random() * totalCopos,
+      velY: Math.random() * 0.8 + 0.35,
+      velX: Math.random() * 0.4 - 0.2,
+      dorado: Math.random() > 0.72
+    });
+  }
+
+  let angulo = 0;
+  function animar() {
+    ctx.clearRect(0, 0, width, height);
+    if (nieveActiva) {
+      angulo += 0.008;
+      for (let i = 0; i < copos.length; i++) {
+        const c = copos[i];
+        ctx.beginPath();
+        ctx.fillStyle = c.dorado
+          ? "rgba(235, 211, 158, 0.55)"
+          : "rgba(255, 255, 255, 0.45)";
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, true);
+        ctx.fill();
+
+        c.y += c.velY;
+        c.x += Math.sin(angulo + c.d) * 0.35 + c.velX;
+
+        if (c.y > height) {
+          c.y = -5;
+          c.x = Math.random() * width;
+        }
+        if (c.x > width) c.x = 0;
+        if (c.x < 0) c.x = width;
+      }
+    }
+    requestAnimationFrame(animar);
+  }
+  animar();
+
+  const btnToggle = document.getElementById("btn-toggle-snow");
+  if (btnToggle) {
+    btnToggle.addEventListener("click", () => {
+      nieveActiva = !nieveActiva;
+      btnToggle.innerHTML = nieveActiva
+        ? `<i class="bi bi-snow2 me-1"></i> Pausar nieve`
+        : `<i class="bi bi-snow2 me-1"></i> Activar nieve`;
+    });
+  }
+}
+
 // Inicialización según la página abierta
 document.addEventListener("DOMContentLoaded", () => {
+  iniciarLucesNavidenas();
+  iniciarNieve();
+
   // 1. Página Inicio (Destacados: 2 de hombre y 2 de mujer)
   if (document.getElementById("contenedor-destacados")) {
     const destacados = [
@@ -220,16 +305,17 @@ document.addEventListener("DOMContentLoaded", () => {
     destacados.forEach((item) => {
       const titulo = limpiarNombre(item.archivo);
       const rutaImagen = `img/${item.carpeta}/${encodeURIComponent(item.archivo)}`;
-      const linkWsp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(`Hola Aeris Fragancias! Me interesa consultar por el perfume: ${titulo}`)}`;
+      const linkWsp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(`Hola Aeris Fragancias! Me interesa consultar por el perfume para regalo: ${titulo}`)}`;
 
       cont.innerHTML += `
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card card-perfume h-100">
+            <span class="badge-regalo">🎁 Ideal Regalo</span>
             <img src="${rutaImagen}" class="card-img-top" alt="${titulo}">
             <div class="card-body d-flex flex-column justify-content-between text-center">
               <h5 class="card-title fs-6 mb-3" style="color: var(--aeris-text);">${titulo}</h5>
               <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
-                <i class="bi bi-whatsapp me-1"></i> Comprar
+                <i class="bi bi-whatsapp me-1"></i> Consultar
               </a>
             </div>
           </div>
