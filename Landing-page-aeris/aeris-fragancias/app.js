@@ -251,13 +251,6 @@ const perfumesMujer = [
     "notas": "Grosellas negras, pera, iris, jazmín, praliné y vainilla."
   },
   {
-    "archivo": "Blooming Butterfly X 90Ml (2).jpg",
-    "nombre": "Blooming Butterfly X 90Ml",
-    "inspiracion": "La Bomba - Carolina Herrera",
-    "familia": "🌸 Floral • 🍓 Frutal",
-    "notas": "Flores frescas, frutas suaves y almizcle."
-  },
-  {
     "archivo": "Blooming Butterfly X 90Ml.jpg",
     "nombre": "Blooming Butterfly X 90Ml",
     "inspiracion": "La Bomba - Carolina Herrera",
