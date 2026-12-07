@@ -286,13 +286,6 @@ const perfumesMujer = [
     "notas": "Flor de azahar, violeta, mimosa, rosa, sándalo y almizcle."
   },
   {
-    "archivo": "Life Is Bella Rose X 100Ml (2).jpg",
-    "nombre": "Life Is Bella Rose X 100Ml",
-    "inspiracion": "La Vie Est Belle En Rose - Lancôme",
-    "familia": "🌸 Floral • 🍬 Dulce",
-    "notas": "Frambuesa, rosa y pachulí."
-  },
-  {
     "archivo": "Life Is Bella Rose X 100Ml.jpg",
     "nombre": "Life Is Bella Rose X 100Ml",
     "inspiracion": "La Vie Est Belle En Rose - Lancôme",
