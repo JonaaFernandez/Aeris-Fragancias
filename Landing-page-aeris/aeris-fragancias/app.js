@@ -1,352 +1,532 @@
 const TELEFONO_WHATSAPP = "5492494246373";
 
 const perfumesHombre = [
-  "Acqua Di Ydo Men X 100Ml. - HOMBRE.jpg",
-  "Adan Le Parfum X 130Ml. - HOMBRE.jpg",
-  "Adventure X 120 Ml. - HOMBRE.jpeg",
-  "Arab - Clayton X 120Ml. - HOMBRE.jpg",
-  "Arab - Gold Oud X 100Ml - HOMBRE.png",
-  "Arab - Great Oud X 100Ml. - HOMBRE.png",
-  "Arab - Haltair X 120Ml. - HOMBRE.jpg",
-  "Arab - Sheik Bourbon X 100Ml. - HOMBRE.jpg",
-  "Arab - Sheik X 100Ml. - HOMBRE.jpg",
-  "Arab - The Nights Beast Intense X 100Ml. - HOMBRE.jpg",
-  "Black Label X 80Ml. - HOMBRE.jpg",
-  "Black Yd Aphrodisiaque Men X 100Ml. - HOMBRE.jpeg",
-  "Black Yd L'elixir X 100Ml. - HOMBRE.jpg",
-  "Black Yd X 100Ml. - HOMBRE.jpg",
-  "Celsius X 100Ml. - HOMBRE.jpg",
-  "Cologne Green X 100Ml. - HOMBRE.jpg",
-  "Cologne Orange X 100Ml..jpg",
-  "Costa Azul X 100Ml. Unisex - HOMBRE.jpg",
-  "D'orgeval Born In Roma Intense X 100Ml - HOMBRE.jpeg",
-  "D'orgeval Code Men X 100Ml. - HOMBRE.jpeg",
-  "Fckng Fashion X 100 Ml - HOMBRE.jpg",
-  "G. Millionaire Gold X 100Ml. - HOMBRE.jpeg",
-  "G. Millionaire Money X 100Ml - HOMBRE.jpg",
-  "G. Millionaire Prive X 100Ml. - HOMBRE.jpg",
-  "Gh Men X 100Ml. - HOMBRE.jpg",
-  "Gh Prive X 100Ml - HOMBRE.jpg",
-  "Good Boy 100Ml. - HOMBRE.jpg",
-  "Good Boy Cobalt 100Ml. - HOMBRE.jpeg",
-  "Good Boy Parfum X 100Ml. - HOMBRE.jpeg",
-  "Grand Victorious X 100Ml. - HOMBRE.jpeg",
-  "Horse Red Intense X 80Ml. - HOMBRE.jpg",
-  "Horse Red X 90Ml. - HOMBRE.jpg",
-  "Horse X 90Ml. - HOMBRE.jpg",
-  "Hydo X 100Ml. - HOMBRE.jpg",
-  "L'uomo Dark X 100Ml. - HOMBRE.jpg",
-  "L'uomo Elixir X 120Ml. - HOMBRE.jpg",
-  "Millionaire Luckiest X 100Ml - HOMBRE.jpg",
-  "Naxus X 100 Ml. - HOMBRE.jpg",
-  "Neroli Portobello X 100Ml. Unisex - HOMBRE.jpg",
-  "Optimus Legion X 100Ml. - HOMBRE.jpeg",
-  "Optimus Parfum X 100Ml. - HOMBRE.jpeg",
-  "Optimus X 100Ml. - HOMBRE.jpeg",
-  "Orchidee Noir X 100Ml - HOMBRE.jpg",
-  "Orixa Pour Homme X 100Ml. - HOMBRE.jpg",
-  "Oud Good X 100 Ml - HOMBRE.jpg",
-  "Parismania Absolu Pour Homme X 100Ml. - HOMBRE.jpg",
-  "Parismania Pour Homme X 100Ml - HOMBRE.jpeg",
-  "Pipe Dream Oud X 35Ml. - HOMBRE.jpg",
-  "Pipe Dream X 35Ml. - HOMBRE.jpg",
-  "Pure Herbal X 100Ml. - HOMBRE.jpg",
-  "Pure Yd X 100Ml. - HOMBRE.jpg",
-  "Shapiro X 100Ml - HOMBRE.jpg",
-  "Turin21 X 100 Ml. - HOMBRE.jpg",
-  "Victorious Aqua X 100Ml. - HOMBRE.jpg",
-  "Victorious Intense 100Ml - HOMBRE.jpg",
-  "Victorious Onyx X 100Ml. - HOMBRE.jpg",
-  "Victorious V Elixir X 100Ml. - HOMBRE.jpeg",
-  "Victorious V X 100Ml. - HOMBRE.jpg",
-  "Victorious X 100Ml. (Especial) - HOMBRE.jpg",
-  "Wildest 100Ml. - HOMBRE.jpg",
-  "Wildest Elixir 100Ml. - HOMBRE.jpg",
-  "Xavier Rouge X 100Ml. - HOMBRE.jpg",
-  "Yd 12 Skate Men X 85Ml. - HOMBRE.jpeg",
-  "Yd Ange Men X 100Ml. - HOMBRE.jpg",
-  "Yd Erba Pura X 120Ml - Extracto - HOMBRE.jpg",
-  "Yd For All X 100Ml. - HOMBRE.jpg",
-  "Yd One X 100Ml. - HOMBRE.jpg",
-  "Yd Pure Night X100Ml. - HOMBRE.jpg",
-  "Yd12 Men X 100Ml. - HOMBRE.jpg",
-  "Yd12 Vip Black Men X 110Ml. - HOMBRE.jpg",
-  "Yd12 Vip Men X 110Ml. - HOMBRE.jpg",
-  "Yd12 Vip Night Club Men X 110Ml. - HOMBRE.jpg"
+  {
+    "archivo": "Acqua Di Ydo Men X 100Ml.jpg",
+    "nombre": "Acqua Di Ydo Men X 100Ml",
+    "inspiracion": "Acqua Di Giò - Armani",
+    "familia": "🍋 Fresco • 🌊 Acuático",
+    "notas": "Bergamota, limón, notas marinas, jazmín y cedro."
+  },
+  {
+    "archivo": "Adan Le Parfum X 130Ml.jpg",
+    "nombre": "Adan Le Parfum X 130Ml",
+    "inspiracion": "Le Beau Le Parfum - Jean Paul Gaultier",
+    "familia": "🕌 Oriental • 🌳 Amaderado",
+    "notas": "Cardamomo, ámbar y maderas."
+  },
+  {
+    "archivo": "Arab - Clayton X 120Ml.jpg",
+    "nombre": "Arab - Clayton X 120Ml",
+    "inspiracion": "Layton - Parfums de Marly",
+    "familia": "🌳 Amaderado • 🍋 Fresco",
+    "notas": "Manzana, lavanda, mandarina, violeta, jazmín, vainilla, cardamomo, sándalo, pimienta y madera."
+  },
+  {
+    "archivo": "Arab - Gold Oud X 100Ml.jpg",
+    "nombre": "Arab - Gold Oud X 100Ml",
+    "inspiracion": "Amber Oud Gold Edition - Al Haramain",
+    "familia": "🕌 Oriental • 🍬 Dulce",
+    "notas": "Bergamota, melón, piña, ámbar, almizcle, vainilla y notas amaderadas."
+  },
+  {
+    "archivo": "Arab - Great Oud X 100Ml.jpg",
+    "nombre": "Arab - Great Oud X 100Ml",
+    "inspiracion": "Oud Is Great - Zimaya / Oud For Greatness - Initio",
+    "familia": "🕌 Oriental • 🌳 Amaderado",
+    "notas": "Azafrán, nuez moscada, lavanda, madera de oud, pachulí y almizcle."
+  },
+  {
+    "archivo": "Arab - Haltair X 120Ml.jpg",
+    "nombre": "Arab - Haltair X 120Ml",
+    "inspiracion": "Althaïr - Parfums de Marly",
+    "familia": "🕌 Oriental • 🍬 Dulce",
+    "notas": "Canela, cardamomo, flor de azahar, bergamota, vainilla bourbon, praliné, almizcle, madera de gaiac, haba tonka."
+  },
+  {
+    "archivo": "Arab - Sheik X 100Ml.jpg",
+    "nombre": "Arab - Sheik X 100Ml",
+    "inspiracion": "Asad - Lattafa",
+    "familia": "🕌 Oriental • 🌶️ Especiado",
+    "notas": "Pimienta negra, tabaco, piña, pachulí, café, vainilla, ámbar, madera, benjuí y ládano."
+  },
+  {
+    "archivo": "Arab - The Nights Beast Intense X 100Ml.jpg",
+    "nombre": "Arab - The Nights Beast Intense X 100Ml",
+    "inspiracion": "Club de Nuit Intense Man - Armaf",
+    "familia": "🌳 Amaderado • 🕌 Oriental",
+    "notas": "Piña, bergamota, grosellas negras, manzana, abedul, jazmín, rosa, almizcle, ámbar, pachulí y vainilla."
+  },
+  {
+    "archivo": "Black Yd L'elixir X 100Ml.jpg",
+    "nombre": "Black Yd L'elixir X 100Ml",
+    "inspiracion": "Black XS L'Excès - Paco Rabanne",
+    "familia": "🌳 Amaderado • 🌶️ Especiado",
+    "notas": "Limón de Calabria, salvia, praliné, cardamomo negro y ámbar."
+  },
+  {
+    "archivo": "G. Millionaire Gold X 100Ml.jpg",
+    "nombre": "G. Millionaire Gold X 100Ml",
+    "inspiracion": "One Million - Paco Rabanne",
+    "familia": "🌳 Amaderado • 🌶️ Especiado",
+    "notas": "Mandarina roja, canela, cuero y ámbar."
+  },
+  {
+    "archivo": "G. Millionaire Money X 100Ml.jpg",
+    "nombre": "G. Millionaire Money X 100Ml",
+    "inspiracion": "One Million Intense - Paco Rabanne",
+    "familia": "🌶️ Especiado • 🕌 Oriental",
+    "notas": "Naranja sanguina, pimienta negra, canela, sándalo y haba tonka."
+  },
+  {
+    "archivo": "G. Millionaire Prive X 100Ml.jpg",
+    "nombre": "G. Millionaire Prive X 100Ml",
+    "inspiracion": "One Million Privé - Paco Rabanne",
+    "familia": "🍬 Dulce • 🌳 Amaderado",
+    "notas": "Canela, tabaco y pachulí."
+  },
+  {
+    "archivo": "Gh Men X 100Ml.jpg",
+    "nombre": "Gh Men X 100Ml",
+    "inspiracion": "CH Men - Carolina Herrera",
+    "familia": "🌳 Amaderado • 🌶️ Especiado",
+    "notas": "Bergamota, pomelo, nuez moscada, cuero, vainilla y azúcar quemada."
+  },
+  {
+    "archivo": "Good Boy X 100Ml (2).jpg",
+    "nombre": "Good Boy X 100Ml",
+    "inspiracion": "Bad Boy - Carolina Herrera",
+    "familia": "🌶️ Especiado • 🌳 Amaderado",
+    "notas": "Pimienta, cacao y haba tonka."
+  },
+  {
+    "archivo": "Good Boy X 100Ml.jpg",
+    "nombre": "Good Boy X 100Ml",
+    "inspiracion": "Bad Boy - Carolina Herrera",
+    "familia": "🌶️ Especiado • 🌳 Amaderado",
+    "notas": "Pimienta, cacao y haba tonka."
+  },
+  {
+    "archivo": "Grand Victorious X 100Ml.jpg",
+    "nombre": "Grand Victorious X 100Ml",
+    "inspiracion": "Invictus Gold - Paco Rabanne",
+    "familia": "🌳 Amaderado • 🍋 Fresco",
+    "notas": "Pomelo, notas marinas, laurel, madera de gaiac y ámbar gris."
+  },
+  {
+    "archivo": "Naxus X 100Ml.jpg",
+    "nombre": "Naxus X 100Ml",
+    "inspiracion": "Naxos - Xerjoff",
+    "familia": "🌳 Amaderado • 🍋 Fresco",
+    "notas": "Pomelo, vetiver y cedro."
+  },
+  {
+    "archivo": "Optimus X 100Ml.jpg",
+    "nombre": "Optimus X 100Ml",
+    "inspiracion": "Phantom - Paco Rabanne",
+    "familia": "🍋 Fresco • 🌿 Aromático",
+    "notas": "Cítricos, lavanda y vetiver."
+  },
+  {
+    "archivo": "Orchidee Noir X 100Ml.jpg",
+    "nombre": "Orchidee Noir X 100Ml",
+    "inspiracion": "Black Orchid - Tom Ford",
+    "familia": "🕌 Oriental • 🌸 Floral",
+    "notas": "Orquídea negra, vainilla y chocolate."
+  },
+  {
+    "archivo": "Parismania Pour Homme X 100Ml.jpg",
+    "nombre": "Parismania Pour Homme X 100Ml",
+    "inspiracion": "Scandal Pour Homme - Jean Paul Gaultier",
+    "familia": "🕌 Oriental • 🌳 Amaderado",
+    "notas": "Mandarina, esclarea, caramelo, haba tonka y vetiver."
+  },
+  {
+    "archivo": "Pure Yd X 100Ml.jpg",
+    "nombre": "Pure Yd X 100Ml",
+    "inspiracion": "Pure XS - Paco Rabanne",
+    "familia": "🌶️ Especiado • 🍬 Dulce",
+    "notas": "Jengibre, tomillo, vainilla, canela, cuero y mirra."
+  },
+  
+  {
+    "archivo": "Quantium Black X 100Ml.jpg",
+    "nombre": "Quantium Black X 100Ml",
+    "inspiracion": "Black Opium - Yves Saint Laurent",
+    "familia": "🍬 Dulce • 🕌 Oriental",
+    "notas": "Vainilla, café y flores exóticas."
+  },
+  {
+    "archivo": "Victorious V X 100Ml.jpg",
+    "nombre": "Victorious V X 100Ml",
+    "inspiracion": "Invictus Victory - Paco Rabanne",
+    "familia": "🕌 Oriental • 🍋 Fresco",
+    "notas": "Limón, pimienta rosa, lavanda, incienso, haba tonka y vainilla."
+  },
+  {
+    "archivo": "Wildest Elixir X 100Ml.jpg",
+    "nombre": "Wildest Elixir X 100Ml",
+    "inspiracion": "Sauvage Elixir - Dior",
+    "familia": "🌶️ Especiado • 🌳 Amaderado",
+    "notas": "Canela, nuez moscada, cardamomo, lavanda, regaliz y sándalo."
+  },
+  {
+    "archivo": "Wildest X 100Ml.jpg",
+    "nombre": "Wildest X 100Ml",
+    "inspiracion": "Sauvage - Dior",
+    "familia": "🌳 Amaderado • 🌶️ Especiado",
+    "notas": "Pimienta, bergamota y maderas secas."
+  },
+  {
+    "archivo": "Yd One X 100Ml.jpg",
+    "nombre": "Yd One X 100Ml",
+    "inspiracion": "CK One - Calvin Klein",
+    "familia": "🌳 Amaderado • 🍋 Fresco",
+    "notas": "Cítricos, maderas y almizcle."
+  },
+  {
+    "archivo": "Yd12 Vip Black Men X 110Ml.jpg",
+    "nombre": "Yd12 Vip Black Men X 110Ml",
+    "inspiracion": "212 VIP Black Men - Carolina Herrera",
+    "familia": "🍬 Dulce • 🌶️ Especiado",
+    "notas": "Absenta, vainilla y cuero."
+  }
 ];
 
 const perfumesMujer = [
-  "Acrilico Yd12 VIP X 80 ml.jpg",
-  "Ad Le Secret Elixir X 100Ml. - MUJER.jpg",
-  "Ad Le Secret X 100Ml. - MUJER.jpg",
-  "Ad X 100Ml. - MUJER.jpg",
-  "Arab - Amira Tous X 100Ml. - MUJER.jpg",
-  "Arab - Amira X 100Ml. - MUJER.jpg",
-  "Arab - Candy X 100Ml. - MUJER.jpg",
-  "Arab - Cribagge Rouge 540 X 100Ml. - MUJER.jpg",
-  "Arab - Dalilah X 100Ml. - MUJER.jpg",
-  "Arab - Great Musk X 100Ml. - MUJER.png",
-  "Arab - Kunyak X 100Ml. - MUJER.jpg",
-  "Athenea Blossom X 100Ml. - MUJER.jpg",
-  "Athenea X 100Ml. - MUJER.jpg",
-  "Bad Girl Legere X 90Ml - MUJER.jpg",
-  "Bad Girl Privee X 100Ml - MUJER.jpg",
-  "Bad Girl X 100Ml - MUJER.jpeg",
-  "Baiser D'amour X 90Ml - MUJER.jpg",
-  "Bella L'eclat X 100Ml. - MUJER.jpg",
-  "Bella Legere X 100Ml. - MUJER.jpg",
-  "Bella Soleil Diamond X 100Ml. - MUJER.jpg",
-  "Bella X 100Ml. - MUJER.jpg",
-  "Blooming Butterfly X 90Ml. - MUJER.jpeg",
-  "Charm In Black Vintage X 110Ml - MUJER.jpg",
-  "Charm In Pink Vintage X 110Ml - MUJER.jpg",
-  "Charm In White Vintage X 110Ml - MUJER.jpg",
-  "D'orgeval Blue X 100Ml. - MUJER.jpg",
-  "D'orgeval Code X 80Ml - MUJER.jpg",
-  "Eva X 100Ml. - MUJER.jpg",
-  "Eve Parfum X 70Ml. - MUJER.jpeg",
-  "Eve X 70Ml. - MUJER.jpeg",
-  "Gh L'eau X 50Ml. - MUJER.jpg",
-  "Gh Sublime X 75Ml. - MUJER.jpg",
-  "Gh X 50Ml. - MUJER.jpg",
-  "Goddess Athenea X 100Ml. - MUJER.jpeg",
-  "Golden Girl X 90Ml - MUJER.jpg",
-  "Hvngary X 100Ml - MUJER.jpg",
-  "Life Is Bella Rose X100Ml. - MUJER.jpg",
-  "Linterviux Parfum Rouge X 100Ml. - MUJER.jpeg",
-  "Linterviux X 100Ml. - MUJER.jpeg",
-  "Lovely Game Elixir X 75Ml - MUJER.jpg",
-  "Lovely Game X 75Ml - MUJER.jpg",
-  "Lovely Jenko X 70Ml. - MUJER.jpg",
-  "Lumiere Black X 100Ml. - MUJER.jpg",
-  "Lumiere X 100Ml. - MUJER.jpg",
-  "M. M. Eau My Gold X 75Ml. - MUJER.jpg",
-  "Miss Millionaire Fabulous X 100Ml - MUJER.jpg",
-  "Miss Millionaire Gold X 100Ml - MUJER.jpeg",
-  "Miss Millionaire Prive X 90Ml - MUJER.jpg",
-  "Miss Millionaire X 100Ml - MUJER.jpg",
-  "Miu Miu X 60 Ml. - MUJER.jpg",
-  "My Lady Way Floral X 100Ml. - MUJER.jpeg",
-  "My Lady Way Intense X 100Ml. - MUJER.jpg",
-  "My Lady Way X 100Ml. - MUJER.jpeg",
-  "Nadine Elixir X 100Ml. - MUJER.jpg",
-  "Nadine L'eau 100Ml. - MUJER.jpg",
-  "Nadine X 100Ml - MUJER.jpg",
-  "Night's Treasure X 100Ml - MUJER.jpg",
-  "Orixa X 50Ml. - MUJER.jpeg",
-  "Parismania Fatale X 85Ml. - MUJER.jpeg",
-  "Parismania Golden X 85Ml. - MUJER.jpeg",
-  "Parismania Le Femme X 100Ml. - MUJER.jpeg",
-  "Playing X 100 Ml. - MUJER.jpg",
-  "Printemps Bouquet X 100Ml. - MUJER.jpg",
-  "Quantium Black Illicit Green X 100Ml - MUJER.jpeg",
-  "Quantium Black X 100Ml. - MUJER.jpeg",
-  "Spell's Night Blue Drop X 80Ml. - MUJER.jpg",
-  "Spell's Night X 100Ml. - MUJER.jpg",
-  "Sutil X 75Ml. - MUJER.jpg",
-  "Yd Ange X 80Ml. - MUJER.jpg",
-  "Yd Black L'elixir X 100Ml. - MUJER.jpg",
-  "Yd Fleur Elixir X 100Ml. - MUJER.jpg",
-  "Yd Fleur X 100Ml. - MUJER.jpg",
-  "Yd Irresistible Sensualx 100Ml. - MUJER.jpg",
-  "Yd Irresistible X 100Ml. - MUJER.jpeg",
-  "Yd&Dg X 75Ml. - MUJER.jpg",
-  "Yd'licious Fresh Pink X 100Ml - MUJER.jpg",
-  "Yd'licious X 100Ml - MUJER.jpg",
-  "Yd12 Sexy X 100Ml. - MUJER.jpg",
-  "Yd12 Skate Women X 85Ml. - MUJER.jpg",
-  "Yd12 Vip Night Club X 100Ml. - MUJER.jpg",
-  "Yd12 Vip Rose X 80Ml. - MUJER.jpg",
-  "Yd12 Vip X 100Ml. - MUJER.jpg",
-  "Yd12 X 100Ml. - MUJER.jpg"
+  {
+    "archivo": "Arab - Amira Tous X 100Ml.jpg",
+    "nombre": "Arab - Amira Tous X 100Ml",
+    "inspiracion": "Yara Tous - Lattafa",
+    "familia": "🌸 Floral • 🍋 Fresco",
+    "notas": "Mango, coco, maracuyá, jazmín, flor de azahar, vainilla, almizcle y cachemira."
+  },
+  {
+    "archivo": "Arab - Amira X 100Ml.jpg",
+    "nombre": "Arab - Amira X 100Ml",
+    "inspiracion": "Yara - Lattafa",
+    "familia": "🕌 Oriental • 🍬 Dulce",
+    "notas": "Flores blancas, vainilla y un toque frutal."
+  },
+  {
+    "archivo": "Arab - Candy X 100Ml.jpg",
+    "nombre": "Arab - Candy X 100Ml",
+    "inspiracion": "Yara Candy - Lattafa",
+    "familia": "🍬 Dulce • 🍓 Frutal",
+    "notas": "Grosellas negras, mandarina verde, fresa, gardenia, vainilla, almizcle, ámbar y sándalo."
+  },
+  {
+    "archivo": "Arab - Dalilah X 100Ml.jpg",
+    "nombre": "Arab - Dalilah X 100Ml",
+    "inspiracion": "Delina - Parfums de Marly",
+    "familia": "🕌 Oriental • 🌸 Floral",
+    "notas": "Bergamota, nuez moscada, rosa turca, peonía, vainilla, musk, cedro, incienso y vetiver."
+  },
+  {
+    "archivo": "Athenea X 100Ml.jpg",
+    "nombre": "Athenea X 100Ml",
+    "inspiracion": "Olympea - Paco Rabanne",
+    "familia": "🌸 Floral • 🌳 Amaderado",
+    "notas": "Flores blancas, sándalo y vainilla."
+  },
+  {
+    "archivo": "Baiser D'amour X 90Ml.jpg",
+    "nombre": "Baiser D'amour X 90Ml",
+    "inspiracion": "Amor Amor - Cacharel",
+    "familia": "🌸 Floral Romántico",
+    "notas": "Flores románticas, frutas rojas y almizcle."
+  },
+  {
+    "archivo": "Bella L'eclat X 100Ml.jpg",
+    "nombre": "Bella L'eclat X 100Ml",
+    "inspiracion": "La Vie Est Belle L'Éclat - Lancôme",
+    "familia": "🍬 Dulce • 🌸 Floral",
+    "notas": "Pera, flores blancas y praliné."
+  },
+  {
+    "archivo": "Bella X 100Ml.jpg",
+    "nombre": "Bella X 100Ml",
+    "inspiracion": "La Vie Est Belle - Lancôme",
+    "familia": "🌸 Floral • 🍬 Dulce",
+    "notas": "Grosellas negras, pera, iris, jazmín, praliné y vainilla."
+  },
+  {
+    "archivo": "Blooming Butterfly X 90Ml (2).jpg",
+    "nombre": "Blooming Butterfly X 90Ml",
+    "inspiracion": "La Bomba - Carolina Herrera",
+    "familia": "🌸 Floral • 🍓 Frutal",
+    "notas": "Flores frescas, frutas suaves y almizcle."
+  },
+  {
+    "archivo": "Blooming Butterfly X 90Ml.jpg",
+    "nombre": "Blooming Butterfly X 90Ml",
+    "inspiracion": "La Bomba - Carolina Herrera",
+    "familia": "🌸 Floral • 🍓 Frutal",
+    "notas": "Flores frescas, frutas suaves y almizcle."
+  },
+  {
+    "archivo": "D'orgeval Blue X 100Ml.jpg",
+    "nombre": "D'orgeval Blue X 100Ml",
+    "inspiracion": "Light Blue - Dolce & Gabbana",
+    "familia": "🍋 Fresco • 🌸 Floral",
+    "notas": "Limón, flores frescas y maderas suaves."
+  },
+  {
+    "archivo": "Eva X 100Ml.jpg",
+    "nombre": "Eva X 100Ml",
+    "inspiracion": "Divine - Jean Paul Gaultier",
+    "familia": "🌸 Floral",
+    "notas": "Jazmín, rosa y almizcle blanco."
+  },
+  {
+    "archivo": "Eve X 70Ml.jpg",
+    "nombre": "Eve X 70Ml",
+    "inspiracion": "Fame - Paco Rabanne",
+    "familia": "🌸 Floral • 🍋 Fresco",
+    "notas": "Manzana, flores blancas y notas limpias."
+  },
+  {
+    "archivo": "Hvngary X 100Ml.jpg",
+    "nombre": "Hvngary X 100Ml",
+    "inspiracion": "Bvlgari Pour Femme - Bvlgari",
+    "familia": "🌸 Floral • 🌳 Amaderado",
+    "notas": "Flor de azahar, violeta, mimosa, rosa, sándalo y almizcle."
+  },
+  {
+    "archivo": "Life Is Bella Rose X 100Ml (2).jpg",
+    "nombre": "Life Is Bella Rose X 100Ml",
+    "inspiracion": "La Vie Est Belle En Rose - Lancôme",
+    "familia": "🌸 Floral • 🍬 Dulce",
+    "notas": "Frambuesa, rosa y pachulí."
+  },
+  {
+    "archivo": "Life Is Bella Rose X 100Ml.jpg",
+    "nombre": "Life Is Bella Rose X 100Ml",
+    "inspiracion": "La Vie Est Belle En Rose - Lancôme",
+    "familia": "🌸 Floral • 🍬 Dulce",
+    "notas": "Frambuesa, rosa y pachulí."
+  },
+  {
+    "archivo": "Linterviux X 100Ml.jpg",
+    "nombre": "Linterviux X 100Ml",
+    "inspiracion": "L'Interdit - Givenchy",
+    "familia": "🌸 Floral • 🌳 Amaderado",
+    "notas": "Flores elegantes, cedro y almizcle."
+  },
+  {
+    "archivo": "Miss Millionaire Fabulous X 100Ml.jpg",
+    "nombre": "Miss Millionaire Fabulous X 100Ml",
+    "inspiracion": "Lady Million Fabulous - Paco Rabanne",
+    "familia": "🌸 Floral • 🕌 Oriental",
+    "notas": "Mandarina, pimienta rosa, nardos, jazmín, vainilla y haba tonka."
+  },
+  {
+    "archivo": "Miss Millionaire Gold X 100Ml.jpg",
+    "nombre": "Miss Millionaire Gold X 100Ml",
+    "inspiracion": "Lady Million Gold - Paco Rabanne",
+    "familia": "🍬 Dulce • 🕌 Oriental",
+    "notas": "Flores dulces, miel y ámbar."
+  },
+  {
+    "archivo": "Miu Miu X 60Ml.jpg",
+    "nombre": "Miu Miu X 60Ml",
+    "inspiracion": "Ricci Ricci - Nina Ricci",
+    "familia": "🌸 Floral • 🌶️ Especiado",
+    "notas": "Ruibarbo, bergamota, rosa centifolia, nardos, pachulí y sándalo."
+  },
+  {
+    "archivo": "My Lady Way Floral X 100Ml.jpg",
+    "nombre": "My Lady Way Floral X 100Ml",
+    "inspiracion": "My Way Floral - Armani",
+    "familia": "🌸 Floral • 🍋 Fresco",
+    "notas": "Flor de azahar, mandarina verde, nardos, neroli y vainilla bourbon."
+  },
+  {
+    "archivo": "My Lady Way X 100Ml (2).jpg",
+    "nombre": "My Lady Way X 100Ml",
+    "inspiracion": "My Way - Armani",
+    "familia": "🌸 Floral Elegante",
+    "notas": "Azahar, jazmín y vainilla."
+  },
+  {
+    "archivo": "My Lady Way X 100Ml.jpg",
+    "nombre": "My Lady Way X 100Ml",
+    "inspiracion": "My Way - Armani",
+    "familia": "🌸 Floral Elegante",
+    "notas": "Azahar, jazmín y vainilla."
+  },
+  {
+    "archivo": "Night's Treasure X 100Ml.jpg",
+    "nombre": "Night's Treasure X 100Ml",
+    "inspiracion": "La Nuit Trésor - Lancôme",
+    "familia": "🍬 Dulce • 🕌 Oriental",
+    "notas": "Vainilla, ámbar y notas orientales."
+  },
+  {
+    "archivo": "Orixa X 50Ml.jpg",
+    "nombre": "Orixa X 50Ml",
+    "inspiracion": "L'Eau d'Issey - Issey Miyake",
+    "familia": "🌸 Floral • 🌊 Acuático",
+    "notas": "Loto, melón, fresia, agua de rosas, lirio de los valles y almizcle."
+  },
+  {
+    "archivo": "Sutil X 75Ml.jpg",
+    "nombre": "Sutil X 75Ml",
+    "inspiracion": "Heiress - Paris Hilton",
+    "familia": "🍓 Frutal • 🌸 Floral",
+    "notas": "Maracuyá, naranja, durazno, champán, madreselva y haba tonka."
+  },
+  {
+    "archivo": "Yd Irresistible X 100Ml.jpg",
+    "nombre": "Yd Irresistible X 100Ml",
+    "inspiracion": "Very Irresistible - Givenchy",
+    "familia": "🌸 Floral • 🌿 Aromático",
+    "notas": "Rosa, peonía, anís estrellado y verbena."
+  },
+  {
+    "archivo": "Yd'licious X 100Ml.jpg",
+    "nombre": "Yd'licious X 100Ml",
+    "inspiracion": "Be Delicious - Donna Karan",
+    "familia": "🍓 Frutal • 🍋 Fresco",
+    "notas": "Manzana verde, pepino, pomelo, magnolia y sándalo."
+  }
 ];
 
-// Quita la extensión (.jpg/.png/.jpeg) y el texto "- HOMBRE" / "- MUJER"
-function limpiarNombre(archivo) {
-  return archivo
-    .replace(/\.(jpg|jpeg|png)$/i, "")
-    .replace(/\.?\s*-\s*(HOMBRE|MUJER)$/i, "")
-    .replace(/\.$/, "")
-    .trim();
+function construirLinkWsp(perfume) {
+  const texto = `Hola Aeris Fragancias! Me interesa consultar por el perfume: ${perfume.nombre} (Inspirado en: ${perfume.inspiracion})`;
+  return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 }
 
-// Genera las tarjetas HTML dentro del contenedor indicado
-function renderizarCatalogo(listaArchivos, carpeta, idContenedor) {
+function abrirModalPerfume(perfume, carpeta) {
+  const modalEl = document.getElementById("modalPerfume");
+  if (!modalEl || typeof bootstrap === "undefined") return;
+
+  const rutaImagen = `img/${carpeta}/${encodeURIComponent(perfume.archivo)}`;
+  document.getElementById("modalPerfumeTitulo").textContent = perfume.nombre;
+  const imgEl = document.getElementById("modalPerfumeImg");
+  imgEl.src = rutaImagen;
+  imgEl.alt = perfume.nombre;
+  document.getElementById("modalPerfumeInspiracion").textContent = perfume.inspiracion;
+  document.getElementById("modalPerfumeFamilia").textContent = perfume.familia;
+  document.getElementById("modalPerfumeNotas").textContent = perfume.notas;
+  document.getElementById("modalPerfumeWsp").href = construirLinkWsp(perfume);
+
+  const modalInst = bootstrap.Modal.getOrCreateInstance(modalEl);
+  modalInst.show();
+}
+
+function crearCardHtml(perfume, carpeta, colClasses) {
+  const rutaImagen = `img/${carpeta}/${encodeURIComponent(perfume.archivo)}`;
+  const linkWsp = construirLinkWsp(perfume);
+
+  return `
+    <div class="${colClasses}">
+      <div class="card card-perfume h-100">
+        <div class="perfume-img-wrap" data-action="abrir-modal" data-archivo="${perfume.archivo}" data-carpeta="${carpeta}">
+          <img src="${rutaImagen}" class="card-img-top" alt="${perfume.nombre}" loading="lazy">
+          <span class="badge-ver"><i class="bi bi-zoom-in me-1"></i>Ver</span>
+        </div>
+        <div class="card-body d-flex flex-column justify-content-between text-center">
+          <div>
+            <h5 class="card-title fs-6 mb-1" style="color: var(--aeris-text);">${perfume.nombre}</h5>
+            <p class="inspiracion-texto mb-2">Inspirado en: ${perfume.inspiracion}</p>
+            <p class="familia-texto mb-1">${perfume.familia}</p>
+            <p class="notas-texto mb-3">${perfume.notas}</p>
+          </div>
+          <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
+            <i class="bi bi-whatsapp me-1"></i> Comprar
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function vincularEventosModal(contenedor, lista, carpeta) {
+  contenedor.querySelectorAll('[data-action="abrir-modal"]').forEach((wrap) => {
+    wrap.addEventListener("click", () => {
+      const archivo = wrap.getAttribute("data-archivo");
+      const encontrado = lista.find((item) => item.archivo === archivo);
+      if (encontrado) {
+        abrirModalPerfume(encontrado, carpeta);
+      }
+    });
+  });
+}
+
+function renderizarCatalogo(listaPerfumes, carpeta, idContenedor) {
   const contenedor = document.getElementById(idContenedor);
   if (!contenedor) return;
 
-  if (listaArchivos.length === 0) {
-    contenedor.innerHTML = `<p class="text-center py-5" style="color: var(--aeris-muted);">No se encontraron fragancias con ese nombre.</p>`;
+  if (listaPerfumes.length === 0) {
+    contenedor.innerHTML = `<p class="text-center py-5" style="color: var(--aeris-muted);">No se encontraron fragancias que coincidan con tu búsqueda.</p>`;
     return;
   }
 
-  let html = "";
-  listaArchivos.forEach((archivo) => {
-    const titulo = limpiarNombre(archivo);
-    const rutaImagen = `img/${carpeta}/${encodeURIComponent(archivo)}`;
-    const mensajeWsp = encodeURIComponent(`Hola Aeris Fragancias! Me interesa consultar por el perfume: ${titulo}`);
-    const linkWsp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensajeWsp}`;
+  contenedor.innerHTML = listaPerfumes
+    .map((perfume) => crearCardHtml(perfume, carpeta, "col-12 col-sm-6 col-md-4 col-lg-3"))
+    .join("");
 
-    html += `
-      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-        <div class="card card-perfume h-100">
-          <img src="${rutaImagen}" class="card-img-top" alt="${titulo}" loading="lazy">
-          <div class="card-body d-flex flex-column justify-content-between text-center">
-            <h5 class="card-title fs-6 mb-3" style="color: var(--aeris-text);">${titulo}</h5>
-            <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
-              <i class="bi bi-whatsapp me-1"></i> Consultar
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-  });
-
-  contenedor.innerHTML = html;
+  vincularEventosModal(contenedor, listaPerfumes, carpeta);
 }
 
-// Genera guirnalda de luces navideñas debajo del navbar
-function iniciarLucesNavidenas() {
-  const contenedorLuces = document.getElementById("luces-navidad");
-  if (!contenedorLuces) return;
-  const cantidad = window.innerWidth < 768 ? 16 : 34;
-  let html = "";
-  for (let i = 0; i < cantidad; i++) {
-    html += `<span class="xmas-bulb"></span>`;
-  }
-  contenedorLuces.innerHTML = html;
-}
-
-// Animación suave de nieve blanca y dorada
-function iniciarNieve() {
-  const canvas = document.getElementById("snow-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
-  let nieveActiva = true;
-
-  window.addEventListener("resize", () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-
-  const copos = [];
-  const totalCopos = window.innerWidth < 768 ? 35 : 65;
-
-  for (let i = 0; i < totalCopos; i++) {
-    copos.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 2.6 + 1,
-      d: Math.random() * totalCopos,
-      velY: Math.random() * 0.8 + 0.35,
-      velX: Math.random() * 0.4 - 0.2,
-      dorado: Math.random() > 0.72
-    });
-  }
-
-  let angulo = 0;
-  function animar() {
-    ctx.clearRect(0, 0, width, height);
-    if (nieveActiva) {
-      angulo += 0.008;
-      for (let i = 0; i < copos.length; i++) {
-        const c = copos[i];
-        ctx.beginPath();
-        ctx.fillStyle = c.dorado
-          ? "rgba(235, 211, 158, 0.55)"
-          : "rgba(255, 255, 255, 0.45)";
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, true);
-        ctx.fill();
-
-        c.y += c.velY;
-        c.x += Math.sin(angulo + c.d) * 0.35 + c.velX;
-
-        if (c.y > height) {
-          c.y = -5;
-          c.x = Math.random() * width;
-        }
-        if (c.x > width) c.x = 0;
-        if (c.x < 0) c.x = width;
-      }
-    }
-    requestAnimationFrame(animar);
-  }
-  animar();
-
-  const btnToggle = document.getElementById("btn-toggle-snow");
-  if (btnToggle) {
-    btnToggle.addEventListener("click", () => {
-      nieveActiva = !nieveActiva;
-      btnToggle.innerHTML = nieveActiva
-        ? `<i class="bi bi-snow2 me-1"></i> Pausar nieve`
-        : `<i class="bi bi-snow2 me-1"></i> Activar nieve`;
-    });
-  }
-}
-
-// Inicialización según la página abierta
 document.addEventListener("DOMContentLoaded", () => {
-  iniciarLucesNavidenas();
-  iniciarNieve();
-
-  // 1. Página Inicio (Destacados: 2 de hombre y 2 de mujer)
-  if (document.getElementById("contenedor-destacados")) {
+  const contDestacados = document.getElementById("contenedor-destacados");
+  if (contDestacados) {
     const destacados = [
-      { archivo: "Acqua Di Ydo Men X 100Ml. - HOMBRE.jpg", carpeta: "Dorgeval Hombre" },
-      { archivo: "Good Boy Cobalt 100Ml. - HOMBRE.jpeg", carpeta: "Dorgeval Hombre" },
-      { archivo: "Athenea Blossom X 100Ml. - MUJER.jpg", carpeta: "Dorgeval Mujer" },
-      { archivo: "My Lady Way Floral X 100Ml. - MUJER.jpeg", carpeta: "Dorgeval Mujer" }
+      { perfume: perfumesHombre[0], carpeta: "HOMBRE JPG" },
+      { perfume: perfumesHombre[14], carpeta: "HOMBRE JPG" },
+      { perfume: perfumesMujer[1], carpeta: "MUJER JPG" },
+      { perfume: perfumesMujer[21], carpeta: "MUJER JPG" }
     ];
 
-    const cont = document.getElementById("contenedor-destacados");
-    destacados.forEach((item) => {
-      const titulo = limpiarNombre(item.archivo);
-      const rutaImagen = `img/${item.carpeta}/${encodeURIComponent(item.archivo)}`;
-      const linkWsp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(`Hola Aeris Fragancias! Me interesa consultar por el perfume para regalo: ${titulo}`)}`;
+    contDestacados.innerHTML = destacados
+      .map((entry) => crearCardHtml(entry.perfume, entry.carpeta, "col-12 col-sm-6 col-lg-3"))
+      .join("");
 
-      cont.innerHTML += `
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="card card-perfume h-100">
-            <span class="badge-regalo">🎁 Ideal Regalo</span>
-            <img src="${rutaImagen}" class="card-img-top" alt="${titulo}">
-            <div class="card-body d-flex flex-column justify-content-between text-center">
-              <h5 class="card-title fs-6 mb-3" style="color: var(--aeris-text);">${titulo}</h5>
-              <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
-                <i class="bi bi-whatsapp me-1"></i> Consultar
-              </a>
-            </div>
-          </div>
-        </div>
-      `;
+    contDestacados.querySelectorAll('[data-action="abrir-modal"]').forEach((wrap) => {
+      wrap.addEventListener("click", () => {
+        const archivo = wrap.getAttribute("data-archivo");
+        const carpeta = wrap.getAttribute("data-carpeta");
+        const pool = carpeta === "HOMBRE JPG" ? perfumesHombre : perfumesMujer;
+        const encontrado = pool.find((item) => item.archivo === archivo);
+        if (encontrado) {
+          abrirModalPerfume(encontrado, carpeta);
+        }
+      });
     });
   }
 
-  // 2. Página Hombre
   if (document.getElementById("contenedor-hombre")) {
-    renderizarCatalogo(perfumesHombre, "Dorgeval Hombre", "contenedor-hombre");
+    renderizarCatalogo(perfumesHombre, "HOMBRE JPG", "contenedor-hombre");
 
     document.getElementById("buscador").addEventListener("input", (e) => {
-      const texto = e.target.value.toLowerCase();
-      const filtrados = perfumesHombre.filter((p) => limpiarNombre(p).toLowerCase().includes(texto));
-      renderizarCatalogo(filtrados, "Dorgeval Hombre", "contenedor-hombre");
+      const texto = e.target.value.toLowerCase().trim();
+      const filtrados = perfumesHombre.filter((p) =>
+        p.nombre.toLowerCase().includes(texto) ||
+        p.inspiracion.toLowerCase().includes(texto) ||
+        p.familia.toLowerCase().includes(texto) ||
+        p.notas.toLowerCase().includes(texto)
+      );
+      renderizarCatalogo(filtrados, "HOMBRE JPG", "contenedor-hombre");
     });
   }
 
-  // 3. Página Mujer
   if (document.getElementById("contenedor-mujer")) {
-    renderizarCatalogo(perfumesMujer, "Dorgeval Mujer", "contenedor-mujer");
+    renderizarCatalogo(perfumesMujer, "MUJER JPG", "contenedor-mujer");
 
     document.getElementById("buscador").addEventListener("input", (e) => {
-      const texto = e.target.value.toLowerCase();
-      const filtrados = perfumesMujer.filter((p) => limpiarNombre(p).toLowerCase().includes(texto));
-      renderizarCatalogo(filtrados, "Dorgeval Mujer", "contenedor-mujer");
+      const texto = e.target.value.toLowerCase().trim();
+      const filtrados = perfumesMujer.filter((p) =>
+        p.nombre.toLowerCase().includes(texto) ||
+        p.inspiracion.toLowerCase().includes(texto) ||
+        p.familia.toLowerCase().includes(texto) ||
+        p.notas.toLowerCase().includes(texto)
+      );
+      renderizarCatalogo(filtrados, "MUJER JPG", "contenedor-mujer");
     });
   }
 
-  // 4. Página Contacto
   const formContacto = document.getElementById("form-contacto");
   if (formContacto) {
     formContacto.addEventListener("submit", (e) => {

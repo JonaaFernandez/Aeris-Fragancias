@@ -1,9 +1,16 @@
-INSTRUCCIONES RÁPIDAS - AERIS FRAGANCIAS
+AERIS FRAGANCIAS - PROYECTO WEB ACTUALIZADO
 
-1. Descomprimí este archivo ZIP.
-2. Dentro de la carpeta "aeris-fragancias", creá una carpeta llamada "img".
-3. Adentro de "img" meté:
-   - Tu logo renombrado como: logo.jpeg
-   - Las carpetas descomprimidas de tus perfumes: "Dorgeval Hombre" y "Dorgeval Mujer"
-   - Las 3 fotos del carrusel renombradas como: banner1.jpg, banner2.jpg y banner3.jpg
-4. Hacé doble clic en index.html para abrir el sitio en tu navegador.
+Contenido incluido en este ZIP:
+- index.html (Inicio con carrusel, destacados y modal de vista ampliada)
+- hombre.html (Catálogo masculino con buscador en vivo y modal de detalle)
+- mujer.html (Catálogo femenino con buscador en vivo y modal de detalle)
+- contacto.html (Historia del emprendimiento, datos y formulario directo a WhatsApp)
+- estilos.css (Estilos personalizados con paleta de Aeris Fragancias y modal)
+- app.js (56 perfumes en stock: 28 Hombre y 28 Mujer, cada uno con su nombre, perfume que imita, familia y notas olfativas completas)
+
+Carpeta img/:
+Colocá dentro de aeris-fragancias/img/:
+- logo.png (o logo.jpeg)
+- banner1.jpg, banner2.jpg, banner3.jpg (o los nombres de tus banners)
+- Los 28 archivos JPG de hombre dentro de img/HOMBRE JPG/
+- Los 28 archivos JPG de mujer dentro de img/MUJER JPG/

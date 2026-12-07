@@ -1,11 +1,10 @@
 :root {
-  --aeris-bg: #132422;       /* Verde bosque muy oscuro (fondo principal) */
-  --aeris-card: #1b312e;     /* Verde petróleo del logo (tarjetas y navbar) */
-  --aeris-gold: #ebd39e;     /* Dorado arena del logo */
+  --aeris-bg: #132422;
+  --aeris-card: #1b312e;
+  --aeris-gold: #ebd39e;
   --aeris-gold-hover: #d8bc7e;
-  --aeris-text: #f4f1ea;     /* Blanco cálido */
-  --aeris-muted: #a3b3b0;    /* Gris verdoso claro */
-  --aeris-xmas-red: #8c2323; /* Rojo navideño sobrio */
+  --aeris-text: #f4f1ea;
+  --aeris-muted: #a3b3b0;
 }
 
 body {
@@ -15,7 +14,6 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
 h1, h2, h3, .navbar-brand {
@@ -23,18 +21,6 @@ h1, h2, h3, .navbar-brand {
   color: var(--aeris-gold);
 }
 
-/* Cinta Superior Navideña */
-.top-xmas-banner {
-  background: linear-gradient(90deg, #162a27 0%, #5c1919 50%, #162a27 100%);
-  color: var(--aeris-gold);
-  font-size: 0.85rem;
-  letter-spacing: 0.6px;
-  border-bottom: 1px solid rgba(235, 211, 158, 0.25);
-  z-index: 1031;
-  position: relative;
-}
-
-/* Navbar y Footer */
 .bg-aeris {
   background-color: var(--aeris-card) !important;
   border-bottom: 1px solid rgba(235, 211, 158, 0.2);
@@ -57,55 +43,6 @@ footer.bg-aeris {
   color: var(--aeris-gold) !important;
 }
 
-/* Guirnalda de luces navideñas */
-.xmas-lights {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  height: 14px;
-  overflow: hidden;
-  background: rgba(19, 36, 34, 0.9);
-  border-bottom: 1px solid rgba(235, 211, 158, 0.12);
-  pointer-events: none;
-}
-
-.xmas-bulb {
-  width: 7px;
-  height: 10px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  animation: twinkle 2.4s infinite ease-in-out alternate;
-}
-
-.xmas-bulb:nth-child(4n+1) {
-  background-color: #ffdf8e;
-  box-shadow: 0 0 8px #ffdf8e, 0 0 14px rgba(255, 223, 142, 0.6);
-  animation-delay: 0s;
-}
-
-.xmas-bulb:nth-child(4n+2) {
-  background-color: #d94343;
-  box-shadow: 0 0 8px #d94343, 0 0 14px rgba(217, 67, 67, 0.6);
-  animation-delay: 0.6s;
-}
-
-.xmas-bulb:nth-child(4n+3) {
-  background-color: #fff6dc;
-  box-shadow: 0 0 8px #fff6dc, 0 0 14px rgba(255, 246, 220, 0.6);
-  animation-delay: 1.2s;
-}
-
-.xmas-bulb:nth-child(4n+4) {
-  background-color: #3da36b;
-  box-shadow: 0 0 8px #3da36b, 0 0 14px rgba(61, 163, 107, 0.6);
-  animation-delay: 1.8s;
-}
-
-@keyframes twinkle {
-  0% { opacity: 0.35; transform: scale(0.9); }
-  100% { opacity: 1; transform: scale(1.1); }
-}
-
-/* Botón Dorado Aeris */
 .btn-aeris {
   background-color: var(--aeris-gold);
   color: var(--aeris-bg);
@@ -131,65 +68,67 @@ footer.bg-aeris {
   color: var(--aeris-bg);
 }
 
-/* Carrusel limpio (sin textos ni filtro oscuro) */
 .carousel-item img {
   height: 520px;
   object-fit: cover;
 }
 
-@media (max-width: 768px) {
-  .carousel-item img {
-    height: 300px;
-  }
-}
-
-/* Banner Promocional Navideño */
-.xmas-promo-box {
-  background: linear-gradient(135deg, rgba(27, 49, 46, 0.95) 0%, rgba(56, 24, 24, 0.75) 100%);
-  border: 1px solid rgba(235, 211, 158, 0.35);
-  border-radius: 14px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Tarjetas de Perfumes */
 .card-perfume {
   background-color: var(--aeris-card);
-  border: 1px solid rgba(235, 211, 158, 0.15);
-  border-radius: 10px;
+  border: 1px solid rgba(235, 211, 158, 0.18);
+  border-radius: 12px;
   overflow: hidden;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
 }
 
 .card-perfume:hover {
   transform: translateY(-6px);
   border-color: var(--aeris-gold);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 12px rgba(235, 211, 158, 0.15);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.card-perfume img {
-  height: 260px;
-  object-fit: contain;
+.perfume-img-wrap {
+  position: relative;
+  cursor: pointer;
   background-color: #ffffff;
-  padding: 12px;
 }
 
-.badge-regalo {
+.perfume-img-wrap img {
+  height: 260px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.badge-ver {
   position: absolute;
-  top: 10px;
+  bottom: 10px;
   right: 10px;
-  background-color: var(--aeris-bg);
+  background-color: rgba(19, 36, 34, 0.88);
   color: var(--aeris-gold);
-  border: 1px solid var(--aeris-gold);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 20px;
-  z-index: 2;
+  border: 1px solid rgba(235, 211, 158, 0.45);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
-/* Buscador */
+.inspiracion-texto {
+  color: var(--aeris-gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.familia-texto {
+  color: var(--aeris-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.notas-texto {
+  color: var(--aeris-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
 .buscador-aeris {
   background-color: var(--aeris-card);
   border: 1px solid rgba(235, 211, 158, 0.4);
@@ -207,33 +146,22 @@ footer.bg-aeris {
   color: var(--aeris-muted);
 }
 
-/* Canvas de Nieve y Botón flotante */
-#snow-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
+.modal-content.modal-aeris {
+  background-color: var(--aeris-card);
+  color: var(--aeris-text);
+  border: 1px solid rgba(235, 211, 158, 0.35);
+}
+
+.modal-aeris .modal-header,
+.modal-aeris .modal-footer {
+  border-color: rgba(235, 211, 158, 0.2);
+}
+
+.modal-perfume-img {
+  max-height: 420px;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-.btn-snow-toggle {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 10000;
-  background-color: rgba(27, 49, 46, 0.92);
-  color: var(--aeris-gold);
-  border: 1px solid rgba(235, 211, 158, 0.4);
-  border-radius: 50px;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  backdrop-filter: blur(4px);
-  transition: all 0.25s ease;
-}
-
-.btn-snow-toggle:hover {
-  background-color: var(--aeris-gold);
-  color: var(--aeris-bg);
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 10px;
 }
