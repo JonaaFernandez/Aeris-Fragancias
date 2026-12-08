@@ -6,190 +6,224 @@ const perfumesHombre = [
     "nombre": "Acqua Di Ydo Men X 100Ml",
     "inspiracion": "Acqua Di Giò - Armani",
     "familia": "🍋 Fresco • 🌊 Acuático",
-    "notas": "Bergamota, limón, notas marinas, jazmín y cedro."
+    "notas": "Bergamota, limón, notas marinas, jazmín y cedro.",
+    "precio": "$38.400"
   },
   {
     "archivo": "Adan Le Parfum X 130Ml.jpg",
     "nombre": "Adan Le Parfum X 130Ml",
     "inspiracion": "Le Beau Le Parfum - Jean Paul Gaultier",
     "familia": "🕌 Oriental • 🌳 Amaderado",
-    "notas": "Cardamomo, ámbar y maderas."
+    "notas": "Cardamomo, ámbar y maderas.",
+    "precio": "$47.200"
   },
   {
     "archivo": "Arab - Clayton X 120Ml.jpg",
     "nombre": "Arab - Clayton X 120Ml",
     "inspiracion": "Layton - Parfums de Marly",
     "familia": "🌳 Amaderado • 🍋 Fresco",
-    "notas": "Manzana, lavanda, mandarina, violeta, jazmín, vainilla, cardamomo, sándalo, pimienta y madera."
+    "notas": "Manzana, lavanda, mandarina, violeta, jazmín, vainilla, cardamomo, sándalo, pimienta y madera.",
+    "precio": "$52.400"
   },
   {
     "archivo": "Arab - Gold Oud X 100Ml.jpg",
     "nombre": "Arab - Gold Oud X 100Ml",
     "inspiracion": "Amber Oud Gold Edition - Al Haramain",
     "familia": "🕌 Oriental • 🍬 Dulce",
-    "notas": "Bergamota, melón, piña, ámbar, almizcle, vainilla y notas amaderadas."
+    "notas": "Bergamota, melón, piña, ámbar, almizcle, vainilla y notas amaderadas.",
+    "precio": "$49.800"
   },
   {
     "archivo": "Arab - Great Oud X 100Ml.jpg",
     "nombre": "Arab - Great Oud X 100Ml",
     "inspiracion": "Oud Is Great - Zimaya / Oud For Greatness - Initio",
     "familia": "🕌 Oriental • 🌳 Amaderado",
-    "notas": "Azafrán, nuez moscada, lavanda, madera de oud, pachulí y almizcle."
+    "notas": "Azafrán, nuez moscada, lavanda, madera de oud, pachulí y almizcle.",
+    "precio": "$49.800"
   },
   {
     "archivo": "Arab - Haltair X 120Ml.jpg",
     "nombre": "Arab - Haltair X 120Ml",
     "inspiracion": "Althaïr - Parfums de Marly",
     "familia": "🕌 Oriental • 🍬 Dulce",
-    "notas": "Canela, cardamomo, flor de azahar, bergamota, vainilla bourbon, praliné, almizcle, madera de gaiac, haba tonka."
+    "notas": "Canela, cardamomo, flor de azahar, bergamota, vainilla bourbon, praliné, almizcle, madera de gaiac, haba tonka.",
+    "precio": "$52.400"
   },
   {
     "archivo": "Arab - Sheik X 100Ml.jpg",
     "nombre": "Arab - Sheik X 100Ml",
     "inspiracion": "Asad - Lattafa",
     "familia": "🕌 Oriental • 🌶️ Especiado",
-    "notas": "Pimienta negra, tabaco, piña, pachulí, café, vainilla, ámbar, madera, benjuí y ládano."
+    "notas": "Pimienta negra, tabaco, piña, pachulí, café, vainilla, ámbar, madera, benjuí y ládano.",
+    "precio": "$62.400"
   },
   {
     "archivo": "Arab - The Nights Beast Intense X 100Ml.jpg",
     "nombre": "Arab - The Nights Beast Intense X 100Ml",
     "inspiracion": "Club de Nuit Intense Man - Armaf",
     "familia": "🌳 Amaderado • 🕌 Oriental",
-    "notas": "Piña, bergamota, grosellas negras, manzana, abedul, jazmín, rosa, almizcle, ámbar, pachulí y vainilla."
+    "notas": "Piña, bergamota, grosellas negras, manzana, abedul, jazmín, rosa, almizcle, ámbar, pachulí y vainilla.",
+    "precio": "$54.800"
   },
   {
     "archivo": "Black Yd L'elixir X 100Ml.jpg",
     "nombre": "Black Yd L'elixir X 100Ml",
     "inspiracion": "Black XS L'Excès - Paco Rabanne",
     "familia": "🌳 Amaderado • 🌶️ Especiado",
-    "notas": "Limón de Calabria, salvia, praliné, cardamomo negro y ámbar."
+    "notas": "Limón de Calabria, salvia, praliné, cardamomo negro y ámbar.",
+    "precio": "$43.800"
   },
   {
     "archivo": "G. Millionaire Gold X 100Ml.jpg",
     "nombre": "G. Millionaire Gold X 100Ml",
     "inspiracion": "One Million - Paco Rabanne",
     "familia": "🌳 Amaderado • 🌶️ Especiado",
-    "notas": "Mandarina roja, canela, cuero y ámbar."
+    "notas": "Mandarina roja, canela, cuero y ámbar.",
+    "precio": "$48.400"
   },
   {
     "archivo": "G. Millionaire Money X 100Ml.jpg",
     "nombre": "G. Millionaire Money X 100Ml",
     "inspiracion": "One Million Intense - Paco Rabanne",
     "familia": "🌶️ Especiado • 🕌 Oriental",
-    "notas": "Naranja sanguina, pimienta negra, canela, sándalo y haba tonka."
+    "notas": "Naranja sanguina, pimienta negra, canela, sándalo y haba tonka.",
+    "precio": "$43.200"
   },
   {
     "archivo": "G. Millionaire Prive X 100Ml.jpg",
     "nombre": "G. Millionaire Prive X 100Ml",
     "inspiracion": "One Million Privé - Paco Rabanne",
     "familia": "🍬 Dulce • 🌳 Amaderado",
-    "notas": "Canela, tabaco y pachulí."
+    "notas": "Canela, tabaco y pachulí.",
+    "precio": "$47.800"
   },
   {
     "archivo": "Gh Men X 100Ml.jpg",
     "nombre": "Gh Men X 100Ml",
     "inspiracion": "CH Men - Carolina Herrera",
     "familia": "🌳 Amaderado • 🌶️ Especiado",
-    "notas": "Bergamota, pomelo, nuez moscada, cuero, vainilla y azúcar quemada."
+    "notas": "Bergamota, pomelo, nuez moscada, cuero, vainilla y azúcar quemada.",
+    "precio": "$37.200"
   },
   {
     "archivo": "Good Boy X 100Ml (2).jpg",
     "nombre": "Good Boy X 100Ml",
     "inspiracion": "Bad Boy - Carolina Herrera",
     "familia": "🌶️ Especiado • 🌳 Amaderado",
-    "notas": "Pimienta, cacao y haba tonka."
+    "notas": "Pimienta, cacao y haba tonka.",
+    "precio": "$48.400"
   },
   {
     "archivo": "Good Boy X 100Ml.jpg",
     "nombre": "Good Boy X 100Ml",
     "inspiracion": "Bad Boy - Carolina Herrera",
     "familia": "🌶️ Especiado • 🌳 Amaderado",
-    "notas": "Pimienta, cacao y haba tonka."
+    "notas": "Pimienta, cacao y haba tonka.",
+    "precio": "$48.400"
   },
   {
     "archivo": "Grand Victorious X 100Ml.jpg",
     "nombre": "Grand Victorious X 100Ml",
     "inspiracion": "Invictus Gold - Paco Rabanne",
     "familia": "🌳 Amaderado • 🍋 Fresco",
-    "notas": "Pomelo, notas marinas, laurel, madera de gaiac y ámbar gris."
+    "notas": "Pomelo, notas marinas, laurel, madera de gaiac y ámbar gris.",
+    "precio": "$42.400"
   },
   {
     "archivo": "Naxus X 100Ml.jpg",
     "nombre": "Naxus X 100Ml",
     "inspiracion": "Naxos - Xerjoff",
     "familia": "🌳 Amaderado • 🍋 Fresco",
-    "notas": "Pomelo, vetiver y cedro."
+    "notas": "Pomelo, vetiver y cedro.",
+    "precio": "$52.200"
   },
   {
     "archivo": "Optimus X 100Ml.jpg",
     "nombre": "Optimus X 100Ml",
     "inspiracion": "Phantom - Paco Rabanne",
     "familia": "🍋 Fresco • 🌿 Aromático",
-    "notas": "Cítricos, lavanda y vetiver."
+    "notas": "Cítricos, lavanda y vetiver.",
+    "precio": "$56.200"
   },
   {
     "archivo": "Orchidee Noir X 100Ml.jpg",
     "nombre": "Orchidee Noir X 100Ml",
     "inspiracion": "Black Orchid - Tom Ford",
     "familia": "🕌 Oriental • 🌸 Floral",
-    "notas": "Orquídea negra, vainilla y chocolate."
+    "notas": "Orquídea negra, vainilla y chocolate.",
+    "precio": "$35.400"
   },
   {
     "archivo": "Parismania Pour Homme X 100Ml.jpg",
     "nombre": "Parismania Pour Homme X 100Ml",
     "inspiracion": "Scandal Pour Homme - Jean Paul Gaultier",
     "familia": "🕌 Oriental • 🌳 Amaderado",
-    "notas": "Mandarina, esclarea, caramelo, haba tonka y vetiver."
+    "notas": "Mandarina, esclarea, caramelo, haba tonka y vetiver.",
+    "precio": "$43.800"
   },
   {
     "archivo": "Pure Yd X 100Ml.jpg",
     "nombre": "Pure Yd X 100Ml",
     "inspiracion": "Pure XS - Paco Rabanne",
     "familia": "🌶️ Especiado • 🍬 Dulce",
-    "notas": "Jengibre, tomillo, vainilla, canela, cuero y mirra."
+    "notas": "Jengibre, tomillo, vainilla, canela, cuero y mirra.",
+    "precio": "$39.600"
   },
-  
+  {
+    "archivo": "Quantium Black X 100Ml (2).jpg",
+    "nombre": "Quantium Black X 100Ml",
+    "inspiracion": "Black Opium - Yves Saint Laurent",
+    "familia": "🍬 Dulce • 🕌 Oriental",
+    "notas": "Vainilla, café y flores exóticas.",
+    "precio": "$43.800"
+  },
   {
     "archivo": "Quantium Black X 100Ml.jpg",
     "nombre": "Quantium Black X 100Ml",
     "inspiracion": "Black Opium - Yves Saint Laurent",
     "familia": "🍬 Dulce • 🕌 Oriental",
-    "notas": "Vainilla, café y flores exóticas."
+    "notas": "Vainilla, café y flores exóticas.",
+    "precio": "$43.800"
   },
   {
     "archivo": "Victorious V X 100Ml.jpg",
     "nombre": "Victorious V X 100Ml",
     "inspiracion": "Invictus Victory - Paco Rabanne",
     "familia": "🕌 Oriental • 🍋 Fresco",
-    "notas": "Limón, pimienta rosa, lavanda, incienso, haba tonka y vainilla."
+    "notas": "Limón, pimienta rosa, lavanda, incienso, haba tonka y vainilla.",
+    "precio": "$42.400"
   },
   {
     "archivo": "Wildest Elixir X 100Ml.jpg",
     "nombre": "Wildest Elixir X 100Ml",
     "inspiracion": "Sauvage Elixir - Dior",
     "familia": "🌶️ Especiado • 🌳 Amaderado",
-    "notas": "Canela, nuez moscada, cardamomo, lavanda, regaliz y sándalo."
+    "notas": "Canela, nuez moscada, cardamomo, lavanda, regaliz y sándalo.",
+    "precio": "$40.000"
   },
   {
     "archivo": "Wildest X 100Ml.jpg",
     "nombre": "Wildest X 100Ml",
     "inspiracion": "Sauvage - Dior",
     "familia": "🌳 Amaderado • 🌶️ Especiado",
-    "notas": "Pimienta, bergamota y maderas secas."
+    "notas": "Pimienta, bergamota y maderas secas.",
+    "precio": "$40.000"
   },
   {
     "archivo": "Yd One X 100Ml.jpg",
     "nombre": "Yd One X 100Ml",
     "inspiracion": "CK One - Calvin Klein",
     "familia": "🌳 Amaderado • 🍋 Fresco",
-    "notas": "Cítricos, maderas y almizcle."
+    "notas": "Cítricos, maderas y almizcle.",
+    "precio": "$40.200"
   },
   {
     "archivo": "Yd12 Vip Black Men X 110Ml.jpg",
     "nombre": "Yd12 Vip Black Men X 110Ml",
     "inspiracion": "212 VIP Black Men - Carolina Herrera",
     "familia": "🍬 Dulce • 🌶️ Especiado",
-    "notas": "Absenta, vainilla y cuero."
+    "notas": "Absenta, vainilla y cuero.",
+    "precio": "$47.800"
   }
 ];
 
@@ -199,187 +233,230 @@ const perfumesMujer = [
     "nombre": "Arab - Amira Tous X 100Ml",
     "inspiracion": "Yara Tous - Lattafa",
     "familia": "🌸 Floral • 🍋 Fresco",
-    "notas": "Mango, coco, maracuyá, jazmín, flor de azahar, vainilla, almizcle y cachemira."
+    "notas": "Mango, coco, maracuyá, jazmín, flor de azahar, vainilla, almizcle y cachemira.",
+    "precio": "$62.400"
   },
   {
     "archivo": "Arab - Amira X 100Ml.jpg",
     "nombre": "Arab - Amira X 100Ml",
     "inspiracion": "Yara - Lattafa",
     "familia": "🕌 Oriental • 🍬 Dulce",
-    "notas": "Flores blancas, vainilla y un toque frutal."
+    "notas": "Flores blancas, vainilla y un toque frutal.",
+    "precio": "$62.400"
   },
   {
     "archivo": "Arab - Candy X 100Ml.jpg",
     "nombre": "Arab - Candy X 100Ml",
     "inspiracion": "Yara Candy - Lattafa",
     "familia": "🍬 Dulce • 🍓 Frutal",
-    "notas": "Grosellas negras, mandarina verde, fresa, gardenia, vainilla, almizcle, ámbar y sándalo."
+    "notas": "Grosellas negras, mandarina verde, fresa, gardenia, vainilla, almizcle, ámbar y sándalo.",
+    "precio": "$49.800"
   },
   {
     "archivo": "Arab - Dalilah X 100Ml.jpg",
     "nombre": "Arab - Dalilah X 100Ml",
     "inspiracion": "Delina - Parfums de Marly",
     "familia": "🕌 Oriental • 🌸 Floral",
-    "notas": "Bergamota, nuez moscada, rosa turca, peonía, vainilla, musk, cedro, incienso y vetiver."
+    "notas": "Bergamota, nuez moscada, rosa turca, peonía, vainilla, musk, cedro, incienso y vetiver.",
+    "precio": "$52.400"
   },
   {
     "archivo": "Athenea X 100Ml.jpg",
     "nombre": "Athenea X 100Ml",
     "inspiracion": "Olympea - Paco Rabanne",
     "familia": "🌸 Floral • 🌳 Amaderado",
-    "notas": "Flores blancas, sándalo y vainilla."
+    "notas": "Flores blancas, sándalo y vainilla.",
+    "precio": "$47.800"
   },
   {
     "archivo": "Baiser D'amour X 90Ml.jpg",
     "nombre": "Baiser D'amour X 90Ml",
     "inspiracion": "Amor Amor - Cacharel",
     "familia": "🌸 Floral Romántico",
-    "notas": "Flores románticas, frutas rojas y almizcle."
+    "notas": "Flores románticas, frutas rojas y almizcle.",
+    "precio": "$40.600"
   },
   {
     "archivo": "Bella L'eclat X 100Ml.jpg",
     "nombre": "Bella L'eclat X 100Ml",
     "inspiracion": "La Vie Est Belle L'Éclat - Lancôme",
     "familia": "🍬 Dulce • 🌸 Floral",
-    "notas": "Pera, flores blancas y praliné."
+    "notas": "Pera, flores blancas y praliné.",
+    "precio": "$43.600"
   },
   {
     "archivo": "Bella X 100Ml.jpg",
     "nombre": "Bella X 100Ml",
     "inspiracion": "La Vie Est Belle - Lancôme",
     "familia": "🌸 Floral • 🍬 Dulce",
-    "notas": "Grosellas negras, pera, iris, jazmín, praliné y vainilla."
+    "notas": "Grosellas negras, pera, iris, jazmín, praliné y vainilla.",
+    "precio": "$43.000"
+  },
+  {
+    "archivo": "Blooming Butterfly X 90Ml (2).jpg",
+    "nombre": "Blooming Butterfly X 90Ml",
+    "inspiracion": "La Bomba - Carolina Herrera",
+    "familia": "🌸 Floral • 🍓 Frutal",
+    "notas": "Flores frescas, frutas suaves y almizcle.",
+    "precio": "$59.600"
   },
   {
     "archivo": "Blooming Butterfly X 90Ml.jpg",
     "nombre": "Blooming Butterfly X 90Ml",
     "inspiracion": "La Bomba - Carolina Herrera",
     "familia": "🌸 Floral • 🍓 Frutal",
-    "notas": "Flores frescas, frutas suaves y almizcle."
+    "notas": "Flores frescas, frutas suaves y almizcle.",
+    "precio": "$59.600"
   },
   {
     "archivo": "D'orgeval Blue X 100Ml.jpg",
     "nombre": "D'orgeval Blue X 100Ml",
     "inspiracion": "Light Blue - Dolce & Gabbana",
     "familia": "🍋 Fresco • 🌸 Floral",
-    "notas": "Limón, flores frescas y maderas suaves."
+    "notas": "Limón, flores frescas y maderas suaves.",
+    "precio": "$38.800"
   },
   {
     "archivo": "Eva X 100Ml.jpg",
     "nombre": "Eva X 100Ml",
     "inspiracion": "Divine - Jean Paul Gaultier",
     "familia": "🌸 Floral",
-    "notas": "Jazmín, rosa y almizcle blanco."
+    "notas": "Jazmín, rosa y almizcle blanco.",
+    "precio": "$48.600"
   },
   {
     "archivo": "Eve X 70Ml.jpg",
     "nombre": "Eve X 70Ml",
     "inspiracion": "Fame - Paco Rabanne",
     "familia": "🌸 Floral • 🍋 Fresco",
-    "notas": "Manzana, flores blancas y notas limpias."
+    "notas": "Manzana, flores blancas y notas limpias.",
+    "precio": "$48.600"
   },
   {
     "archivo": "Hvngary X 100Ml.jpg",
     "nombre": "Hvngary X 100Ml",
     "inspiracion": "Bvlgari Pour Femme - Bvlgari",
     "familia": "🌸 Floral • 🌳 Amaderado",
-    "notas": "Flor de azahar, violeta, mimosa, rosa, sándalo y almizcle."
+    "notas": "Flor de azahar, violeta, mimosa, rosa, sándalo y almizcle.",
+    "precio": "$36.200"
+  },
+  {
+    "archivo": "Life Is Bella Rose X 100Ml (2).jpg",
+    "nombre": "Life Is Bella Rose X 100Ml",
+    "inspiracion": "La Vie Est Belle En Rose - Lancôme",
+    "familia": "🌸 Floral • 🍬 Dulce",
+    "notas": "Frambuesa, rosa y pachulí.",
+    "precio": "$37.200"
   },
   {
     "archivo": "Life Is Bella Rose X 100Ml.jpg",
     "nombre": "Life Is Bella Rose X 100Ml",
     "inspiracion": "La Vie Est Belle En Rose - Lancôme",
     "familia": "🌸 Floral • 🍬 Dulce",
-    "notas": "Frambuesa, rosa y pachulí."
+    "notas": "Frambuesa, rosa y pachulí.",
+    "precio": "$37.200"
   },
   {
     "archivo": "Linterviux X 100Ml.jpg",
     "nombre": "Linterviux X 100Ml",
     "inspiracion": "L'Interdit - Givenchy",
     "familia": "🌸 Floral • 🌳 Amaderado",
-    "notas": "Flores elegantes, cedro y almizcle."
+    "notas": "Flores elegantes, cedro y almizcle.",
+    "precio": "$46.200"
   },
   {
     "archivo": "Miss Millionaire Fabulous X 100Ml.jpg",
     "nombre": "Miss Millionaire Fabulous X 100Ml",
     "inspiracion": "Lady Million Fabulous - Paco Rabanne",
     "familia": "🌸 Floral • 🕌 Oriental",
-    "notas": "Mandarina, pimienta rosa, nardos, jazmín, vainilla y haba tonka."
+    "notas": "Mandarina, pimienta rosa, nardos, jazmín, vainilla y haba tonka.",
+    "precio": "$36.600"
   },
   {
     "archivo": "Miss Millionaire Gold X 100Ml.jpg",
     "nombre": "Miss Millionaire Gold X 100Ml",
     "inspiracion": "Lady Million Gold - Paco Rabanne",
     "familia": "🍬 Dulce • 🕌 Oriental",
-    "notas": "Flores dulces, miel y ámbar."
+    "notas": "Flores dulces, miel y ámbar.",
+    "precio": "$40.600"
   },
   {
     "archivo": "Miu Miu X 60Ml.jpg",
     "nombre": "Miu Miu X 60Ml",
     "inspiracion": "Ricci Ricci - Nina Ricci",
     "familia": "🌸 Floral • 🌶️ Especiado",
-    "notas": "Ruibarbo, bergamota, rosa centifolia, nardos, pachulí y sándalo."
+    "notas": "Ruibarbo, bergamota, rosa centifolia, nardos, pachulí y sándalo.",
+    "precio": "$32.400"
   },
   {
     "archivo": "My Lady Way Floral X 100Ml.jpg",
     "nombre": "My Lady Way Floral X 100Ml",
     "inspiracion": "My Way Floral - Armani",
     "familia": "🌸 Floral • 🍋 Fresco",
-    "notas": "Flor de azahar, mandarina verde, nardos, neroli y vainilla bourbon."
+    "notas": "Flor de azahar, mandarina verde, nardos, neroli y vainilla bourbon.",
+    "precio": "$43.600"
   },
   {
     "archivo": "My Lady Way X 100Ml (2).jpg",
     "nombre": "My Lady Way X 100Ml",
     "inspiracion": "My Way - Armani",
     "familia": "🌸 Floral Elegante",
-    "notas": "Azahar, jazmín y vainilla."
+    "notas": "Azahar, jazmín y vainilla.",
+    "precio": "$43.600"
   },
   {
     "archivo": "My Lady Way X 100Ml.jpg",
     "nombre": "My Lady Way X 100Ml",
     "inspiracion": "My Way - Armani",
     "familia": "🌸 Floral Elegante",
-    "notas": "Azahar, jazmín y vainilla."
+    "notas": "Azahar, jazmín y vainilla.",
+    "precio": "$43.600"
   },
   {
     "archivo": "Night's Treasure X 100Ml.jpg",
     "nombre": "Night's Treasure X 100Ml",
     "inspiracion": "La Nuit Trésor - Lancôme",
     "familia": "🍬 Dulce • 🕌 Oriental",
-    "notas": "Vainilla, ámbar y notas orientales."
+    "notas": "Vainilla, ámbar y notas orientales.",
+    "precio": "$45.200"
   },
   {
     "archivo": "Orixa X 50Ml.jpg",
     "nombre": "Orixa X 50Ml",
     "inspiracion": "L'Eau d'Issey - Issey Miyake",
     "familia": "🌸 Floral • 🌊 Acuático",
-    "notas": "Loto, melón, fresia, agua de rosas, lirio de los valles y almizcle."
+    "notas": "Loto, melón, fresia, agua de rosas, lirio de los valles y almizcle.",
+    "precio": "$30.800"
   },
   {
     "archivo": "Sutil X 75Ml.jpg",
     "nombre": "Sutil X 75Ml",
     "inspiracion": "Heiress - Paris Hilton",
     "familia": "🍓 Frutal • 🌸 Floral",
-    "notas": "Maracuyá, naranja, durazno, champán, madreselva y haba tonka."
+    "notas": "Maracuyá, naranja, durazno, champán, madreselva y haba tonka.",
+    "precio": "$30.600"
   },
   {
     "archivo": "Yd Irresistible X 100Ml.jpg",
     "nombre": "Yd Irresistible X 100Ml",
     "inspiracion": "Very Irresistible - Givenchy",
     "familia": "🌸 Floral • 🌿 Aromático",
-    "notas": "Rosa, peonía, anís estrellado y verbena."
+    "notas": "Rosa, peonía, anís estrellado y verbena.",
+    "precio": "$38.200"
   },
   {
     "archivo": "Yd'licious X 100Ml.jpg",
     "nombre": "Yd'licious X 100Ml",
     "inspiracion": "Be Delicious - Donna Karan",
     "familia": "🍓 Frutal • 🍋 Fresco",
-    "notas": "Manzana verde, pepino, pomelo, magnolia y sándalo."
+    "notas": "Manzana verde, pepino, pomelo, magnolia y sándalo.",
+    "precio": "$39.600"
   }
 ];
 
 function construirLinkWsp(perfume) {
-  const texto = `Hola Aeris Fragancias! Me interesa consultar por el perfume: ${perfume.nombre} (Inspirado en: ${perfume.inspiracion})`;
+  const precioTexto = perfume.precio ? ` (${perfume.precio})` : "";
+  const texto = `Hola Aeris Fragancias! Quería consultar stock por el perfume: ${perfume.nombre}${precioTexto} - Inspirado en: ${perfume.inspiracion}`;
   return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -389,12 +466,19 @@ function abrirModalPerfume(perfume, carpeta) {
 
   const rutaImagen = `img/${carpeta}/${encodeURIComponent(perfume.archivo)}`;
   document.getElementById("modalPerfumeTitulo").textContent = perfume.nombre;
+
   const imgEl = document.getElementById("modalPerfumeImg");
   imgEl.src = rutaImagen;
   imgEl.alt = perfume.nombre;
-  document.getElementById("modalPerfumeInspiracion").textContent = perfume.inspiracion;
-  document.getElementById("modalPerfumeFamilia").textContent = perfume.familia;
-  document.getElementById("modalPerfumeNotas").textContent = perfume.notas;
+
+  const precioEl = document.getElementById("modalPerfumePrecio");
+  if (precioEl) {
+    precioEl.textContent = perfume.precio ? perfume.precio : "Consultar precio";
+  }
+
+  document.getElementById("modalPerfumeInspiracion").textContent = perfume.inspiracion || "—";
+  document.getElementById("modalPerfumeFamilia").textContent = perfume.familia || "—";
+  document.getElementById("modalPerfumeNotas").textContent = perfume.notas || "—";
   document.getElementById("modalPerfumeWsp").href = construirLinkWsp(perfume);
 
   const modalInst = bootstrap.Modal.getOrCreateInstance(modalEl);
@@ -404,6 +488,9 @@ function abrirModalPerfume(perfume, carpeta) {
 function crearCardHtml(perfume, carpeta, colClasses) {
   const rutaImagen = `img/${carpeta}/${encodeURIComponent(perfume.archivo)}`;
   const linkWsp = construirLinkWsp(perfume);
+  const precioHtml = perfume.precio
+    ? `<p class="precio-card mb-3">${perfume.precio}</p>`
+    : `<p class="precio-card mb-3" style="color: var(--aeris-muted); font-size: 0.9rem;">Precio a consultar</p>`;
 
   return `
     <div class="${colClasses}">
@@ -415,13 +502,16 @@ function crearCardHtml(perfume, carpeta, colClasses) {
         <div class="card-body d-flex flex-column justify-content-between text-center">
           <div>
             <h5 class="card-title fs-6 mb-1" style="color: var(--aeris-text);">${perfume.nombre}</h5>
-            <p class="inspiracion-texto mb-2">Inspirado en: ${perfume.inspiracion}</p>
-            <p class="familia-texto mb-1">${perfume.familia}</p>
-            <p class="notas-texto mb-3">${perfume.notas}</p>
+            ${precioHtml}
           </div>
-          <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
-            <i class="bi bi-whatsapp me-1"></i> Comprar
-          </a>
+          <div class="d-grid gap-2">
+            <a href="${linkWsp}" target="_blank" class="btn btn-aeris w-100">
+              <i class="bi bi-whatsapp me-1"></i> Consultar stock
+            </a>
+            <button type="button" class="btn btn-outline-aeris w-100" data-action="abrir-modal" data-archivo="${perfume.archivo}" data-carpeta="${carpeta}">
+              <i class="bi bi-info-circle me-1"></i> Ver detalles
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -429,9 +519,9 @@ function crearCardHtml(perfume, carpeta, colClasses) {
 }
 
 function vincularEventosModal(contenedor, lista, carpeta) {
-  contenedor.querySelectorAll('[data-action="abrir-modal"]').forEach((wrap) => {
-    wrap.addEventListener("click", () => {
-      const archivo = wrap.getAttribute("data-archivo");
+  contenedor.querySelectorAll('[data-action="abrir-modal"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      const archivo = el.getAttribute("data-archivo");
       const encontrado = lista.find((item) => item.archivo === archivo);
       if (encontrado) {
         abrirModalPerfume(encontrado, carpeta);
@@ -470,10 +560,10 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((entry) => crearCardHtml(entry.perfume, entry.carpeta, "col-12 col-sm-6 col-lg-3"))
       .join("");
 
-    contDestacados.querySelectorAll('[data-action="abrir-modal"]').forEach((wrap) => {
-      wrap.addEventListener("click", () => {
-        const archivo = wrap.getAttribute("data-archivo");
-        const carpeta = wrap.getAttribute("data-carpeta");
+    contDestacados.querySelectorAll('[data-action="abrir-modal"]').forEach((el) => {
+      el.addEventListener("click", () => {
+        const archivo = el.getAttribute("data-archivo");
+        const carpeta = el.getAttribute("data-carpeta");
         const pool = carpeta === "HOMBRE JPG" ? perfumesHombre : perfumesMujer;
         const encontrado = pool.find((item) => item.archivo === archivo);
         if (encontrado) {
@@ -492,7 +582,8 @@ document.addEventListener("DOMContentLoaded", () => {
         p.nombre.toLowerCase().includes(texto) ||
         p.inspiracion.toLowerCase().includes(texto) ||
         p.familia.toLowerCase().includes(texto) ||
-        p.notas.toLowerCase().includes(texto)
+        p.notas.toLowerCase().includes(texto) ||
+        (p.precio && p.precio.toLowerCase().includes(texto))
       );
       renderizarCatalogo(filtrados, "HOMBRE JPG", "contenedor-hombre");
     });
@@ -507,7 +598,8 @@ document.addEventListener("DOMContentLoaded", () => {
         p.nombre.toLowerCase().includes(texto) ||
         p.inspiracion.toLowerCase().includes(texto) ||
         p.familia.toLowerCase().includes(texto) ||
-        p.notas.toLowerCase().includes(texto)
+        p.notas.toLowerCase().includes(texto) ||
+        (p.precio && p.precio.toLowerCase().includes(texto))
       );
       renderizarCatalogo(filtrados, "MUJER JPG", "contenedor-mujer");
     });
