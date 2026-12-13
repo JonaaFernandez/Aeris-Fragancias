@@ -74,11 +74,11 @@ const perfumesHombre = [
     "precio": "$43.800"
   },
   {
-    "archivo": "G. Millionaire Gold X 100Ml.jpg",
-    "nombre": "G. Millionaire Gold X 100Ml",
-    "inspiracion": "One Million - Paco Rabanne",
-    "familia": "🌳 Amaderado • 🌶️ Especiado",
-    "notas": "Mandarina roja, canela, cuero y ámbar.",
+    "archivo": "Luomo Elixir X 100Ml.jpg",
+    "nombre": "Luomo Elixir X 100Ml",
+    "inspiracion": "Le Male Elixir - Jean Paul Gaultier",
+    "familia": "🕌 Oriental • 🍬 Dulce • 🌿 Aromático",
+    "notas": "Lavanda, menta, vainilla, benjuí, haba tonka, miel y tabaco.",
     "precio": "$48.400"
   },
   {
@@ -291,14 +291,6 @@ const perfumesMujer = [
     "familia": "🌸 Floral • 🍬 Dulce",
     "notas": "Grosellas negras, pera, iris, jazmín, praliné y vainilla.",
     "precio": "$43.000"
-  },
-  {
-    "archivo": "Blooming Butterfly X 90Ml (2).jpg",
-    "nombre": "Blooming Butterfly X 90Ml",
-    "inspiracion": "La Bomba - Carolina Herrera",
-    "familia": "🌸 Floral • 🍓 Frutal",
-    "notas": "Flores frescas, frutas suaves y almizcle.",
-    "precio": "$59.600"
   },
   {
     "archivo": "Blooming Butterfly X 90Ml.jpg",
