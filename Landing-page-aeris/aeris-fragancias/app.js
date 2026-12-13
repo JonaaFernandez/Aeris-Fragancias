@@ -170,14 +170,6 @@ const perfumesHombre = [
     "precio": "$39.600"
   },
   {
-    "archivo": "Quantium Black X 100Ml (2).jpg",
-    "nombre": "Quantium Black X 100Ml",
-    "inspiracion": "Black Opium - Yves Saint Laurent",
-    "familia": "🍬 Dulce • 🕌 Oriental",
-    "notas": "Vainilla, café y flores exóticas.",
-    "precio": "$43.800"
-  },
-  {
     "archivo": "Quantium Black X 100Ml.jpg",
     "nombre": "Quantium Black X 100Ml",
     "inspiracion": "Black Opium - Yves Saint Laurent",
