@@ -216,3 +216,15 @@ footer.bg-aeris {
   color: var(--aeris-bg);
   transform: translateY(-3px) scale(1.04);
 }
+
+/* Transición suave para los perfumes destacados */
+#contenedor-destacados {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#contenedor-destacados.destacados-saliendo {
+  opacity: 0;
+  transform: translateY(10px);
+}

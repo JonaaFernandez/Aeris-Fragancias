@@ -50,6 +50,14 @@ const perfumesHombre = [
     "precio": "$52.400"
   },
   {
+    "archivo": "Kuniak x100 ml.jpeg",
+    "nombre": "Arab - Kuniak X 100Ml",
+    "inspiracion": "Khamrah - Lattafa",
+    "familia": "🕌 Oriental • 🍬 Dulce",
+    "notas": "Coñac, canela, haba tonka, roble, praliné, vainilla y sándalo.",
+    "precio": "$55.400"
+  },
+  {
     "archivo": "Arab - Sheik X 100Ml.jpg",
     "nombre": "Arab - Sheik X 100Ml",
     "inspiracion": "Asad - Lattafa",
@@ -74,12 +82,12 @@ const perfumesHombre = [
     "precio": "$43.800"
   },
   {
-    "archivo": "Luomo Elixir X 100Ml.jpg",
-    "nombre": "Luomo Elixir X 100Ml",
-    "inspiracion": "Le Male Elixir - Jean Paul Gaultier",
-    "familia": "🕌 Oriental • 🍬 Dulce • 🌿 Aromático",
-    "notas": "Lavanda, menta, vainilla, benjuí, haba tonka, miel y tabaco.",
-    "precio": "$48.400"
+    "archivo": "Dorgeval Code Men x 100 ml.jpeg",
+    "nombre": "D'orgeval Code Men X 100Ml",
+    "inspiracion": "Armani Code - Giorgio Armani",
+    "familia": "🕌 Oriental • 🌶️ Especiado",
+    "notas": "Limón, bergamota, anís estrellado, flor del olivo, madera de gaiac, cuero, tabaco y haba tonka.",
+    "precio": "$42.000"
   },
   {
     "archivo": "G. Millionaire Money X 100Ml.jpg",
@@ -98,17 +106,9 @@ const perfumesHombre = [
     "precio": "$47.800"
   },
   {
-    "archivo": "Gh Men X 100Ml.jpg",
-    "nombre": "Gh Men X 100Ml",
-    "inspiracion": "CH Men - Carolina Herrera",
-    "familia": "🌳 Amaderado • 🌶️ Especiado",
-    "notas": "Bergamota, pomelo, nuez moscada, cuero, vainilla y azúcar quemada.",
-    "precio": "$37.200"
-  },
-  {
-    "archivo": "Good Boy X 100Ml (2).jpg",
-    "nombre": "Good Boy X 100Ml",
-    "inspiracion": "Bad Boy - Carolina Herrera",
+    "archivo": "Good Boy Parfum X 100Ml.jpg",
+    "nombre": "Good Boy Parfum X 100Ml",
+    "inspiracion": "Bad Boy Parfums - Carolina Herrera",
     "familia": "🌶️ Especiado • 🌳 Amaderado",
     "notas": "Pimienta, cacao y haba tonka.",
     "precio": "$48.400"
@@ -116,7 +116,7 @@ const perfumesHombre = [
   {
     "archivo": "Good Boy X 100Ml.jpg",
     "nombre": "Good Boy X 100Ml",
-    "inspiracion": "Bad Boy - Carolina Herrera",
+    "inspiracion": "Bad Boy Parfums - Carolina Herrera",
     "familia": "🌶️ Especiado • 🌳 Amaderado",
     "notas": "Pimienta, cacao y haba tonka.",
     "precio": "$48.400"
@@ -128,6 +128,14 @@ const perfumesHombre = [
     "familia": "🌳 Amaderado • 🍋 Fresco",
     "notas": "Pomelo, notas marinas, laurel, madera de gaiac y ámbar gris.",
     "precio": "$42.400"
+  },
+  {
+    "archivo": "Luomo Elixir X 100Ml.jpg",
+    "nombre": "Luomo Elixir X 100Ml",
+    "inspiracion": "Le Male Elixir - Jean Paul Gaultier",
+    "familia": "🕌 Oriental • 🍬 Dulce • 🌿 Aromático",
+    "notas": "Lavanda, menta, vainilla, benjuí, haba tonka, miel y tabaco.",
+    "precio": "$48.400"
   },
   {
     "archivo": "Naxus X 100Ml.jpg",
@@ -200,6 +208,14 @@ const perfumesHombre = [
     "familia": "🌳 Amaderado • 🌶️ Especiado",
     "notas": "Pimienta, bergamota y maderas secas.",
     "precio": "$40.000"
+  },
+  {
+    "archivo": "Xavier rouge x 100 ml.jpeg",
+    "nombre": "Xavier Rouge X 100Ml",
+    "inspiracion": "Xeryus Rouge - Givenchy",
+    "familia": "🕌 Oriental • 🌸 Floral • 🌳 Amaderado",
+    "notas": "Azafrán, jazmín, madera de ámbar, ámbar gris, resina de abeto y cedro.",
+    "precio": "$35.000"
   },
   {
     "archivo": "Yd One X 100Ml.jpg",
@@ -341,6 +357,14 @@ const perfumesMujer = [
     "precio": "$37.200"
   },
   {
+    "archivo": "Arab - Great Musk x 100ml.jpg",
+    "nombre": "Arab - Great Musk X 100Ml",
+    "inspiracion": "Musk Is Great - Zimaya / Musk Therapy - Initio",
+    "familia": "🌸 Floral • 🌳 Amaderado • 🤍 Almizcle",
+    "notas": "Bergamota, mandarina, magnolia, grosellas negras, sándalo, almizcle blanco y almizcle rosa.",
+    "precio": "$50.000"
+  },
+  {
     "archivo": "Linterviux X 100Ml.jpg",
     "nombre": "Linterviux X 100Ml",
     "inspiracion": "L'Interdit - Givenchy",
@@ -380,14 +404,7 @@ const perfumesMujer = [
     "notas": "Flor de azahar, mandarina verde, nardos, neroli y vainilla bourbon.",
     "precio": "$43.600"
   },
-  {
-    "archivo": "My Lady Way X 100Ml (2).jpg",
-    "nombre": "My Lady Way X 100Ml",
-    "inspiracion": "My Way - Armani",
-    "familia": "🌸 Floral Elegante",
-    "notas": "Azahar, jazmín y vainilla.",
-    "precio": "$43.600"
-  },
+ 
   {
     "archivo": "My Lady Way X 100Ml.jpg",
     "nombre": "My Lady Way X 100Ml",
@@ -530,31 +547,101 @@ function renderizarCatalogo(listaPerfumes, carpeta, idContenedor) {
   vincularEventosModal(contenedor, listaPerfumes, carpeta);
 }
 
+function obtenerCuatroAleatorios(pool) {
+  const copia = [...pool];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia.slice(0, 4);
+}
+
+function pintarCardsDestacados(contDestacados) {
+  const poolTotal = [
+    ...perfumesHombre.map((perfume) => ({ perfume, carpeta: "HOMBRE JPG" })),
+    ...perfumesMujer.map((perfume) => ({ perfume, carpeta: "MUJER JPG" }))
+  ];
+
+  const seleccionados = obtenerCuatroAleatorios(poolTotal);
+
+  contDestacados.innerHTML = seleccionados
+    .map((entry) => crearCardHtml(entry.perfume, entry.carpeta, "col-12 col-sm-6 col-lg-3"))
+    .join("");
+
+  contDestacados.querySelectorAll('[data-action="abrir-modal"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      const archivo = el.getAttribute("data-archivo");
+      const carpeta = el.getAttribute("data-carpeta");
+      const pool = carpeta === "HOMBRE JPG" ? perfumesHombre : perfumesMujer;
+      const encontrado = pool.find((item) => item.archivo === archivo);
+      if (encontrado) {
+        abrirModalPerfume(encontrado, carpeta);
+      }
+    });
+  });
+}
+
+function renderizarDestacadosAleatorios(contDestacados, conAnimacion = false) {
+  if (!conAnimacion) {
+    pintarCardsDestacados(contDestacados);
+    return;
+  }
+
+  contDestacados.style.minHeight = `${contDestacados.offsetHeight}px`;
+  contDestacados.classList.add("destacados-saliendo");
+
+  setTimeout(() => {
+    pintarCardsDestacados(contDestacados);
+    requestAnimationFrame(() => {
+      contDestacados.classList.remove("destacados-saliendo");
+      setTimeout(() => {
+        contDestacados.style.minHeight = "";
+      }, 450);
+    });
+  }, 450);
+}
+
+function actualizarCantidadesBotones() {
+  const spanHombre = document.getElementById("contador-hombre");
+  if (spanHombre) spanHombre.textContent = perfumesHombre.length;
+
+  const spanMujer = document.getElementById("contador-mujer");
+  if (spanMujer) spanMujer.textContent = perfumesMujer.length;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  actualizarCantidadesBotones();
+
   const contDestacados = document.getElementById("contenedor-destacados");
   if (contDestacados) {
-    const destacados = [
-      { perfume: perfumesHombre[0], carpeta: "HOMBRE JPG" },
-      { perfume: perfumesHombre[14], carpeta: "HOMBRE JPG" },
-      { perfume: perfumesMujer[1], carpeta: "MUJER JPG" },
-      { perfume: perfumesMujer[21], carpeta: "MUJER JPG" }
-    ];
+    renderizarDestacadosAleatorios(contDestacados, false);
 
-    contDestacados.innerHTML = destacados
-      .map((entry) => crearCardHtml(entry.perfume, entry.carpeta, "col-12 col-sm-6 col-lg-3"))
-      .join("");
+    let intervaloDestacados = setInterval(() => {
+      renderizarDestacadosAleatorios(contDestacados, true);
+    }, 4500);
 
-    contDestacados.querySelectorAll('[data-action="abrir-modal"]').forEach((el) => {
-      el.addEventListener("click", () => {
-        const archivo = el.getAttribute("data-archivo");
-        const carpeta = el.getAttribute("data-carpeta");
-        const pool = carpeta === "HOMBRE JPG" ? perfumesHombre : perfumesMujer;
-        const encontrado = pool.find((item) => item.archivo === archivo);
-        if (encontrado) {
-          abrirModalPerfume(encontrado, carpeta);
-        }
-      });
+    contDestacados.addEventListener("mouseenter", () => {
+      clearInterval(intervaloDestacados);
     });
+    contDestacados.addEventListener("mouseleave", () => {
+      clearInterval(intervaloDestacados);
+      intervaloDestacados = setInterval(() => {
+        renderizarDestacadosAleatorios(contDestacados, true);
+      }, 4500);
+    });
+
+    const modalEl = document.getElementById("modalPerfume");
+    if (modalEl) {
+      modalEl.addEventListener("show.bs.modal", () => {
+        clearInterval(intervaloDestacados);
+      });
+      modalEl.addEventListener("hidden.bs.modal", () => {
+        clearInterval(intervaloDestacados);
+        intervaloDestacados = setInterval(() => {
+          renderizarDestacadosAleatorios(contDestacados, true);
+        }, 4500);
+      });
+    }
   }
 
   if (document.getElementById("contenedor-hombre")) {
