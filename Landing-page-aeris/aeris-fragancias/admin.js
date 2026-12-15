@@ -193,9 +193,7 @@ async function guardarPrecioRapido(id) {
 }
 
 async function eliminarPerfume(id, nombre) {
-  const ok = confirm(`¿Seguro que querés ELIMINAR PERMANENTEMENTE "${nombre}" del catálogo?
-
-Si solo se quedó sin stock temporalmente, te conviene cambiar su estado a "SIN STOCK".`);
+  const ok = confirm(`¿Seguro que querés ELIMINAR PERMANENTEMENTE "${nombre}" del catálogo?\n\nSi solo se quedó sin stock temporalmente, te conviene cambiar su estado a "SIN STOCK".`);
   if (!ok) return;
 
   try {
@@ -338,9 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mostrarToast("¡57 perfumes importados correctamente a la nube!");
         await cargarInventarioAdmin();
       } catch (err) {
-        alert("Error al importar: " + err.message + "
-
-Verificá que las Reglas de Firestore permitan escritura.");
+        alert("Error al importar: " + err.message + "\n\nVerificá que las Reglas de Firestore permitan escritura.");
         btnImportar.disabled = false;
         btnImportar.innerHTML = `<i class="bi bi-magic me-1"></i> Cargar mis 57 perfumes ahora`;
       }
