@@ -1,4 +1,5 @@
 let inventarioAdmin = [];
+let ventasAdmin = [];
 let imagenComprimidaBase64 = "";
 
 function mostrarToast(mensaje) {
@@ -10,7 +11,27 @@ function mostrarToast(mensaje) {
   toast.show();
 }
 
-// Comprime cualquier foto subida desde el celular o PC a JPG limpio (máx 650px) para guardar rápido en Firestore sin gastar Storage
+function copiarLinkVendedor(vendedor) {
+  const base = window.location.origin + window.location.pathname.replace(/admin\.html$/i, "index.html");
+  const urlFinal = vendedor ? `${base}?v=${encodeURIComponent(vendedor)}` : base;
+  navigator.clipboard.writeText(urlFinal).then(() => {
+    mostrarToast(`Link copiado: ${urlFinal}`);
+  }).catch(() => {
+    prompt("Copiá este link para compartir:", urlFinal);
+  });
+}
+
+function parsearPrecioNumero(textoPrecio) {
+  if (!textoPrecio) return 0;
+  const limpio = String(textoPrecio).replace(/[^0-9]/g, "");
+  return limpio ? parseInt(limpio, 10) : 0;
+}
+
+function formatearMonedaArs(num) {
+  const n = Math.round(Number(num) || 0);
+  return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
 function comprimirImagenArchivo(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -92,6 +113,7 @@ function renderizarTablaAdmin() {
       const carpeta = (p.genero || "").toLowerCase() === "mujer" ? "MUJER JPG" : "HOMBRE JPG";
       const imgSrc = obtenerRutaImagen(p, carpeta);
       const estadoActual = p.estado || "disponible";
+      const etiqHtml = p.etiqueta ? `<span class="badge text-bg-warning ms-1" style="font-size: 0.7rem;">${p.etiqueta}</span>` : "";
 
       return `
         <tr>
@@ -99,7 +121,7 @@ function renderizarTablaAdmin() {
             <img src="${imgSrc}" alt="${p.nombre}" class="thumb-admin" onerror="this.src='./img/logo.png'">
           </td>
           <td>
-            <div class="fw-semibold" style="color: var(--aeris-text);">${p.nombre}</div>
+            <div class="fw-semibold" style="color: var(--aeris-text);">${p.nombre} ${etiqHtml}</div>
             <small style="color: var(--aeris-muted);">${p.inspiracion || "Sin inspiración cargada"}</small>
           </td>
           <td>
@@ -108,7 +130,7 @@ function renderizarTablaAdmin() {
             </span>
           </td>
           <td>
-            <div class="input-group input-group-sm" style="max-width: 155px;">
+            <div class="input-group input-group-sm" style="max-width: 150px;">
               <input type="text" class="form-control precio-inline-input" id="precio_${p.id}" value="${p.precio || ""}" placeholder="$0">
               <button class="btn btn-outline-aeris" type="button" title="Guardar precio" onclick="guardarPrecioRapido('${p.id}')">
                 <i class="bi bi-check-lg"></i>
@@ -124,6 +146,9 @@ function renderizarTablaAdmin() {
           </td>
           <td class="text-end">
             <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-success" title="Registrar venta de este perfume" onclick="abrirModalVenta('${p.id}')">
+                <i class="bi bi-currency-dollar"></i>
+              </button>
               <button class="btn btn-outline-aeris" title="Editar ficha completa" onclick="abrirModalEditor('${p.id}')">
                 <i class="bi bi-pencil"></i>
               </button>
@@ -135,6 +160,14 @@ function renderizarTablaAdmin() {
         </tr>
       `;
     })
+    .join("");
+}
+
+function actualizarDatalistPerfumes() {
+  const dl = document.getElementById("listaPerfumesDatalist");
+  if (!dl) return;
+  dl.innerHTML = inventarioAdmin
+    .map((p) => `<option value="${p.nombre}">`)
     .join("");
 }
 
@@ -158,8 +191,85 @@ async function cargarInventarioAdmin() {
   });
 
   inventarioAdmin = lista.sort((a, b) => (a.nombre || "").localeCompare(b.nombre || "", "es"));
+  actualizarDatalistPerfumes();
   actualizarEstadisticas();
   renderizarTablaAdmin();
+}
+
+async function cargarVentasAdmin() {
+  try {
+    const snap = await db.collection("ventas").orderBy("timestamp", "desc").get();
+    ventasAdmin = [];
+    snap.forEach((doc) => {
+      ventasAdmin.push({ id: doc.id, ...doc.data() });
+    });
+  } catch (err) {
+    // Fallback si aún no existe índice o colección
+    const snap = await db.collection("ventas").get();
+    ventasAdmin = [];
+    snap.forEach((doc) => {
+      ventasAdmin.push({ id: doc.id, ...doc.data() });
+    });
+    ventasAdmin.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  }
+
+  renderizarTablaVentas();
+}
+
+function renderizarTablaVentas() {
+  const tbody = document.getElementById("tablaVentasBody");
+  if (!tbody) return;
+
+  const totalFacturado = ventasAdmin.reduce((acc, v) => acc + (Number(v.precioNum) || 0), 0);
+  const totalMarcos = ventasAdmin.reduce((acc, v) => acc + (Number(v.gananciaMarcosNum ?? v.comisionNum) || 0), 0);
+  const totalJona = ventasAdmin.reduce((acc, v) => {
+    if (v.reglaCodigo === "jona_20_30") return acc + (Number(v.recuperaDuenoNum) || 0);
+    return acc;
+  }, 0);
+
+  document.getElementById("statVentasTotal").textContent = formatearMonedaArs(totalFacturado);
+  document.getElementById("statVentasMarcos").textContent = formatearMonedaArs(totalMarcos);
+  document.getElementById("statVentasJona").textContent = formatearMonedaArs(totalJona);
+
+  if (ventasAdmin.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4" style="color: var(--aeris-muted);">Aún no hay ventas registradas.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = ventasAdmin
+    .map((v) => {
+      const marcosVal = Number(v.gananciaMarcosNum ?? v.comisionNum) || 0;
+      const duenoVal = Number(v.recuperaDuenoNum ?? Math.max(0, (Number(v.precioNum) || 0) - marcosVal)) || 0;
+      return `
+        <tr>
+          <td class="small" style="color: var(--aeris-muted);">${v.fechaTexto || "—"}</td>
+          <td class="fw-semibold">${v.perfumeNombre || "—"}</td>
+          <td><span class="badge bg-secondary">${v.vendedor || "—"}</span></td>
+          <td class="small">${v.reglaTexto || "—"}</td>
+          <td class="fw-bold" style="color: var(--aeris-gold);">${formatearMonedaArs(v.precioNum)}</td>
+          <td class="text-info fw-semibold">${formatearMonedaArs(marcosVal)}</td>
+          <td class="text-success fw-semibold">${formatearMonedaArs(duenoVal)}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" title="Borrar registro" onclick="eliminarVenta('${v.id}')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+async function eliminarVenta(id) {
+  if (!confirm("¿Eliminar este registro de venta?")) return;
+  try {
+    await db.collection("ventas").doc(id).delete();
+    ventasAdmin = ventasAdmin.filter((v) => v.id !== id);
+    renderizarTablaVentas();
+    mostrarToast("Registro de venta eliminado");
+  } catch (err) {
+    alert("Error al eliminar venta: " + err.message);
+  }
 }
 
 async function cambiarEstadoRapido(id, selectEl) {
@@ -222,6 +332,7 @@ function abrirModalEditor(id = null) {
     document.getElementById("editGenero").value = "hombre";
     document.getElementById("editPrecio").value = "";
     document.getElementById("editEstado").value = "disponible";
+    document.getElementById("editEtiqueta").value = "";
     document.getElementById("editInspiracion").value = "";
     document.getElementById("editFamilia").value = "";
     document.getElementById("editNotas").value = "";
@@ -239,6 +350,7 @@ function abrirModalEditor(id = null) {
     document.getElementById("editGenero").value = (p.genero || "hombre").toLowerCase();
     document.getElementById("editPrecio").value = p.precio || "";
     document.getElementById("editEstado").value = p.estado || "disponible";
+    document.getElementById("editEtiqueta").value = p.etiqueta || "";
     document.getElementById("editInspiracion").value = p.inspiracion || "";
     document.getElementById("editFamilia").value = p.familia || "";
     document.getElementById("editNotas").value = p.notas || "";
@@ -252,18 +364,71 @@ function abrirModalEditor(id = null) {
   modal.show();
 }
 
+function recalcularPreviewComision() {
+  const precio = Number(document.getElementById("ventaPrecioNum").value) || 0;
+  const regla = document.getElementById("ventaRegla").value;
+
+  let gananciaMarcos = 0;
+  let recuperaDueno = 0;
+  let detalle = "";
+
+  if (regla === "jona_20_30") {
+    // 30% Marcos | 70% Jona/Constanza (50% recupero costo + 20% ganancia)
+    gananciaMarcos = Math.round(precio * 0.30);
+    const costo = Math.round(precio * 0.50);
+    const ganJona = Math.round(precio * 0.20);
+    recuperaDueno = costo + ganJona;
+    detalle = `Desglose Jona/Constanza: ${formatearMonedaArs(costo)} (50% costo) + ${formatearMonedaArs(ganJona)} (20% ganancia)`;
+  } else if (regla === "marcos_100") {
+    // 100% Marcos
+    gananciaMarcos = precio;
+    recuperaDueno = 0;
+    detalle = "100% de la venta queda para Marcos";
+  } else {
+    // adrian_50_50: 50% Marcos | 50% Adrián
+    gananciaMarcos = Math.round(precio * 0.50);
+    recuperaDueno = precio - gananciaMarcos;
+    detalle = "50% ganancia para Marcos y 50% recupero para Adrián";
+  }
+
+  document.getElementById("ventaPreviewMarcos").textContent = formatearMonedaArs(gananciaMarcos);
+  document.getElementById("ventaPreviewDueno").textContent = formatearMonedaArs(recuperaDueno);
+  document.getElementById("ventaPreviewDetalle").textContent = detalle;
+  return { gananciaMarcos, recuperaDueno };
+}
+
+function abrirModalVenta(perfumeId = "") {
+  const modalEl = document.getElementById("modalRegistrarVenta");
+  document.getElementById("ventaPerfumeId").value = perfumeId || "";
+  document.getElementById("ventaMarcarSinStock").checked = false;
+
+  if (perfumeId) {
+    const p = inventarioAdmin.find((item) => item.id === perfumeId);
+    if (p) {
+      document.getElementById("ventaPerfumeNombre").value = p.nombre || "";
+      document.getElementById("ventaPrecioNum").value = parsearPrecioNumero(p.precio);
+    }
+  } else {
+    document.getElementById("ventaPerfumeNombre").value = "";
+    document.getElementById("ventaPrecioNum").value = "";
+  }
+
+  recalcularPreviewComision();
+  bootstrap.Modal.getOrCreateInstance(modalEl).show();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const seccionLogin = document.getElementById("seccionLogin");
   const seccionPanel = document.getElementById("seccionPanel");
   const btnSalir = document.getElementById("btnCerrarSesion");
 
-  // Escuchar sesión de Firebase Auth
   auth.onAuthStateChanged(async (user) => {
     if (user) {
       seccionLogin.classList.add("d-none");
       seccionPanel.classList.remove("d-none");
       btnSalir.classList.remove("d-none");
       await cargarInventarioAdmin();
+      await cargarVentasAdmin();
     } else {
       seccionLogin.classList.remove("d-none");
       seccionPanel.classList.add("d-none");
@@ -271,7 +436,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Formulario Login
   document.getElementById("formLogin").addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = document.getElementById("loginEmail").value.trim();
@@ -287,12 +451,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Cerrar sesión
   btnSalir.addEventListener("click", () => {
     auth.signOut();
   });
 
-  // Importación inicial de los 57 perfumes existentes a Firestore
   const btnImportar = document.getElementById("btnImportarInicial");
   if (btnImportar) {
     btnImportar.addEventListener("click", async () => {
@@ -313,6 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
             archivo: p.archivo || "",
             carpeta: "HOMBRE JPG",
             imagenUrl: "",
+            etiqueta: "",
             estado: "disponible"
           });
         });
@@ -328,6 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
             archivo: p.archivo || "",
             carpeta: "MUJER JPG",
             imagenUrl: "",
+            etiqueta: "",
             estado: "disponible"
           });
         });
@@ -343,7 +507,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Vista previa al seleccionar foto desde dispositivo
   document.getElementById("editFotoFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -355,7 +518,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Vista previa al pegar URL
   document.getElementById("editImagenUrl").addEventListener("input", (e) => {
     const url = e.target.value.trim();
     if (url && !imagenComprimidaBase64) {
@@ -363,7 +525,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Guardar perfume nuevo o editado
   document.getElementById("formEditorPerfume").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btnGuardar = document.getElementById("btnGuardarPerfume");
@@ -379,6 +540,7 @@ document.addEventListener("DOMContentLoaded", () => {
       genero: genero,
       precio: document.getElementById("editPrecio").value.trim(),
       estado: document.getElementById("editEstado").value,
+      etiqueta: document.getElementById("editEtiqueta").value,
       inspiracion: document.getElementById("editInspiracion").value.trim(),
       familia: document.getElementById("editFamilia").value.trim(),
       notas: document.getElementById("editNotas").value.trim(),
@@ -406,7 +568,64 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Filtros en vivo
+  // Listeners modal de ventas
+  document.getElementById("ventaPrecioNum").addEventListener("input", recalcularPreviewComision);
+  document.getElementById("ventaRegla").addEventListener("change", recalcularPreviewComision);
+  document.getElementById("ventaPerfumeNombre").addEventListener("change", (e) => {
+    const val = e.target.value.trim().toLowerCase();
+    const enc = inventarioAdmin.find((p) => (p.nombre || "").toLowerCase() === val);
+    if (enc) {
+      document.getElementById("ventaPerfumeId").value = enc.id;
+      if (!document.getElementById("ventaPrecioNum").value) {
+        document.getElementById("ventaPrecioNum").value = parsearPrecioNumero(enc.precio);
+        recalcularPreviewComision();
+      }
+    }
+  });
+
+  document.getElementById("formRegistrarVenta").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const perfumeId = document.getElementById("ventaPerfumeId").value;
+    const perfumeNombre = document.getElementById("ventaPerfumeNombre").value.trim();
+    const precioNum = Number(document.getElementById("ventaPrecioNum").value) || 0;
+    const vendedor = document.getElementById("ventaVendedor").value;
+    const reglaSelect = document.getElementById("ventaRegla");
+    const reglaCodigo = reglaSelect.value;
+    const reglaTexto = reglaSelect.options[reglaSelect.selectedIndex].text;
+    const { gananciaMarcos, recuperaDueno } = recalcularPreviewComision();
+    const marcarAgotado = document.getElementById("ventaMarcarSinStock").checked;
+
+    const ahora = new Date();
+    const fechaTexto = ahora.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+    try {
+      await db.collection("ventas").add({
+        perfumeId,
+        perfumeNombre,
+        precioNum,
+        vendedor,
+        reglaCodigo,
+        reglaTexto,
+        gananciaMarcosNum: gananciaMarcos,
+        recuperaDuenoNum: recuperaDueno,
+        comisionNum: gananciaMarcos,
+        fechaTexto,
+        timestamp: Date.now()
+      });
+
+      if (marcarAgotado && perfumeId) {
+        await db.collection("perfumes").doc(perfumeId).update({ estado: "agotado" });
+        await cargarInventarioAdmin();
+      }
+
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("modalRegistrarVenta")).hide();
+      mostrarToast(`Venta registrada: ${perfumeNombre} (${vendedor})`);
+      await cargarVentasAdmin();
+    } catch (err) {
+      alert("Error al registrar venta: " + err.message + "\n\nRecordá habilitar la colección /ventas en las Reglas de Firestore.");
+    }
+  });
+
   document.getElementById("adminBuscador").addEventListener("input", renderizarTablaAdmin);
   document.getElementById("adminFiltroGenero").addEventListener("change", renderizarTablaAdmin);
   document.getElementById("adminFiltroEstado").addEventListener("change", renderizarTablaAdmin);

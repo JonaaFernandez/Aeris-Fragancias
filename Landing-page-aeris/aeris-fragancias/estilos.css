@@ -253,6 +253,21 @@ footer.bg-aeris {
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.25);
+  z-index: 3;
+}
+
+.badge-promo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, #ebd39e 0%, #c8a252 100%);
+  color: #132422;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   z-index: 2;
 }
 
@@ -268,4 +283,84 @@ footer.bg-aeris {
   background-color: rgba(235, 211, 158, 0.12);
   color: var(--aeris-gold);
   border-color: var(--aeris-gold);
+}
+
+/* Chips de filtro por perfil olfativo / ocasión */
+.chips-aroma-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-aroma {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.35);
+  color: var(--aeris-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.chip-aroma:hover {
+  border-color: var(--aeris-gold);
+  color: var(--aeris-gold);
+  transform: translateY(-1px);
+}
+
+.chip-aroma.active {
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
+  border-color: var(--aeris-gold);
+  font-weight: 600;
+}
+
+/* Banner comercial Tandil / Regalos */
+.banner-tandil-box {
+  background: linear-gradient(135deg, rgba(27, 49, 46, 0.95) 0%, rgba(19, 36, 34, 0.98) 100%);
+  border: 1px solid rgba(235, 211, 158, 0.32);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.tandil-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tandil-feature-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  background-color: rgba(235, 211, 158, 0.14);
+  border: 1px solid rgba(235, 211, 158, 0.35);
+  color: var(--aeris-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.social-ig-link {
+  color: var(--aeris-gold);
+  text-decoration: none;
+  border: 1px solid rgba(235, 211, 158, 0.4);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.social-ig-link:hover {
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
 }

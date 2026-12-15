@@ -1,6 +1,26 @@
-const TELEFONO_WHATSAPP = "5492494246373";
+const TELEFONO_DEFAULT = "5492494246373";
 
-// Catálogo base de respaldo (se usa si Firestore aún no fue inicializado desde admin.html)
+// Soporte para links compartidos por vendedor (ej: ?v=marcos o ?v=jona)
+const VENDEDORES_CONFIG = {
+  jona: { nombre: "Jona", telefono: "5492494246373" },
+  marcos: { nombre: "Marcos", telefono: "5492494246373" },
+  adrian: { nombre: "Adrián", telefono: "5492494246373" }
+};
+
+function obtenerContextoVendedor() {
+  const params = new URLSearchParams(window.location.search);
+  const vParam = (params.get("v") || sessionStorage.getItem("aeris_vendedor") || "").toLowerCase().trim();
+  if (vParam && VENDEDORES_CONFIG[vParam]) {
+    sessionStorage.setItem("aeris_vendedor", vParam);
+    return { clave: vParam, ...VENDEDORES_CONFIG[vParam] };
+  }
+  if (vParam) {
+    sessionStorage.setItem("aeris_vendedor", vParam);
+    return { clave: vParam, nombre: vParam.charAt(0).toUpperCase() + vParam.slice(1), telefono: TELEFONO_DEFAULT };
+  }
+  return { clave: "", nombre: "", telefono: TELEFONO_DEFAULT };
+}
+
 const catalogoRespaldoHombre = [
   {
     "archivo": "Acqua Di Ydo Men X 100Ml.jpg",
@@ -476,13 +496,31 @@ function obtenerRutaImagen(perfume, carpetaDefault) {
 }
 
 function construirLinkWsp(perfume) {
+  const vend = obtenerContextoVendedor();
+  const refVendedor = vend.nombre ? ` (Catálogo compartido por ${vend.nombre})` : "";
   const precioTexto = perfume.precio ? ` (${perfume.precio})` : "";
+
   if (perfume.estado === "agotado") {
-    const textoAgotado = `Hola Aeris Fragancias! Vi en la web que el perfume ${perfume.nombre} figura SIN STOCK. ¿Me podrían avisar cuando vuelva a ingresar?`;
-    return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(textoAgotado)}`;
+    const textoAgotado = `Hola Aeris Fragancias!${refVendedor} Vi en la web que el perfume ${perfume.nombre} figura SIN STOCK. ¿Me podrían avisar cuando vuelva a ingresar?`;
+    return `https://wa.me/${vend.telefono}?text=${encodeURIComponent(textoAgotado)}`;
   }
-  const texto = `Hola Aeris Fragancias! Quería consultar stock por el perfume: ${perfume.nombre}${precioTexto} - Inspirado en: ${perfume.inspiracion}`;
-  return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  const texto = `Hola Aeris Fragancias!${refVendedor} Quería consultar stock por el perfume: ${perfume.nombre}${precioTexto} - Inspirado en: ${perfume.inspiracion}`;
+  return `https://wa.me/${vend.telefono}?text=${encodeURIComponent(texto)}`;
+}
+
+function compartirPerfume(perfume) {
+  const urlBase = window.location.origin + window.location.pathname;
+  const textoCompartir = `Mirá este perfume de Aeris Fragancias: *${perfume.nombre}*${perfume.precio ? ` (${perfume.precio})` : ""} — Inspirado en ${perfume.inspiracion || "esencias selectas"}. Catálogo: ${urlBase}`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: `Aeris Fragancias | ${perfume.nombre}`,
+      text: textoCompartir,
+      url: urlBase
+    }).catch(() => {});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(textoCompartir)}`, "_blank");
+  }
 }
 
 function abrirModalPerfume(perfume, carpetaDefault) {
@@ -505,10 +543,16 @@ function abrirModalPerfume(perfume, carpetaDefault) {
 
   const estadoBadge = document.getElementById("modalPerfumeEstadoBadge");
   if (estadoBadge) {
-    if (esAgotado) {
-      estadoBadge.classList.remove("d-none");
+    estadoBadge.classList.toggle("d-none", !esAgotado);
+  }
+
+  const etiqBadge = document.getElementById("modalPerfumeEtiquetaBadge");
+  if (etiqBadge) {
+    if (perfume.etiqueta && !esAgotado) {
+      etiqBadge.textContent = perfume.etiqueta;
+      etiqBadge.classList.remove("d-none");
     } else {
-      estadoBadge.classList.add("d-none");
+      etiqBadge.classList.add("d-none");
     }
   }
 
@@ -521,6 +565,11 @@ function abrirModalPerfume(perfume, carpetaDefault) {
   wspBtn.innerHTML = esAgotado
     ? `<i class="bi bi-bell me-1"></i> Avisarme cuando ingrese`
     : `<i class="bi bi-whatsapp me-1"></i> Consultar stock`;
+
+  const btnCompartir = document.getElementById("modalPerfumeCompartir");
+  if (btnCompartir) {
+    btnCompartir.onclick = () => compartirPerfume(perfume);
+  }
 
   const modalInst = bootstrap.Modal.getOrCreateInstance(modalEl);
   modalInst.show();
@@ -536,9 +585,12 @@ function crearCardHtml(perfume, carpetaDefault, colClasses) {
     ? `<p class="precio-card mb-3">${perfume.precio}</p>`
     : `<p class="precio-card mb-3" style="color: var(--aeris-muted); font-size: 0.9rem;">Precio a consultar</p>`;
 
-  const badgeAgotadoHtml = esAgotado
-    ? `<span class="badge-agotado">SIN STOCK</span>`
-    : "";
+  let badgeSuperiorHtml = "";
+  if (esAgotado) {
+    badgeSuperiorHtml = `<span class="badge-agotado">SIN STOCK</span>`;
+  } else if (perfume.etiqueta && perfume.etiqueta.trim() !== "") {
+    badgeSuperiorHtml = `<span class="badge-promo">${perfume.etiqueta}</span>`;
+  }
 
   const botonPrincipalHtml = esAgotado
     ? `<a href="${linkWsp}" target="_blank" class="btn btn-agotado-aeris w-100">
@@ -552,7 +604,7 @@ function crearCardHtml(perfume, carpetaDefault, colClasses) {
     <div class="${colClasses}">
       <div class="card card-perfume h-100 ${esAgotado ? "perfume-agotado" : ""}">
         <div class="perfume-img-wrap" data-action="abrir-modal" data-id="${encodeURIComponent(itemId)}" data-carpeta="${carpetaDefault}">
-          ${badgeAgotadoHtml}
+          ${badgeSuperiorHtml}
           <img src="${rutaImagen}" class="card-img-top" alt="${perfume.nombre}" loading="lazy">
           <span class="badge-ver"><i class="bi bi-zoom-in me-1"></i>Ver</span>
         </div>
@@ -579,10 +631,89 @@ function vincularEventosModal(contenedor, lista, carpetaDefault) {
       const itemId = decodeURIComponent(el.getAttribute("data-id"));
       const encontrado = lista.find((item) => (item.id || item.archivo || item.nombre) === itemId);
       if (encontrado) {
-        abrirModalPerfume(encontrado, carpetaDefault);
+        const carp = encontrado.carpeta || (encontrado.genero === "mujer" ? "MUJER JPG" : carpetaDefault);
+        abrirModalPerfume(encontrado, carp);
       }
     });
   });
+}
+
+// Ordenamiento inteligente: Disponibles primero (alfabético), SIN STOCK al final (alfabético)
+function ordenarInventarioTienda(lista) {
+  return [...lista].sort((a, b) => {
+    const aAgotado = a.estado === "agotado" ? 1 : 0;
+    const bAgotado = b.estado === "agotado" ? 1 : 0;
+    if (aAgotado !== bAgotado) return aAgotado - bAgotado;
+    return (a.nombre || "").localeCompare(b.nombre || "", "es");
+  });
+}
+
+// Filtro exacto basado en las notas reales, familia y nombre de cada perfume
+function coincideConAroma(perfume, categoriaAroma) {
+  if (!categoriaAroma || categoriaAroma === "todos") return true;
+
+  const nombre = (perfume.nombre || "").toLowerCase();
+  const familia = (perfume.familia || "").toLowerCase();
+  const notas = (perfume.notas || "").toLowerCase();
+  const todo = `${nombre} ${familia} ${notas}`;
+
+  switch (categoriaAroma) {
+    case "arabes":
+      return (
+        nombre.startsWith("arab") ||
+        familia.includes("oriental") ||
+        todo.includes("oud") ||
+        todo.includes("incienso") ||
+        todo.includes("azafrán") ||
+        todo.includes("tabaco") ||
+        todo.includes("mirra")
+      );
+    case "dulces":
+      return (
+        familia.includes("dulce") ||
+        todo.includes("vainilla") ||
+        todo.includes("caramelo") ||
+        todo.includes("praliné") ||
+        todo.includes("haba tonka") ||
+        todo.includes("miel") ||
+        todo.includes("chocolate")
+      );
+    case "frescos":
+      return (
+        familia.includes("fresco") ||
+        familia.includes("acuático") ||
+        todo.includes("bergamota") ||
+        todo.includes("limón") ||
+        todo.includes("pomelo") ||
+        todo.includes("mandarina") ||
+        todo.includes("notas marinas") ||
+        todo.includes("menta")
+      );
+    case "florales":
+      return (
+        familia.includes("floral") ||
+        todo.includes("rosa") ||
+        todo.includes("jazmín") ||
+        todo.includes("peonía") ||
+        todo.includes("azahar") ||
+        todo.includes("gardenia") ||
+        todo.includes("nardos") ||
+        todo.includes("iris")
+      );
+    case "amaderados":
+      return (
+        familia.includes("amaderado") ||
+        todo.includes("cedro") ||
+        todo.includes("sándalo") ||
+        todo.includes("vetiver") ||
+        todo.includes("cuero") ||
+        todo.includes("pachulí") ||
+        todo.includes("madera") ||
+        todo.includes("roble")
+      );
+    default:
+      return true;
+  }
 }
 
 function renderizarCatalogo(listaPerfumes, carpetaDefault, idContenedor) {
@@ -590,15 +721,20 @@ function renderizarCatalogo(listaPerfumes, carpetaDefault, idContenedor) {
   if (!contenedor) return;
 
   if (listaPerfumes.length === 0) {
-    contenedor.innerHTML = `<p class="text-center py-5" style="color: var(--aeris-muted);">No se encontraron fragancias que coincidan con tu búsqueda.</p>`;
+    contenedor.innerHTML = `<p class="text-center py-5" style="color: var(--aeris-muted);">No se encontraron fragancias que coincidan con tu búsqueda o filtro.</p>`;
     return;
   }
 
-  contenedor.innerHTML = listaPerfumes
-    .map((perfume) => crearCardHtml(perfume, carpetaDefault, "col-12 col-sm-6 col-md-4 col-lg-3"))
+  const ordenada = ordenarInventarioTienda(listaPerfumes);
+
+  contenedor.innerHTML = ordenada
+    .map((perfume) => {
+      const carp = perfume.carpeta || (perfume.genero === "mujer" ? "MUJER JPG" : carpetaDefault);
+      return crearCardHtml(perfume, carp, "col-12 col-sm-6 col-md-4 col-lg-3");
+    })
     .join("");
 
-  vincularEventosModal(contenedor, listaPerfumes, carpetaDefault);
+  vincularEventosModal(contenedor, ordenada, carpetaDefault);
 }
 
 function obtenerCuatroAleatorios(pool) {
@@ -611,7 +747,6 @@ function obtenerCuatroAleatorios(pool) {
 }
 
 function pintarCardsDestacados(contDestacados) {
-  // Priorizar perfumes disponibles en destacados; si hay menos de 4, completar con cualquiera visible
   const disponiblesH = perfumesHombre.filter((p) => p.estado !== "agotado");
   const disponiblesM = perfumesMujer.filter((p) => p.estado !== "agotado");
 
@@ -681,9 +816,12 @@ async function cargarCatalogoDesdeNube() {
     const snapshot = await db.collection("perfumes").get();
 
     if (snapshot.empty) {
-      // Si la colección todavía está vacía en Firebase, mostrar catálogo base
-      perfumesHombre = catalogoRespaldoHombre.map((p, i) => ({ ...p, id: `h_${i}`, genero: "hombre", estado: "disponible" }));
-      perfumesMujer = catalogoRespaldoMujer.map((p, i) => ({ ...p, id: `m_${i}`, genero: "mujer", estado: "disponible" }));
+      perfumesHombre = ordenarInventarioTienda(
+        catalogoRespaldoHombre.map((p, i) => ({ ...p, id: `h_${i}`, genero: "hombre", estado: "disponible" }))
+      );
+      perfumesMujer = ordenarInventarioTienda(
+        catalogoRespaldoMujer.map((p, i) => ({ ...p, id: `m_${i}`, genero: "mujer", estado: "disponible" }))
+      );
       return;
     }
 
@@ -692,22 +830,79 @@ async function cargarCatalogoDesdeNube() {
       todos.push({ id: doc.id, ...doc.data() });
     });
 
-    // Filtrar ocultos y ordenar alfabéticamente por nombre
-    const visibles = todos
-      .filter((p) => p.estado !== "oculto")
-      .sort((a, b) => (a.nombre || "").localeCompare(b.nombre || "", "es"));
+    const visibles = ordenarInventarioTienda(todos.filter((p) => p.estado !== "oculto"));
 
     perfumesHombre = visibles.filter((p) => (p.genero || "").toLowerCase() === "hombre");
     perfumesMujer = visibles.filter((p) => (p.genero || "").toLowerCase() === "mujer");
   } catch (err) {
     console.warn("Cargando catálogo de respaldo local:", err);
-    perfumesHombre = catalogoRespaldoHombre.map((p, i) => ({ ...p, id: `h_${i}`, genero: "hombre", estado: "disponible" }));
-    perfumesMujer = catalogoRespaldoMujer.map((p, i) => ({ ...p, id: `m_${i}`, genero: "mujer", estado: "disponible" }));
+    perfumesHombre = ordenarInventarioTienda(
+      catalogoRespaldoHombre.map((p, i) => ({ ...p, id: `h_${i}`, genero: "hombre", estado: "disponible" }))
+    );
+    perfumesMujer = ordenarInventarioTienda(
+      catalogoRespaldoMujer.map((p, i) => ({ ...p, id: `m_${i}`, genero: "mujer", estado: "disponible" }))
+    );
   }
 }
 
+function configurarFiltrosPagina(listaBase, carpetaDefault, idContenedor) {
+  let textoActual = "";
+  let aromaActual = "todos";
+
+  function aplicarFiltros() {
+    const filtrados = listaBase.filter((p) => {
+      const coincideTexto =
+        textoActual === "" ||
+        (p.nombre || "").toLowerCase().includes(textoActual) ||
+        (p.inspiracion || "").toLowerCase().includes(textoActual) ||
+        (p.familia || "").toLowerCase().includes(textoActual) ||
+        (p.notas || "").toLowerCase().includes(textoActual) ||
+        (p.precio || "").toLowerCase().includes(textoActual);
+
+      const coincideAroma = coincideConAroma(p, aromaActual);
+      return coincideTexto && coincideAroma;
+    });
+
+    renderizarCatalogo(filtrados, carpetaDefault, idContenedor);
+  }
+
+  const buscador = document.getElementById("buscador");
+  if (buscador) {
+    buscador.addEventListener("input", (e) => {
+      textoActual = e.target.value.toLowerCase().trim();
+      aplicarFiltros();
+    });
+  }
+
+  const chipsWrap = document.getElementById("filtros-aroma");
+  if (chipsWrap) {
+    chipsWrap.querySelectorAll(".chip-aroma").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chipsWrap.querySelectorAll(".chip-aroma").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        aromaActual = btn.getAttribute("data-aroma") || "todos";
+        aplicarFiltros();
+      });
+    });
+  }
+
+  aplicarFiltros();
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-  // Mostrar estado de carga suave si hay contenedores
+  const vend = obtenerContextoVendedor();
+
+  // Actualizar links generales de WhatsApp si entró por enlace de vendedor
+  if (vend.nombre) {
+    document.querySelectorAll(".wsp-flotante").forEach((el) => {
+      el.href = `https://wa.me/${vend.telefono}?text=${encodeURIComponent(`Hola Aeris Fragancias! (Catálogo compartido por ${vend.nombre}) Quería hacer una consulta.`)}`;
+    });
+    const btnRegalo = document.getElementById("btnAsesoramientoRegalo");
+    if (btnRegalo) {
+      btnRegalo.href = `https://wa.me/${vend.telefono}?text=${encodeURIComponent(`Hola Aeris Fragancias! (Catálogo compartido por ${vend.nombre}) Busco asesoramiento para elegir un perfume de regalo.`)}`;
+    }
+  }
+
   const contDestacados = document.getElementById("contenedor-destacados");
   const contHombre = document.getElementById("contenedor-hombre");
   const contMujer = document.getElementById("contenedor-mujer");
@@ -719,6 +914,49 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await cargarCatalogoDesdeNube();
   actualizarCantidadesBotones();
+
+  // Buscador global en index.html
+  const buscadorGlobal = document.getElementById("buscador-global");
+  const seccionResultadosGlobales = document.getElementById("seccion-resultados-globales");
+  const contResultadosGlobales = document.getElementById("contenedor-resultados-globales");
+  const contadorGlobales = document.getElementById("contador-resultados-globales");
+  const btnLimpiarGlobal = document.getElementById("btnLimpiarGlobal");
+
+  if (buscadorGlobal && seccionResultadosGlobales && contResultadosGlobales) {
+    const todosCatalogo = [...perfumesHombre, ...perfumesMujer];
+
+    function ejecutarBusquedaGlobal() {
+      const q = buscadorGlobal.value.toLowerCase().trim();
+      if (q === "") {
+        seccionResultadosGlobales.classList.add("d-none");
+        if (btnLimpiarGlobal) btnLimpiarGlobal.classList.add("d-none");
+        return;
+      }
+
+      if (btnLimpiarGlobal) btnLimpiarGlobal.classList.remove("d-none");
+      seccionResultadosGlobales.classList.remove("d-none");
+
+      const matches = todosCatalogo.filter((p) =>
+        (p.nombre || "").toLowerCase().includes(q) ||
+        (p.inspiracion || "").toLowerCase().includes(q) ||
+        (p.familia || "").toLowerCase().includes(q) ||
+        (p.notas || "").toLowerCase().includes(q) ||
+        (p.precio || "").toLowerCase().includes(q)
+      );
+
+      if (contadorGlobales) contadorGlobales.textContent = matches.length;
+      renderizarCatalogo(matches, "HOMBRE JPG", "contenedor-resultados-globales");
+    }
+
+    buscadorGlobal.addEventListener("input", ejecutarBusquedaGlobal);
+    if (btnLimpiarGlobal) {
+      btnLimpiarGlobal.addEventListener("click", () => {
+        buscadorGlobal.value = "";
+        ejecutarBusquedaGlobal();
+        buscadorGlobal.focus();
+      });
+    }
+  }
 
   if (contDestacados) {
     renderizarDestacadosAleatorios(contDestacados, false);
@@ -752,35 +990,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   if (contHombre) {
-    renderizarCatalogo(perfumesHombre, "HOMBRE JPG", "contenedor-hombre");
-
-    document.getElementById("buscador").addEventListener("input", (e) => {
-      const texto = e.target.value.toLowerCase().trim();
-      const filtrados = perfumesHombre.filter((p) =>
-        (p.nombre || "").toLowerCase().includes(texto) ||
-        (p.inspiracion || "").toLowerCase().includes(texto) ||
-        (p.familia || "").toLowerCase().includes(texto) ||
-        (p.notas || "").toLowerCase().includes(texto) ||
-        (p.precio || "").toLowerCase().includes(texto)
-      );
-      renderizarCatalogo(filtrados, "HOMBRE JPG", "contenedor-hombre");
-    });
+    configurarFiltrosPagina(perfumesHombre, "HOMBRE JPG", "contenedor-hombre");
   }
 
   if (contMujer) {
-    renderizarCatalogo(perfumesMujer, "MUJER JPG", "contenedor-mujer");
-
-    document.getElementById("buscador").addEventListener("input", (e) => {
-      const texto = e.target.value.toLowerCase().trim();
-      const filtrados = perfumesMujer.filter((p) =>
-        (p.nombre || "").toLowerCase().includes(texto) ||
-        (p.inspiracion || "").toLowerCase().includes(texto) ||
-        (p.familia || "").toLowerCase().includes(texto) ||
-        (p.notas || "").toLowerCase().includes(texto) ||
-        (p.precio || "").toLowerCase().includes(texto)
-      );
-      renderizarCatalogo(filtrados, "MUJER JPG", "contenedor-mujer");
-    });
+    configurarFiltrosPagina(perfumesMujer, "MUJER JPG", "contenedor-mujer");
   }
 
   const formContacto = document.getElementById("form-contacto");
@@ -789,8 +1003,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       e.preventDefault();
       const nombre = document.getElementById("nombre").value;
       const mensaje = document.getElementById("mensaje").value;
-      const textoFinal = encodeURIComponent(`Hola Aeris Fragancias! Soy ${nombre}. ${mensaje}`);
-      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${textoFinal}`, "_blank");
+      const refV = vend.nombre ? ` (Catálogo compartido por ${vend.nombre})` : "";
+      const textoFinal = encodeURIComponent(`Hola Aeris Fragancias!${refV} Soy ${nombre}. ${mensaje}`);
+      window.open(`https://wa.me/${vend.telefono}?text=${textoFinal}`, "_blank");
     });
   }
 });
