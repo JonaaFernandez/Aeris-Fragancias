@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aeris Fragancias | Panel de Administración</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .admin-card {
+      background-color: var(--aeris-card);
+      border: 1px solid rgba(235, 211, 158, 0.22);
+      border-radius: 14px;
+    }
+    .stat-pill {
+      background-color: rgba(19, 36, 34, 0.7);
+      border: 1px solid rgba(235, 211, 158, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .thumb-admin {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      background-color: #fff;
+      border: 1px solid rgba(235, 211, 158, 0.35);
+    }
+    .table-aeris {
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--aeris-text);
+      --bs-table-border-color: rgba(235, 211, 158, 0.14);
+    }
+    .table-aeris th {
+      color: var(--aeris-gold);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .precio-inline-input {
+      max-width: 130px;
+      background-color: rgba(19, 36, 34, 0.85);
+      border: 1px solid rgba(235, 211, 158, 0.35);
+      color: var(--aeris-gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .precio-inline-input:focus {
+      background-color: rgba(19, 36, 34, 0.95);
+      color: var(--aeris-gold);
+      border-color: var(--aeris-gold);
+      box-shadow: none;
+    }
+    .estado-select {
+      min-width: 145px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+    .estado-disponible {
+      background-color: rgba(22, 163, 74, 0.22) !important;
+      color: #86efac !important;
+      border-color: rgba(34, 197, 94, 0.5) !important;
+    }
+    .estado-agotado {
+      background-color: rgba(220, 38, 38, 0.25) !important;
+      color: #fca5a5 !important;
+      border-color: rgba(239, 68, 68, 0.55) !important;
+    }
+    .estado-oculto {
+      background-color: rgba(148, 163, 184, 0.2) !important;
+      color: #cbd5e1 !important;
+      border-color: rgba(148, 163, 184, 0.45) !important;
+    }
+    .preview-upload-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: #fff;
+      border: 1px solid var(--aeris-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR ADMIN -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-aeris sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="./img/logo.png" alt="Logo Aeris" width="42" height="42" class="rounded-circle object-fit-cover">
+        <span class="fs-5">AERIS • PANEL ADMIN</span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <a href="index.html" target="_blank" class="btn btn-outline-aeris btn-sm">
+          <i class="bi bi-box-arrow-up-right me-1"></i> Ver Tienda
+        </a>
+        <button id="btnCerrarSesion" class="btn btn-sm btn-outline-danger d-none">
+          <i class="bi bi-box-arrow-right me-1"></i> Salir
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PANTALLA DE LOGIN -->
+  <section id="seccionLogin" class="container my-auto py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="admin-card p-4 p-md-5 shadow">
+          <div class="text-center mb-4">
+            <img src="./img/logo.png" alt="Aeris" width="64" height="64" class="rounded-circle mb-2">
+            <h2 class="h4 mb-1">Acceso Administrador</h2>
+            <p class="small mb-0" style="color: var(--aeris-muted);">Gestioná stock, precios y perfumes</p>
+          </div>
+          <form id="formLogin">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label small">Correo electrónico</label>
+              <input type="email" id="loginEmail" class="form-control buscador-aeris" required placeholder="tuemail@gmail.com">
+            </div>
+            <div class="mb-4">
+              <label for="loginPassword" class="form-label small">Contraseña</label>
+              <input type="password" id="loginPassword" class="form-control buscador-aeris" required placeholder="••••••••">
+            </div>
+            <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+            <button type="submit" class="btn btn-aeris w-100 py-2">
+              <i class="bi bi-shield-lock me-1"></i> Ingresar al Panel
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL PRINCIPAL (SOLO VISIBLE LOGUEADO) -->
+  <main id="seccionPanel" class="container my-4 py-2 d-none">
+
+    <!-- Alerta inicial si Firestore está vacío -->
+    <div id="alertaInicializar" class="admin-card p-4 mb-4 d-none" style="border-color: var(--aeris-gold);">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <h5 class="mb-1" style="color: var(--aeris-gold);"><i class="bi bi-cloud-upload me-2"></i>¡Tu base de datos está lista para cargar los 57 perfumes!</h5>
+          <p class="mb-0 small" style="color: var(--aeris-text);">
+            Todavía no hay perfumes guardados en la nube. Hacé clic en el botón de la derecha para importar automáticamente tus 57 fragancias actuales (con sus precios, fotos, notas e inspiraciones) y empezar a administrarlas.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button id="btnImportarInicial" class="btn btn-aeris px-4 py-2">
+            <i class="bi bi-magic me-1"></i> Cargar mis 57 perfumes ahora
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra superior: estadísticas + botón Nuevo Perfume -->
+    <div class="row g-3 align-items-center mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-pill">
+          <small class="d-block" style="color: var(--aeris-muted);">Total Catálogo</small>
+          <strong class="fs-4" style="color: var(--aeris-gold);" id="statTotal">0</strong>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-pill">
+          <small class="d-block" style="color: var(--aeris-muted);">En Stock</small>
+          <strong class="fs-4 text-success" id="statDisponibles">0</strong>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-pill">
+          <small class="d-block" style="color: var(--aeris-muted);">Sin Stock (Agotados)</small>
+          <strong class="fs-4 text-danger" id="statAgotados">0</strong>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 text-md-end">
+        <button class="btn btn-aeris w-100 py-3" onclick="abrirModalEditor()">
+          <i class="bi bi-plus-circle me-1"></i> Nuevo Perfume
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtros y buscador -->
+    <div class="admin-card p-3 mb-4">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-5">
+          <input type="text" id="adminBuscador" class="form-control buscador-aeris" placeholder="Buscar perfume por nombre o inspiración...">
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="adminFiltroGenero" class="form-select buscador-aeris">
+            <option value="todos">Todos los géneros</option>
+            <option value="hombre">Hombre</option>
+            <option value="mujer">Mujer</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-4">
+          <select id="adminFiltroEstado" class="form-select buscador-aeris">
+            <option value="todos">Todos los estados</option>
+            <option value="disponible">🟢 Disponibles (En stock)</option>
+            <option value="agotado">🔴 Sin Stock (Cartel Agotado)</option>
+            <option value="oculto">⚪ Ocultos (No se muestran)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de gestión -->
+    <div class="admin-card p-3">
+      <div class="table-responsive">
+        <table class="table table-aeris align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Perfume / Inspiración</th>
+              <th>Género</th>
+              <th>Precio</th>
+              <th>Estado en Tienda</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaAdminBody">
+            <tr>
+              <td colspan="6" class="text-center py-5" style="color: var(--aeris-muted);">
+                Cargando inventario...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL AGREGAR / EDITAR PERFUME -->
+  <div class="modal fade" id="modalEditorPerfume" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditorTitulo">Nuevo Perfume</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formEditorPerfume">
+          <div class="modal-body">
+            <input type="hidden" id="editId">
+            <input type="hidden" id="editArchivoExistente">
+            <input type="hidden" id="editCarpetaExistente">
+
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label small">Nombre del Perfume *</label>
+                <input type="text" id="editNombre" class="form-control buscador-aeris" required placeholder="Ej: Arab - Amira X 100Ml">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small">Género *</label>
+                <select id="editGenero" class="form-select buscador-aeris" required>
+                  <option value="hombre">Hombre</option>
+                  <option value="mujer">Mujer</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small">Precio de Venta *</label>
+                <input type="text" id="editPrecio" class="form-control buscador-aeris" required placeholder="Ej: $45.000">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Estado en la Web *</label>
+                <select id="editEstado" class="form-select buscador-aeris" required>
+                  <option value="disponible">🟢 Disponible (En stock)</option>
+                  <option value="agotado">🔴 Sin Stock (Muestra cartel SIN STOCK)</option>
+                  <option value="oculto">⚪ Oculto (No aparece en la tienda)</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small">Inspirado en (Equivalencia)</label>
+                <input type="text" id="editInspiracion" class="form-control buscador-aeris" placeholder="Ej: Yara - Lattafa">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Familia Olfativa</label>
+                <input type="text" id="editFamilia" class="form-control buscador-aeris" placeholder="Ej: 🌸 Floral • 🍬 Dulce">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label small">Notas Olfativas</label>
+                <textarea id="editNotas" rows="2" class="form-control buscador-aeris" placeholder="Ej: Vainilla, flores blancas, almizcle..."></textarea>
+              </div>
+
+              <!-- Foto del perfume -->
+              <div class="col-12">
+                <label class="form-label small">Foto del Perfume (subila desde tu celu/PC o pegá un link)</label>
+                <div class="d-flex align-items-center gap-3 flex-wrap p-3 rounded" style="background-color: rgba(19, 36, 34, 0.6); border: 1px dashed rgba(235, 211, 158, 0.35);">
+                  <img id="editPreviewImg" src="./img/logo.png" alt="Vista previa" class="preview-upload-img">
+                  <div class="flex-grow-1">
+                    <input type="file" id="editFotoFile" accept="image/*" class="form-control form-control-sm buscador-aeris mb-2">
+                    <input type="text" id="editImagenUrl" class="form-control form-control-sm buscador-aeris" placeholder="O pegá una URL externa (opcional)">
+                    <small class="d-block mt-1" style="color: var(--aeris-muted);">La foto se optimiza automáticamente para cargar rápido en celulares.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-outline-aeris" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="btnGuardarPerfume" class="btn btn-aeris px-4">
+              <i class="bi bi-check2-circle me-1"></i> Guardar Cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="adminToast" class="toast align-items-center text-bg-dark border-warning" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="adminToastMsg">Cambio guardado</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -228,3 +228,44 @@ footer.bg-aeris {
   opacity: 0;
   transform: translateY(10px);
 }
+
+/* Estilos para estado AGOTADO / SIN STOCK */
+.card-perfume.perfume-agotado {
+  opacity: 0.85;
+  border-color: rgba(220, 83, 83, 0.45);
+}
+
+.card-perfume.perfume-agotado .perfume-img-wrap img {
+  filter: grayscale(40%);
+}
+
+.badge-agotado {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  z-index: 2;
+}
+
+.btn-agotado-aeris {
+  background-color: transparent;
+  border: 1px solid rgba(235, 211, 158, 0.45);
+  color: var(--aeris-muted);
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-agotado-aeris:hover {
+  background-color: rgba(235, 211, 158, 0.12);
+  color: var(--aeris-gold);
+  border-color: var(--aeris-gold);
+}
