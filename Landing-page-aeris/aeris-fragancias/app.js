@@ -135,7 +135,7 @@ const perfumesHombre = [
     "inspiracion": "Le Male Elixir - Jean Paul Gaultier",
     "familia": "🕌 Oriental • 🍬 Dulce • 🌿 Aromático",
     "notas": "Lavanda, menta, vainilla, benjuí, haba tonka, miel y tabaco.",
-    "precio": "$48.400"
+    "precio": "$64.000"
   },
   {
     "archivo": "Naxus X 100Ml.jpg",
@@ -168,6 +168,14 @@ const perfumesHombre = [
     "familia": "🕌 Oriental • 🌳 Amaderado",
     "notas": "Mandarina, esclarea, caramelo, haba tonka y vetiver.",
     "precio": "$43.800"
+  },
+  {
+    "archivo": "Pure Herbal x 100 ml.jpg",
+    "nombre": "Pure Herbal X 100Ml",
+    "inspiracion": "Erba Pura",
+    "familia": "🍓 Frutal • 🍋 Fresco • 🤍 Almizcle",
+    "notas": "Naranja siciliana, limón, bergamota, frutas del mediterráneo, almizcle blanco, vainilla y ámbar.",
+    "precio": "$57.000"
   },
   {
     "archivo": "Pure Yd X 100Ml.jpg",
@@ -404,7 +412,6 @@ const perfumesMujer = [
     "notas": "Flor de azahar, mandarina verde, nardos, neroli y vainilla bourbon.",
     "precio": "$43.600"
   },
- 
   {
     "archivo": "My Lady Way X 100Ml.jpg",
     "nombre": "My Lady Way X 100Ml",
