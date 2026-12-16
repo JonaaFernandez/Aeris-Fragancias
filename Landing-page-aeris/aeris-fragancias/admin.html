@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aeris Fragancias | Panel de Administración</title>
+  <link rel="manifest" href="./manifest-admin.json">
+  <meta name="theme-color" content="#1b312e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aeris Admin">
+  <link rel="apple-touch-icon" href="./img/logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -107,6 +113,9 @@
         <span class="fs-5">AERIS • PANEL ADMIN</span> <span id="badgeRolUsuario" class="badge bg-warning text-dark ms-2 d-none" style="font-size: 0.72rem;"></span>
       </a>
       <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button id="btnInstalarApp" type="button" class="btn btn-aeris btn-sm" onclick="abrirModalInstalarApp()">
+          <i class="bi bi-phone me-1"></i> Instalar App
+        </button>
         <div class="dropdown">
           <button class="btn btn-outline-aeris btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
             <i class="bi bi-share me-1"></i> Links Vendedores
@@ -500,5 +509,77 @@
   <script src="firebase-config.js"></script>
   <script src="app.js"></script>
   <script src="admin.js"></script>
+  <!-- MODAL INSTRUCCIONES INSTALAR APP (IPHONE & ANDROID) -->
+  <div class="modal fade" id="modalInstalarApp" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-phone me-2"></i>Instalar Aeris Admin en tu Celular</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="boxInstalacionDirecta" class="mb-3 d-none">
+            <button type="button" id="btnPromptNativoAndroid" class="btn btn-aeris w-100 py-2">
+              <i class="bi bi-download me-1"></i> Instalar App ahora en este teléfono
+            </button>
+            <hr style="border-color: rgba(235, 211, 158, 0.25);">
+          </div>
+
+          <div class="p-3 rounded mb-3" style="background-color: rgba(19, 36, 34, 0.65); border: 1px solid rgba(235, 211, 158, 0.25);">
+            <h6 class="mb-2" style="color: var(--aeris-gold);"><i class="bi bi-apple me-1"></i> En iPhone (iOS - Safari)</h6>
+            <ol class="small mb-0 ps-3" style="color: var(--aeris-text);">
+              <li>Abrí esta pantalla desde <strong>Safari</strong> (no desde Chrome ni Instagram).</li>
+              <li>Tocá el botón <strong>Compartir</strong> abajo en el centro (el cuadradito con la flecha hacia arriba <i class="bi bi-box-arrow-up"></i>).</li>
+              <li>Deslizá hacia abajo y tocá <strong>"Agregar a inicio"</strong>.</li>
+              <li>Tocá <strong>Agregar</strong> arriba a la derecha. ¡Listo! Te queda el ícono de <strong>Aeris Admin</strong> como app nativa.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded" style="background-color: rgba(19, 36, 34, 0.65); border: 1px solid rgba(235, 211, 158, 0.25);">
+            <h6 class="mb-2" style="color: var(--aeris-gold);"><i class="bi bi-android2 me-1"></i> En Android (Chrome)</h6>
+            <ol class="small mb-0 ps-3" style="color: var(--aeris-text);">
+              <li>Abrí esta pantalla desde <strong>Google Chrome</strong>.</li>
+              <li>Tocá los <strong>tres puntitos (⋮)</strong> arriba a la derecha.</li>
+              <li>Elegí <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong> y confirmá.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-aeris" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let deferredPromptPwa = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPromptPwa = e;
+      const box = document.getElementById("boxInstalacionDirecta");
+      if (box) box.classList.remove("d-none");
+    });
+
+    function abrirModalInstalarApp() {
+      const modalEl = document.getElementById("modalInstalarApp");
+      if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnNativo = document.getElementById("btnPromptNativoAndroid");
+      if (btnNativo) {
+        btnNativo.addEventListener("click", async () => {
+          if (!deferredPromptPwa) return;
+          deferredPromptPwa.prompt();
+          await deferredPromptPwa.userChoice;
+          deferredPromptPwa = null;
+          document.getElementById("boxInstalacionDirecta").classList.add("d-none");
+        });
+      }
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
+  </script>
 </body>
 </html>
