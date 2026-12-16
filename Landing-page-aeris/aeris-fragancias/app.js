@@ -638,85 +638,130 @@ function vincularEventosModal(contenedor, lista, carpetaDefault) {
   });
 }
 
-// Ordenamiento inteligente: Disponibles primero (alfabético), SIN STOCK al final (alfabético)
-function ordenarInventarioTienda(lista) {
+// Ordenamiento inteligente: Disponibles primero, SIN STOCK al final (respetando el criterio elegido)
+function extraerPrecioNumero(textoPrecio) {
+  if (!textoPrecio) return 0;
+  const limpio = String(textoPrecio).replace(/[^0-9]/g, "");
+  return limpio ? parseInt(limpio, 10) : 0;
+}
+
+function ordenarInventarioTienda(lista, criterio = "disponibles") {
   return [...lista].sort((a, b) => {
     const aAgotado = a.estado === "agotado" ? 1 : 0;
     const bAgotado = b.estado === "agotado" ? 1 : 0;
     if (aAgotado !== bAgotado) return aAgotado - bAgotado;
+
+    if (criterio === "precio-asc") {
+      const diff = extraerPrecioNumero(a.precio) - extraerPrecioNumero(b.precio);
+      if (diff !== 0) return diff;
+    } else if (criterio === "precio-desc") {
+      const diff = extraerPrecioNumero(b.precio) - extraerPrecioNumero(a.precio);
+      if (diff !== 0) return diff;
+    }
     return (a.nombre || "").localeCompare(b.nombre || "", "es");
   });
 }
 
-// Filtro exacto basado en las notas reales, familia y nombre de cada perfume
-function coincideConAroma(perfume, categoriaAroma) {
-  if (!categoriaAroma || categoriaAroma === "todos") return true;
-
-  const nombre = (perfume.nombre || "").toLowerCase();
-  const familia = (perfume.familia || "").toLowerCase();
-  const notas = (perfume.notas || "").toLowerCase();
-  const todo = `${nombre} ${familia} ${notas}`;
-
-  switch (categoriaAroma) {
-    case "arabes":
-      return (
-        nombre.startsWith("arab") ||
-        familia.includes("oriental") ||
-        todo.includes("oud") ||
-        todo.includes("incienso") ||
-        todo.includes("azafrán") ||
-        todo.includes("tabaco") ||
-        todo.includes("mirra")
-      );
-    case "dulces":
-      return (
-        familia.includes("dulce") ||
-        todo.includes("vainilla") ||
-        todo.includes("caramelo") ||
-        todo.includes("praliné") ||
-        todo.includes("haba tonka") ||
-        todo.includes("miel") ||
-        todo.includes("chocolate")
-      );
-    case "frescos":
-      return (
-        familia.includes("fresco") ||
-        familia.includes("acuático") ||
-        todo.includes("bergamota") ||
-        todo.includes("limón") ||
-        todo.includes("pomelo") ||
-        todo.includes("mandarina") ||
-        todo.includes("notas marinas") ||
-        todo.includes("menta")
-      );
-    case "florales":
-      return (
-        familia.includes("floral") ||
-        todo.includes("rosa") ||
-        todo.includes("jazmín") ||
-        todo.includes("peonía") ||
-        todo.includes("azahar") ||
-        todo.includes("gardenia") ||
-        todo.includes("nardos") ||
-        todo.includes("iris")
-      );
-    case "amaderados":
-      return (
-        familia.includes("amaderado") ||
-        todo.includes("cedro") ||
-        todo.includes("sándalo") ||
-        todo.includes("vetiver") ||
-        todo.includes("cuero") ||
-        todo.includes("pachulí") ||
-        todo.includes("madera") ||
-        todo.includes("roble")
-      );
-    default:
-      return true;
+// Definición de Casas / Marcas más conocidas (y captura automática de cualquier otra marca en "Otras Marcas")
+const DEFINICION_MARCAS = [
+  {
+    id: "arabes_nicho",
+    label: "🕌 Árabes & Nicho",
+    keywords: ["lattafa", "marly", "xerjoff", "armaf", "haramain", "zimaya", "initio", "tom ford", "erba pura", "arab -", "arab "]
+  },
+  {
+    id: "paco_rabanne",
+    label: "Paco Rabanne",
+    keywords: ["paco rabanne", "one million", "lady million", "invictus", "phantom", "olympea", "fame", "black xs", "pure xs"]
+  },
+  {
+    id: "carolina_herrera",
+    label: "Carolina Herrera",
+    keywords: ["carolina herrera", "212", "bad boy", "good girl", "la bomba", "ch men", "ch prive", "ch sublime"]
+  },
+  {
+    id: "jean_paul_gaultier",
+    label: "Jean Paul Gaultier",
+    keywords: ["jean paul gaultier", "gaultier", "le male", "le beau", "scandal", "divine"]
+  },
+  {
+    id: "armani",
+    label: "Giorgio Armani",
+    keywords: ["armani", "acqua di gi", "my way"]
+  },
+  {
+    id: "dior",
+    label: "Dior",
+    keywords: ["dior", "sauvage", "j'adore", "jadore"]
+  },
+  {
+    id: "lancome",
+    label: "Lancôme",
+    keywords: ["lancôme", "lancome", "vie est belle", "nuit trésor", "nuit tresor"]
+  },
+  {
+    id: "givenchy",
+    label: "Givenchy",
+    keywords: ["givenchy", "l'interdit", "linterdit", "very irresistible", "xeryus", "ange ou demon"]
+  },
+  {
+    id: "ysl",
+    label: "Yves Saint Laurent",
+    keywords: ["yves saint laurent", "ysl", "black opium"]
+  },
+  {
+    id: "dolce_gabbana",
+    label: "Dolce & Gabbana",
+    keywords: ["dolce", "gabbana", "light blue"]
   }
+];
+
+function obtenerMarcaPerfume(perfume) {
+  const texto = `${perfume.inspiracion || ""} ${perfume.nombre || ""}`.toLowerCase();
+  for (const marca of DEFINICION_MARCAS) {
+    if (marca.keywords.some((kw) => texto.includes(kw))) {
+      return marca.id;
+    }
+  }
+  return "otras_marcas";
 }
 
-function renderizarCatalogo(listaPerfumes, carpetaDefault, idContenedor) {
+function construirChipsMarcas(listaPerfumes, contenedorId, onSelectMarca) {
+  const wrap = document.getElementById(contenedorId);
+  if (!wrap) return;
+
+  const conteos = {};
+  listaPerfumes.forEach((p) => {
+    const m = obtenerMarcaPerfume(p);
+    conteos[m] = (conteos[m] || 0) + 1;
+  });
+
+  const botones = [
+    `<button type="button" class="chip-aroma active" data-marca="todos">Todos (${listaPerfumes.length})</button>`
+  ];
+
+  DEFINICION_MARCAS.forEach((m) => {
+    if (conteos[m.id] > 0) {
+      botones.push(`<button type="button" class="chip-aroma" data-marca="${m.id}">${m.label} <span class="opacity-75">(${conteos[m.id]})</span></button>`);
+    }
+  });
+
+  if (conteos["otras_marcas"] > 0) {
+    botones.push(`<button type="button" class="chip-aroma" data-marca="otras_marcas">✨ Otras Marcas <span class="opacity-75">(${conteos["otras_marcas"]})</span></button>`);
+  }
+
+  wrap.innerHTML = botones.join("");
+
+  wrap.querySelectorAll(".chip-aroma").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll(".chip-aroma").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      onSelectMarca(btn.getAttribute("data-marca") || "todos");
+    });
+  });
+}
+
+function renderizarCatalogo(listaPerfumes, carpetaDefault, idContenedor, criterioOrden = "disponibles") {
   const contenedor = document.getElementById(idContenedor);
   if (!contenedor) return;
 
@@ -725,7 +770,7 @@ function renderizarCatalogo(listaPerfumes, carpetaDefault, idContenedor) {
     return;
   }
 
-  const ordenada = ordenarInventarioTienda(listaPerfumes);
+  const ordenada = ordenarInventarioTienda(listaPerfumes, criterioOrden);
 
   contenedor.innerHTML = ordenada
     .map((perfume) => {
@@ -847,7 +892,8 @@ async function cargarCatalogoDesdeNube() {
 
 function configurarFiltrosPagina(listaBase, carpetaDefault, idContenedor) {
   let textoActual = "";
-  let aromaActual = "todos";
+  let marcaActual = "todos";
+  let ordenActual = "disponibles";
 
   function aplicarFiltros() {
     const filtrados = listaBase.filter((p) => {
@@ -859,12 +905,17 @@ function configurarFiltrosPagina(listaBase, carpetaDefault, idContenedor) {
         (p.notas || "").toLowerCase().includes(textoActual) ||
         (p.precio || "").toLowerCase().includes(textoActual);
 
-      const coincideAroma = coincideConAroma(p, aromaActual);
-      return coincideTexto && coincideAroma;
+      const coincideMarca = marcaActual === "todos" || obtenerMarcaPerfume(p) === marcaActual;
+      return coincideTexto && coincideMarca;
     });
 
-    renderizarCatalogo(filtrados, carpetaDefault, idContenedor);
+    renderizarCatalogo(filtrados, carpetaDefault, idContenedor, ordenActual);
   }
+
+  construirChipsMarcas(listaBase, "filtros-marca", (nuevaMarca) => {
+    marcaActual = nuevaMarca;
+    aplicarFiltros();
+  });
 
   const buscador = document.getElementById("buscador");
   if (buscador) {
@@ -874,15 +925,11 @@ function configurarFiltrosPagina(listaBase, carpetaDefault, idContenedor) {
     });
   }
 
-  const chipsWrap = document.getElementById("filtros-aroma");
-  if (chipsWrap) {
-    chipsWrap.querySelectorAll(".chip-aroma").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        chipsWrap.querySelectorAll(".chip-aroma").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        aromaActual = btn.getAttribute("data-aroma") || "todos";
-        aplicarFiltros();
-      });
+  const selectOrden = document.getElementById("ordenar-catalogo");
+  if (selectOrden) {
+    selectOrden.addEventListener("change", (e) => {
+      ordenActual = e.target.value || "disponibles";
+      aplicarFiltros();
     });
   }
 
@@ -924,10 +971,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (buscadorGlobal && seccionResultadosGlobales && contResultadosGlobales) {
     const todosCatalogo = [...perfumesHombre, ...perfumesMujer];
+    let marcaGlobalActual = "todos";
 
     function ejecutarBusquedaGlobal() {
       const q = buscadorGlobal.value.toLowerCase().trim();
-      if (q === "") {
+      if (q === "" && marcaGlobalActual === "todos") {
         seccionResultadosGlobales.classList.add("d-none");
         if (btnLimpiarGlobal) btnLimpiarGlobal.classList.add("d-none");
         return;
@@ -936,22 +984,38 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (btnLimpiarGlobal) btnLimpiarGlobal.classList.remove("d-none");
       seccionResultadosGlobales.classList.remove("d-none");
 
-      const matches = todosCatalogo.filter((p) =>
-        (p.nombre || "").toLowerCase().includes(q) ||
-        (p.inspiracion || "").toLowerCase().includes(q) ||
-        (p.familia || "").toLowerCase().includes(q) ||
-        (p.notas || "").toLowerCase().includes(q) ||
-        (p.precio || "").toLowerCase().includes(q)
-      );
+      const matches = todosCatalogo.filter((p) => {
+        const coincideTexto =
+          q === "" ||
+          (p.nombre || "").toLowerCase().includes(q) ||
+          (p.inspiracion || "").toLowerCase().includes(q) ||
+          (p.familia || "").toLowerCase().includes(q) ||
+          (p.notas || "").toLowerCase().includes(q) ||
+          (p.precio || "").toLowerCase().includes(q);
+        const coincideMarca = marcaGlobalActual === "todos" || obtenerMarcaPerfume(p) === marcaGlobalActual;
+        return coincideTexto && coincideMarca;
+      });
 
       if (contadorGlobales) contadorGlobales.textContent = matches.length;
       renderizarCatalogo(matches, "HOMBRE JPG", "contenedor-resultados-globales");
     }
 
+    construirChipsMarcas(todosCatalogo, "filtros-marca-global", (nuevaMarca) => {
+      marcaGlobalActual = nuevaMarca;
+      ejecutarBusquedaGlobal();
+    });
+
     buscadorGlobal.addEventListener("input", ejecutarBusquedaGlobal);
     if (btnLimpiarGlobal) {
       btnLimpiarGlobal.addEventListener("click", () => {
         buscadorGlobal.value = "";
+        marcaGlobalActual = "todos";
+        const wrapGlobal = document.getElementById("filtros-marca-global");
+        if (wrapGlobal) {
+          wrapGlobal.querySelectorAll(".chip-aroma").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-marca") === "todos");
+          });
+        }
         ejecutarBusquedaGlobal();
         buscadorGlobal.focus();
       });
