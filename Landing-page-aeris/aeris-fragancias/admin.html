@@ -104,7 +104,7 @@
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
         <img src="./img/logo.png" alt="Logo Aeris" width="42" height="42" class="rounded-circle object-fit-cover">
-        <span class="fs-5">AERIS • PANEL ADMIN</span>
+        <span class="fs-5">AERIS • PANEL ADMIN</span> <span id="badgeRolUsuario" class="badge bg-warning text-dark ms-2 d-none" style="font-size: 0.72rem;"></span>
       </a>
       <div class="d-flex align-items-center gap-2 flex-wrap">
         <div class="dropdown">
@@ -214,7 +214,7 @@
             </div>
           </div>
           <div class="col-6 col-md-3 text-md-end">
-            <button class="btn btn-aeris w-100 py-3" onclick="abrirModalEditor()">
+            <button id="btnNuevoPerfume" class="btn btn-aeris w-100 py-3" onclick="abrirModalEditor()">
               <i class="bi bi-plus-circle me-1"></i> Nuevo Perfume
             </button>
           </div>
@@ -435,6 +435,7 @@
               <div class="col-6">
                 <label class="form-label small">Precio Cobrado ($) *</label>
                 <input type="number" id="ventaPrecioNum" class="form-control buscador-aeris" required placeholder="Ej: 57000">
+                <small id="ventaPrecioLockHint" class="text-warning d-none" style="font-size: 0.72rem;"><i class="bi bi-lock-fill me-1"></i>Precio oficial bloqueado</small>
               </div>
               <div class="col-6">
                 <label class="form-label small">¿Quién lo vendió? *</label>
