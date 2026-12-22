@@ -94,10 +94,11 @@ footer.bg-aeris {
 }
 
 .carousel-item img {
-  height: clamp(260px, 52vw, 600px);
   width: 100%;
-  object-fit: cover;
-  object-position: center 42%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  object-position: center;
 }
 
 .card-perfume {
