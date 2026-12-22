@@ -1,0 +1,33 @@
+AERIS FRAGANCIAS - CATÁLOGO DINÁMICO + PANEL ADMIN (admin.html)
+=================================================================
+
+1. ARCHIVOS INCLUIDOS:
+   - index.html, hombre.html, mujer.html, contacto.html (Catálogo público conectado a Firebase)
+   - admin.html y admin.js (Panel privado para gestionar stock, precios y perfumes)
+   - firebase-config.js (Configuración ya vinculada a tu proyecto "fragancias-aeris")
+   - app.js y estilos.css (Lógica dinámica y diseño con etiqueta "SIN STOCK")
+
+2. IMÁGENES LOCALES:
+   - Copiá tus imágenes actuales dentro de la carpeta img/ (logo.png, banners, HOMBRE JPG/ y MUJER JPG/)
+     tal como las tenías en tu carpeta anterior.
+   - Para los perfumes NUEVOS que agregues en el futuro desde admin.html, ya no hace falta
+     copiar archivos a esta carpeta: subís la foto directo desde el celular o la PC en el panel.
+
+3. PRIMER USO DEL PANEL ADMIN:
+   - Abrí admin.html en el navegador (o en tu web publicada: tusitio.com/admin.html).
+   - Iniciá sesión con el correo y contraseña que creaste en Firebase Authentication.
+   - Hacé clic en el botón dorado "Cargar mis 57 perfumes ahora" para subir todo tu inventario
+     inicial a la nube con un solo clic.
+
+4. REGLAS DE SEGURIDAD EN FIRESTORE (Para que nunca caduque a los 30 días):
+   - En Firebase Console -> Firestore -> pestaña "Reglas", pegá esto y dale Publicar:
+
+     rules_version = '2';
+     service cloud.firestore {
+       match /databases/{database}/documents {
+         match /perfumes/{document=**} {
+           allow read: if true;
+           allow write: if request.auth != null;
+         }
+       }
+     }

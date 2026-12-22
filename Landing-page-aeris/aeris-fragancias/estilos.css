@@ -1,0 +1,474 @@
+:root {
+  --aeris-bg: #132422;
+  --aeris-card: #1b312e;
+  --aeris-gold: #ebd39e;
+  --aeris-gold-hover: #d8bc7e;
+  --aeris-text: #f4f1ea;
+  --aeris-muted: #a3b3b0;
+}
+
+body {
+  background-color: var(--aeris-bg);
+  color: var(--aeris-text);
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  color: var(--aeris-gold);
+}
+
+/* Barra superior de anuncios */
+.announcement-bar {
+  background: linear-gradient(90deg, #0d1a18 0%, #1b312e 50%, #0d1a18 100%);
+  border-bottom: 1px solid rgba(235, 211, 158, 0.28);
+  color: var(--aeris-gold);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  padding: 7px 12px;
+}
+
+.announcement-text {
+  display: inline-block;
+  transition: opacity 0.35s ease;
+}
+
+.announcement-text.fade-out {
+  opacity: 0;
+}
+
+.bg-aeris {
+  background-color: var(--aeris-card) !important;
+  border-bottom: 1px solid rgba(235, 211, 158, 0.2);
+}
+
+footer.bg-aeris {
+  border-bottom: none;
+  border-top: 1px solid rgba(235, 211, 158, 0.2);
+  margin-top: auto;
+}
+
+.nav-link {
+  color: var(--aeris-text) !important;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--aeris-gold) !important;
+}
+
+.btn-aeris {
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-aeris:hover {
+  background-color: var(--aeris-gold-hover);
+  color: var(--aeris-bg);
+  transform: translateY(-2px);
+}
+
+.btn-outline-aeris {
+  border: 1px solid var(--aeris-gold);
+  color: var(--aeris-gold);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-aeris:hover {
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
+}
+
+/* Ajuste del carrusel para que no se recorte el logo del banner */
+.carousel-item {
+  background-color: #0c1716;
+}
+
+.carousel-item img {
+  height: clamp(260px, 52vw, 600px);
+  width: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.card-perfume {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-perfume:hover {
+  transform: translateY(-6px);
+  border-color: var(--aeris-gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.perfume-img-wrap {
+  position: relative;
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+/* Fotos más aireadas sin cortar tapas */
+.perfume-img-wrap img {
+  height: 260px;
+  width: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.badge-ver {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(19, 36, 34, 0.88);
+  color: var(--aeris-gold);
+  border: 1px solid rgba(235, 211, 158, 0.45);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.inspiracion-texto {
+  color: var(--aeris-gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.familia-texto {
+  color: var(--aeris-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.notas-texto {
+  color: var(--aeris-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.buscador-aeris {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.4);
+  color: var(--aeris-text);
+}
+
+.buscador-aeris:focus {
+  background-color: var(--aeris-card);
+  color: var(--aeris-text);
+  border-color: var(--aeris-gold);
+  box-shadow: 0 0 0 0.2rem rgba(235, 211, 158, 0.25);
+}
+
+.buscador-aeris::placeholder {
+  color: var(--aeris-muted);
+}
+
+.modal-content.modal-aeris {
+  background-color: var(--aeris-card);
+  color: var(--aeris-text);
+  border: 1px solid rgba(235, 211, 158, 0.35);
+}
+
+.modal-aeris .modal-header,
+.modal-aeris .modal-footer {
+  border-color: rgba(235, 211, 158, 0.2);
+}
+
+.modal-navidad-content {
+  background: radial-gradient(circle at top, #23423d 0%, #1b312e 60%, #132422 100%);
+  border: 1px solid rgba(235, 211, 158, 0.55) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.navidad-badge-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 211, 158, 0.5);
+  background-color: rgba(19, 36, 34, 0.65);
+  color: var(--aeris-gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.modal-perfume-img {
+  max-height: 420px;
+  width: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.precio-card {
+  color: var(--aeris-gold);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.modal-perfume-precio {
+  display: inline-block;
+  background-color: rgba(235, 211, 158, 0.14);
+  color: var(--aeris-gold);
+  border: 1px solid rgba(235, 211, 158, 0.4);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.modal-detalle-box {
+  background-color: rgba(19, 36, 34, 0.55);
+  border: 1px solid rgba(235, 211, 158, 0.18);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.wsp-flotante {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1040;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(19, 36, 34, 0.25);
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.wsp-flotante:hover {
+  background-color: var(--aeris-gold-hover);
+  color: var(--aeris-bg);
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* Transición suave para los perfumes destacados */
+#contenedor-destacados {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#contenedor-destacados.destacados-saliendo {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Estilos para estado AGOTADO / SIN STOCK */
+.card-perfume.perfume-agotado {
+  opacity: 0.85;
+  border-color: rgba(220, 83, 83, 0.45);
+}
+
+.card-perfume.perfume-agotado .perfume-img-wrap img {
+  filter: grayscale(40%);
+}
+
+.badge-agotado {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  z-index: 3;
+}
+
+/* Badge promo con efecto shimmer muy sutil */
+.badge-promo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(120deg, #ebd39e 0%, #fff1cc 45%, #c8a252 60%, #ebd39e 100%);
+  background-size: 220% 100%;
+  animation: shimmerBadge 4s linear infinite;
+  color: #132422;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+@keyframes shimmerBadge {
+  0% { background-position: 100% 0; }
+  100% { background-position: -120% 0; }
+}
+
+.btn-agotado-aeris {
+  background-color: transparent;
+  border: 1px solid rgba(235, 211, 158, 0.45);
+  color: var(--aeris-muted);
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-agotado-aeris:hover {
+  background-color: rgba(235, 211, 158, 0.12);
+  color: var(--aeris-gold);
+  border-color: var(--aeris-gold);
+}
+
+/* Tarjetas editoriales "Encontrá tu aroma ideal" */
+.editorial-card {
+  background: linear-gradient(145deg, rgba(27, 49, 46, 0.95) 0%, rgba(19, 36, 34, 0.98) 100%);
+  border: 1px solid rgba(235, 211, 158, 0.26);
+  border-radius: 14px;
+  padding: 18px 16px;
+  color: var(--aeris-text);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  height: 100%;
+}
+
+.editorial-card:hover {
+  border-color: var(--aeris-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.editorial-card h3 {
+  color: var(--aeris-gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+}
+
+.editorial-card p {
+  color: var(--aeris-muted);
+  font-size: 0.78rem;
+}
+
+.editorial-icon {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+/* Botones del Quiz de Regalo */
+.quiz-option-btn {
+  background-color: rgba(19, 36, 34, 0.72);
+  border: 1px solid rgba(235, 211, 158, 0.32);
+  color: var(--aeris-text);
+  border-radius: 12px;
+  padding: 16px 10px;
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+
+.quiz-option-btn:hover {
+  border-color: var(--aeris-gold);
+  background-color: rgba(235, 211, 158, 0.14);
+  color: var(--aeris-gold);
+  transform: translateY(-2px);
+}
+
+/* Chips de filtro por perfil olfativo / ocasión */
+.chips-aroma-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-aroma {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.35);
+  color: var(--aeris-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.chip-aroma:hover {
+  border-color: var(--aeris-gold);
+  color: var(--aeris-gold);
+  transform: translateY(-1px);
+}
+
+.chip-aroma.active {
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
+  border-color: var(--aeris-gold);
+  font-weight: 600;
+}
+
+/* Banner comercial Tandil / Regalos */
+.banner-tandil-box {
+  background: linear-gradient(135deg, rgba(27, 49, 46, 0.95) 0%, rgba(19, 36, 34, 0.98) 100%);
+  border: 1px solid rgba(235, 211, 158, 0.32);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.tandil-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tandil-feature-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  background-color: rgba(235, 211, 158, 0.14);
+  border: 1px solid rgba(235, 211, 158, 0.35);
+  color: var(--aeris-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.social-ig-link {
+  color: var(--aeris-gold);
+  text-decoration: none;
+  border: 1px solid rgba(235, 211, 158, 0.4);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.social-ig-link:hover {
+  background-color: var(--aeris-gold);
+  color: var(--aeris-bg);
+}

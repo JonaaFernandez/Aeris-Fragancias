@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aeris Fragancias | Inicio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE ANUNCIOS -->
+  <div class="announcement-bar" id="announcement-bar">
+    <div class="container text-center">
+      <span id="announcement-text" class="announcement-text">🚚 Entregas en el día en Tandil • Envíos a domicilio y puntos de encuentro</span>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-aeris sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="./img/logo.png" alt="Logo Aeris" width="45" height="45" class="rounded-circle object-fit-cover">
+        <span class="fs-4">AERIS FRAGANCIAS</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 text-center mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="hombre.html">Hombre</a></li>
+          <li class="nav-item"><a class="nav-link" href="mujer.html">Mujer</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <a href="https://www.instagram.com/tufraganciaentandil/" target="_blank" rel="noopener noreferrer" class="social-ig-link">
+              <i class="bi bi-instagram"></i> Instagram
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CARRUSEL PRINCIPAL (Ajustado para que no se recorte el logo) -->
+  <div id="carruselAeris" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carruselAeris" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#carruselAeris" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#carruselAeris" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="./img/banneraeris.jpeg" class="d-block w-100" alt="Banner 1 Aeris Fragancias">
+      </div>
+      <div class="carousel-item">
+        <img src="img/bannerHombre.jpg" class="d-block w-100" alt="Banner 2 Aeris Fragancias">
+      </div>
+      <div class="carousel-item">
+        <img src="img/bannerMujer2.jpg" class="d-block w-100" alt="Banner 3 Aeris Fragancias">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carruselAeris" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carruselAeris" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- BUSCADOR GLOBAL EN TODO EL CATÁLOGO -->
+  <section class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="input-group input-group-lg">
+          <span class="input-group-text buscador-aeris border-end-0" style="color: var(--aeris-gold);">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" id="buscador-global" class="form-control buscador-aeris border-start-0" placeholder="Buscá en todo el catálogo por nombre o marca (ej: One Million, Yara, Sauvage, 212)...">
+          <button type="button" id="btnLimpiarGlobal" class="btn btn-outline-aeris d-none">Limpiar</button>
+        </div>
+        <div class="chips-aroma-wrap justify-content-center mt-3" id="filtros-marca-global"></div>
+      </div>
+    </div>
+
+    <!-- Resultados del buscador global (aparece al escribir o filtrar) -->
+    <div id="seccion-resultados-globales" class="mt-4 d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h4 mb-0">Resultados en todo el catálogo (<span id="contador-resultados-globales">0</span>)</h3>
+      </div>
+      <div class="row g-4" id="contenedor-resultados-globales"></div>
+      <hr class="my-5" style="border-color: rgba(235, 211, 158, 0.25);">
+    </div>
+  </section>
+
+  <!-- DESTACADOS EN STOCK -->
+  <section class="container my-5 py-2">
+    <div class="text-center mb-5">
+      <h1 class="display-6">Destacados en Stock</h1>
+      <p style="color: var(--aeris-muted);">Hacé clic en cualquier frasco para verlo en tamaño grande y consultar por WhatsApp</p>
+    </div>
+
+    <div class="row g-4" id="contenedor-destacados"></div>
+
+    <div class="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap">
+      <a href="hombre.html" class="btn btn-outline-aeris px-4 py-2">Ver todos los de Hombre (<span id="contador-hombre">30</span>)</a>
+      <a href="mujer.html" class="btn btn-outline-aeris px-4 py-2">Ver todos los de Mujer (<span id="contador-mujer">27</span>)</a>
+      <button type="button" class="btn btn-aeris px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalQuizRegalo">
+        <i class="bi bi-gift me-1"></i> ¿No sabés cuál regalar? Te ayudamos
+      </button>
+    </div>
+  </section>
+
+  <!-- BLOQUES EDITORIALES: ENCONTRÁ TU AROMA IDEAL -->
+  <section class="container my-5">
+    <div class="text-center mb-4">
+      <small class="text-uppercase" style="color: var(--aeris-gold); letter-spacing: 1.5px; font-weight: 600;">Guía de Fragancias</small>
+      <h2 class="h2 mt-1 mb-2">Encontrá tu aroma ideal</h2>
+      <p style="color: var(--aeris-muted);">Tocá una categoría para filtrar todo nuestro catálogo al instante</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <button type="button" class="editorial-card w-100 text-start" data-aroma-query="dulce">
+          <div class="editorial-icon">🌙</div>
+          <h3 class="h6 mb-1">Noche &amp; Salidas</h3>
+          <p class="mb-0">Dulces, intensos y seductores</p>
+        </button>
+      </div>
+      <div class="col-6 col-lg-3">
+        <button type="button" class="editorial-card w-100 text-start" data-aroma-query="fresco">
+          <div class="editorial-icon">☀️</div>
+          <h3 class="h6 mb-1">Frescos del Día</h3>
+          <p class="mb-0">Cítricos, acuáticos y limpios</p>
+        </button>
+      </div>
+      <div class="col-6 col-lg-3">
+        <button type="button" class="editorial-card w-100 text-start" data-marca-filtro="arabes_nicho">
+          <div class="editorial-icon">🕌</div>
+          <h3 class="h6 mb-1">Árabes &amp; Nicho</h3>
+          <p class="mb-0">Los más virales y exclusivos</p>
+        </button>
+      </div>
+      <div class="col-6 col-lg-3">
+        <button type="button" class="editorial-card w-100 text-start" data-bs-toggle="modal" data-bs-target="#modalQuizRegalo">
+          <div class="editorial-icon">🎁</div>
+          <h3 class="h6 mb-1">Ideas para Regalar</h3>
+          <p class="mb-0">Asesor rápido en 2 clics</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE COMERCIAL TANDIL & REGALOS -->
+  <section class="container my-5">
+    <div class="banner-tandil-box">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge mb-2" style="background-color: rgba(235, 211, 158, 0.16); color: var(--aeris-gold); border: 1px solid rgba(235, 211, 158, 0.4);">
+            ATENCIÓN EN TANDIL
+          </span>
+          <h2 class="h3 mb-3">¿Buscás un regalo o no sabés cuál elegir?</h2>
+          <div class="row g-3 mt-1">
+            <div class="col-md-4">
+              <div class="tandil-feature-item">
+                <div class="tandil-feature-icon"><i class="bi bi-truck"></i></div>
+                <div>
+                  <strong class="d-block small" style="color: var(--aeris-gold);">Entregas en el día</strong>
+                  <small style="color: var(--aeris-muted);">Envíos a domicilio y puntos de encuentro en Tandil.</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="tandil-feature-item">
+                <div class="tandil-feature-icon"><i class="bi bi-gift"></i></div>
+                <div>
+                  <strong class="d-block small" style="color: var(--aeris-gold);">Combos y Regalos</strong>
+                  <small style="color: var(--aeris-muted);">Te ayudamos a armar opciones según tu presupuesto.</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="tandil-feature-item">
+                <div class="tandil-feature-icon"><i class="bi bi-stars"></i></div>
+                <div>
+                  <strong class="d-block small" style="color: var(--aeris-gold);">Asesoramiento 1 a 1</strong>
+                  <small style="color: var(--aeris-muted);">Decinos qué aroma te gusta y te recomendamos el ideal.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a id="btnAsesoramientoRegalo" href="https://wa.me/5492494246373?text=Hola%20Aeris%20Fragancias!%20Busco%20asesoramiento%20para%20elegir%20un%20perfume%20de%20regalo." target="_blank" class="btn btn-aeris btn-lg w-100 py-3">
+            <i class="bi bi-whatsapp me-2"></i>Pedir asesoramiento
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DETALLE DE PERFUME -->
+  <div class="modal fade" id="modalPerfume" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <div>
+            <small class="text-uppercase" style="color: var(--aeris-muted); letter-spacing: 1px;">Detalle de Fragancia</small>
+            <h5 class="modal-title fs-4 mb-0" id="modalPerfumeTitulo"></h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+              <img id="modalPerfumeImg" src="" alt="" class="modal-perfume-img">
+            </div>
+            <div class="col-md-6">
+              <div class="modal-detalle-box">
+                <div class="mb-3 d-flex align-items-center gap-2 flex-wrap">
+                  <span class="modal-perfume-precio" id="modalPerfumePrecio"></span>
+                  <span class="badge bg-danger d-none" id="modalPerfumeEstadoBadge">SIN STOCK</span>
+                  <span class="badge text-bg-warning d-none" id="modalPerfumeEtiquetaBadge"></span>
+                </div>
+                <p class="mb-2"><strong style="color: var(--aeris-gold);">Inspirado en:</strong> <span id="modalPerfumeInspiracion"></span></p>
+                <p class="mb-2"><strong style="color: var(--aeris-gold);">Familia:</strong> <span id="modalPerfumeFamilia"></span></p>
+                <p class="mb-0"><strong style="color: var(--aeris-gold);">Notas olfativas:</strong> <span id="modalPerfumeNotas"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-aeris" data-bs-dismiss="modal">
+            <i class="bi bi-arrow-left me-1"></i> Volver
+          </button>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" id="modalPerfumeCompartir" class="btn btn-outline-aeris" title="Compartir fragancia">
+              <i class="bi bi-share me-1"></i> Compartir
+            </button>
+            <a id="modalPerfumeWsp" href="#" target="_blank" class="btn btn-aeris">
+              <i class="bi bi-whatsapp me-1"></i> Consultar stock
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE BIENVENIDA NAVIDEÑO (1 vez por sesión) -->
+  <div class="modal fade" id="modalBienvenidaNavidad" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-aeris modal-navidad-content text-center">
+        <div class="modal-header border-0 justify-content-end pb-0">
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body px-4 pb-4 pt-0">
+          <div class="navidad-badge-pill mb-3">✨ Especial Navidad • Tandil</div>
+          <h3 class="h2 mb-2" style="color: var(--aeris-gold);">Regalá un aroma inolvidable</h3>
+          <p class="mb-4" style="color: var(--aeris-muted); font-size: 0.95rem;">
+            Tenemos perfumes masculinos, femeninos y árabes en stock listos para el arbolito. Te asesoramos 1 a 1 y entregamos en el día en Tandil.
+          </p>
+          <div class="d-grid gap-2">
+            <button type="button" id="btnAbrirQuizDesdeNavidad" class="btn btn-aeris py-2 fs-6">
+              <i class="bi bi-gift me-1"></i> Ver sugerencias de regalo
+            </button>
+            <button type="button" class="btn btn-outline-aeris py-2" data-bs-dismiss="modal">
+              Explorar catálogo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ASESOR / QUIZ RÁPIDO DE REGALO (2 CLICS) -->
+  <div class="modal fade" id="modalQuizRegalo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <div>
+            <small class="text-uppercase" style="color: var(--aeris-gold); letter-spacing: 1px;">Asesor Rápido</small>
+            <h5 class="modal-title fs-4 mb-0">Encontrá el regalo ideal en 2 clics</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Paso 1 -->
+          <div id="quiz-paso-1">
+            <p class="mb-3" style="color: var(--aeris-text); font-weight: 500;">1. ¿Para quién estás buscando el perfume?</p>
+            <div class="row g-3">
+              <div class="col-4">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-genero="hombre">
+                  <span class="d-block fs-2 mb-1">👔</span>
+                  <strong>Hombre</strong>
+                </button>
+              </div>
+              <div class="col-4">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-genero="mujer">
+                  <span class="d-block fs-2 mb-1">💃</span>
+                  <strong>Mujer</strong>
+                </button>
+              </div>
+              <div class="col-4">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-genero="todos">
+                  <span class="d-block fs-2 mb-1">✨</span>
+                  <strong>Ambos / Cualquiera</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div id="quiz-paso-2" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <p class="mb-0" style="color: var(--aeris-text); font-weight: 500;">2. ¿Qué estilo de aroma preferís?</p>
+              <button type="button" class="btn btn-sm btn-outline-aeris" id="quiz-volver-1">
+                <i class="bi bi-arrow-left"></i> Cambiar
+              </button>
+            </div>
+            <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-estilo="dulce">
+                  <span class="d-block fs-3 mb-1">🍬</span>
+                  <strong>Dulce e Intenso</strong>
+                </button>
+              </div>
+              <div class="col-6 col-md-3">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-estilo="fresco">
+                  <span class="d-block fs-3 mb-1">🍋</span>
+                  <strong>Fresco y Limpio</strong>
+                </button>
+              </div>
+              <div class="col-6 col-md-3">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-estilo="amaderado">
+                  <span class="d-block fs-3 mb-1">🌳</span>
+                  <strong>Amaderado Elegante</strong>
+                </button>
+              </div>
+              <div class="col-6 col-md-3">
+                <button type="button" class="quiz-option-btn w-100" data-quiz-estilo="arabe">
+                  <span class="d-block fs-3 mb-1">🕌</span>
+                  <strong>Árabe Viral</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resultados -->
+          <div id="quiz-resultados" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <p class="mb-0" style="color: var(--aeris-gold); font-weight: 600;">¡Estas son nuestras mejores recomendaciones para vos!</p>
+              <button type="button" class="btn btn-sm btn-outline-aeris" id="quiz-reiniciar">
+                <i class="bi bi-arrow-repeat me-1"></i> Empezar de nuevo
+              </button>
+            </div>
+            <div class="row g-3" id="quiz-resultados-contenedor"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-aeris py-4 text-center text-md-start">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-md-7">
+          <h5 class="mb-1" style="color: var(--aeris-gold);">AERIS FRAGANCIAS</h5>
+          <p class="mb-1" style="color: var(--aeris-muted); font-size: 0.9rem;">Emprendimiento familiar dedicado a acercarte las mejores esencias.</p>
+          <small style="color: var(--aeris-muted);">Tandil, Buenos Aires, Argentina • Atención personalizada y envíos locales.</small>
+        </div>
+        <div class="col-md-5 text-md-end d-flex justify-content-center justify-content-md-end gap-2 flex-wrap">
+          <a href="https://www.instagram.com/tufraganciaentandil/" target="_blank" rel="noopener noreferrer" class="social-ig-link">
+            <i class="bi bi-instagram"></i> @tufraganciaentandil
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5492494246373" target="_blank" rel="noopener noreferrer" class="wsp-flotante" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

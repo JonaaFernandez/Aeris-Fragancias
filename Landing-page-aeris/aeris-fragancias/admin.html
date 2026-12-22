@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aeris Fragancias | Panel de Administración</title>
+  <link rel="manifest" href="./manifest-admin.json">
+  <meta name="theme-color" content="#1b312e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aeris Admin">
+  <link rel="apple-touch-icon" href="./img/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- NAVBAR ADMIN -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-aeris sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="./img/logo.png" alt="Logo Aeris" width="42" height="42" class="rounded-circle object-fit-cover">
+        <span class="fs-5">AERIS • PANEL ADMIN</span> <span id="badgeRolUsuario" class="badge bg-warning text-dark ms-2 d-none" style="font-size: 0.72rem;"></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button id="btnInstalarApp" type="button" class="btn btn-aeris btn-sm" onclick="abrirModalInstalarApp()">
+          <i class="bi bi-phone me-1"></i> Instalar App
+        </button>
+        <div class="dropdown">
+          <button class="btn btn-outline-aeris btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-share me-1"></i> Links Vendedores
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><button class="dropdown-item" type="button" onclick="copiarLinkVendedor('marcos')"><i class="bi bi-clipboard me-2"></i>Copiar link de Marcos (?v=marcos)</button></li>
+            <li><button class="dropdown-item" type="button" onclick="copiarLinkVendedor('jona')"><i class="bi bi-clipboard me-2"></i>Copiar link de Jona (?v=jona)</button></li>
+            <li><button class="dropdown-item" type="button" onclick="copiarLinkVendedor('')"><i class="bi bi-clipboard me-2"></i>Copiar link general tienda</button></li>
+          </ul>
+        </div>
+        <a href="index.html" target="_blank" class="btn btn-outline-aeris btn-sm">
+          <i class="bi bi-box-arrow-up-right me-1"></i> Ver Tienda
+        </a>
+        <button id="btnCerrarSesion" class="btn btn-sm btn-outline-danger d-none">
+          <i class="bi bi-box-arrow-right me-1"></i> Salir
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PANTALLA DE LOGIN -->
+  <section id="seccionLogin" class="container my-auto py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="admin-card p-4 p-md-5 shadow">
+          <div class="text-center mb-4">
+            <img src="./img/logo.png" alt="Aeris" width="64" height="64" class="rounded-circle mb-2">
+            <h2 class="h4 mb-1">Acceso Administrador</h2>
+            <p class="small mb-0" style="color: var(--aeris-muted);">Gestioná stock, precios y ventas</p>
+          </div>
+          <form id="formLogin">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label small">Correo electrónico</label>
+              <input type="email" id="loginEmail" class="form-control buscador-aeris" required placeholder="tuemail@gmail.com">
+            </div>
+            <div class="mb-4">
+              <label for="loginPassword" class="form-label small">Contraseña</label>
+              <input type="password" id="loginPassword" class="form-control buscador-aeris" required placeholder="••••••••">
+            </div>
+            <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+            <button type="submit" class="btn btn-aeris w-100 py-2">
+              <i class="bi bi-shield-lock me-1"></i> Ingresar al Panel
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL PRINCIPAL (SOLO VISIBLE LOGUEADO) -->
+  <main id="seccionPanel" class="container my-4 py-2 d-none">
+
+    <!-- Alerta inicial si Firestore está vacío -->
+    <div id="alertaInicializar" class="admin-card p-4 mb-4 d-none" style="border-color: var(--aeris-gold);">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <h5 class="mb-1" style="color: var(--aeris-gold);"><i class="bi bi-cloud-upload me-2"></i>¡Tu base de datos está lista para cargar los 57 perfumes!</h5>
+          <p class="mb-0 small" style="color: var(--aeris-text);">
+            Todavía no hay perfumes guardados en la nube. Hacé clic en el botón de la derecha para importar automáticamente tus 57 fragancias actuales y empezar a administrarlas.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button id="btnImportarInicial" class="btn btn-aeris px-4 py-2">
+            <i class="bi bi-magic me-1"></i> Cargar mis 57 perfumes ahora
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación por pestañas: Inventario vs Ventas & Comisiones -->
+    <ul class="nav nav-pills nav-pills-aeris gap-2 mb-4" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-inventario-btn" data-bs-toggle="pill" data-bs-target="#tab-inventario" type="button" role="tab">
+          <i class="bi bi-box-seam me-1"></i> Catálogo y Stock
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-ventas-btn" data-bs-toggle="pill" data-bs-target="#tab-ventas" type="button" role="tab">
+          <i class="bi bi-cash-coin me-1"></i> Ventas y Comisiones
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- PESTAÑA 1: INVENTARIO Y STOCK -->
+      <div class="tab-pane fade show active" id="tab-inventario" role="tabpanel">
+        <!-- Barra superior: estadísticas + botones Nuevo Perfume / Importar 14 nuevos -->
+        <div class="row g-3 align-items-center mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-pill">
+              <small class="d-block" style="color: var(--aeris-muted);">Total Catálogo</small>
+              <strong class="fs-4" style="color: var(--aeris-gold);" id="statTotal">0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-pill">
+              <small class="d-block" style="color: var(--aeris-muted);">En Stock</small>
+              <strong class="fs-4 text-success" id="statDisponibles">0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-pill">
+              <small class="d-block" style="color: var(--aeris-muted);">Sin Stock (Agotados)</small>
+              <strong class="fs-4 text-danger" id="statAgotados">0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 text-md-end d-grid gap-2">
+            <button id="btnNuevoPerfume" class="btn btn-aeris w-100 py-2" onclick="abrirModalEditor()">
+              <i class="bi bi-plus-circle me-1"></i> Nuevo Perfume
+            </button>
+            <button id="btnSubir14Nuevos" type="button" class="btn btn-outline-aeris w-100 py-2" onclick="subirPerfumesNuevosFirebase()">
+              <i class="bi bi-cloud-arrow-up me-1"></i> Importar 14 nuevos
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros y buscador -->
+        <div class="admin-card p-3 mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <input type="text" id="adminBuscador" class="form-control buscador-aeris" placeholder="Buscar perfume por nombre o inspiración...">
+            </div>
+            <div class="col-6 col-md-3">
+              <select id="adminFiltroGenero" class="form-select buscador-aeris">
+                <option value="todos">Todos los géneros</option>
+                <option value="hombre">Hombre</option>
+                <option value="mujer">Mujer</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-4">
+              <select id="adminFiltroEstado" class="form-select buscador-aeris">
+                <option value="todos">Todos los estados</option>
+                <option value="disponible">🟢 Disponibles (En stock)</option>
+                <option value="agotado">🔴 Sin Stock (Cartel Agotado)</option>
+                <option value="oculto">⚪ Ocultos (No se muestran)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de gestión -->
+        <div class="admin-card p-3">
+          <div class="table-responsive">
+            <table class="table table-aeris align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Perfume / Inspiración</th>
+                  <th>Género</th>
+                  <th>Precio</th>
+                  <th>Estado en Tienda</th>
+                  <th class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaAdminBody">
+                <tr>
+                  <td colspan="6" class="text-center py-5" style="color: var(--aeris-muted);">
+                    Cargando inventario...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: VENTAS Y REPARTO -->
+      <div class="tab-pane fade" id="tab-ventas" role="tabpanel">
+        <div class="row g-3 align-items-center mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-pill">
+              <small class="d-block" style="color: var(--aeris-muted);">Facturación Total</small>
+              <strong class="fs-4" style="color: var(--aeris-gold);" id="statVentasTotal">$0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-pill">
+              <small class="d-block" style="color: var(--aeris-muted);">Ganancia Marcos</small>
+              <strong class="fs-4 text-info" id="statVentasMarcos">$0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-pill">
+              <small class="d-block" style="color: var(--aeris-muted);">Jona / Constanza (50% + 20%)</small>
+              <strong class="fs-4 text-success" id="statVentasJona">$0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 text-md-end">
+            <button class="btn btn-aeris w-100 py-3" onclick="abrirModalVenta()">
+              <i class="bi bi-cart-check me-1"></i> Registrar Venta
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card p-3">
+          <div class="table-responsive">
+            <table class="table table-aeris align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Perfume Vendido</th>
+                  <th>Vendedor</th>
+                  <th>Posesión / Regla</th>
+                  <th>Precio Venta</th>
+                  <th>Ganancia Marcos</th>
+                  <th>Recupera Dueño / Jona</th>
+                  <th class="text-end">Borrar</th>
+                </tr>
+              </thead>
+              <tbody id="tablaVentasBody">
+                <tr>
+                  <td colspan="8" class="text-center py-4" style="color: var(--aeris-muted);">
+                    Aún no hay ventas registradas. Tocá "Registrar Venta" o el botón "$" en cualquier perfume.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL AGREGAR / EDITAR PERFUME -->
+  <div class="modal fade" id="modalEditorPerfume" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditorTitulo">Nuevo Perfume</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formEditorPerfume">
+          <div class="modal-body">
+            <input type="hidden" id="editId">
+            <input type="hidden" id="editArchivoExistente">
+            <input type="hidden" id="editCarpetaExistente">
+
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label small">Nombre del Perfume *</label>
+                <input type="text" id="editNombre" class="form-control buscador-aeris" required placeholder="Ej: Arab - Amira X 100Ml">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small">Género *</label>
+                <select id="editGenero" class="form-select buscador-aeris" required>
+                  <option value="hombre">Hombre</option>
+                  <option value="mujer">Mujer</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label small">Precio de Venta *</label>
+                <input type="text" id="editPrecio" class="form-control buscador-aeris" required placeholder="Ej: $45.000">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small">Estado en la Web *</label>
+                <select id="editEstado" class="form-select buscador-aeris" required>
+                  <option value="disponible">🟢 Disponible (En stock)</option>
+                  <option value="agotado">🔴 Sin Stock (Muestra cartel SIN STOCK)</option>
+                  <option value="oculto">⚪ Oculto (No aparece en la tienda)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small">Etiqueta Comercial (Opcional)</label>
+                <select id="editEtiqueta" class="form-select buscador-aeris">
+                  <option value="">Sin etiqueta</option>
+                  <option value="🔥 Más pedido">🔥 Más pedido</option>
+                  <option value="🆕 Nuevo ingreso">🆕 Nuevo ingreso</option>
+                  <option value="🎁 Ideal regalo">🎁 Ideal regalo</option>
+                  <option value="⭐ Recomendado">⭐ Recomendado</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small">Inspirado en (Equivalencia)</label>
+                <input type="text" id="editInspiracion" class="form-control buscador-aeris" placeholder="Ej: Yara - Lattafa">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Familia Olfativa</label>
+                <input type="text" id="editFamilia" class="form-control buscador-aeris" placeholder="Ej: 🌸 Floral • 🍬 Dulce">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label small">Notas Olfativas</label>
+                <textarea id="editNotas" rows="2" class="form-control buscador-aeris" placeholder="Ej: Vainilla, flores blancas, almizcle..."></textarea>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label small">Foto del Perfume (subila desde tu celu/PC o pegá un link)</label>
+                <div class="d-flex align-items-center gap-3 flex-wrap p-3 rounded" style="background-color: rgba(19, 36, 34, 0.6); border: 1px dashed rgba(235, 211, 158, 0.35);">
+                  <img id="editPreviewImg" src="./img/logo.png" alt="Vista previa" class="preview-upload-img">
+                  <div class="flex-grow-1">
+                    <input type="file" id="editFotoFile" accept="image/*" class="form-control form-control-sm buscador-aeris mb-2">
+                    <input type="text" id="editImagenUrl" class="form-control form-control-sm buscador-aeris" placeholder="O pegá una URL externa (opcional)">
+                    <small class="d-block mt-1" style="color: var(--aeris-muted);">La foto se optimiza automáticamente para cargar rápido en celulares.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-outline-aeris" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="btnGuardarPerfume" class="btn btn-aeris px-4">
+              <i class="bi bi-check2-circle me-1"></i> Guardar Cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRAR VENTA -->
+  <div class="modal fade" id="modalRegistrarVenta" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <h5 class="modal-title">Registrar Venta y Reparto</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formRegistrarVenta">
+          <div class="modal-body">
+            <input type="hidden" id="ventaPerfumeId">
+            <div class="mb-3">
+              <label class="form-label small">Perfume Vendido *</label>
+              <input type="text" id="ventaPerfumeNombre" class="form-control buscador-aeris" list="listaPerfumesDatalist" required placeholder="Escribí o elegí el perfume...">
+              <datalist id="listaPerfumesDatalist"></datalist>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label small">Precio Cobrado ($) *</label>
+                <input type="number" id="ventaPrecioNum" class="form-control buscador-aeris" required placeholder="Ej: 57000">
+                <small id="ventaPrecioLockHint" class="text-warning d-none" style="font-size: 0.72rem;"><i class="bi bi-lock-fill me-1"></i>Precio oficial bloqueado</small>
+              </div>
+              <div class="col-6">
+                <label class="form-label small">¿Quién lo vendió? *</label>
+                <select id="ventaVendedor" class="form-select buscador-aeris" required>
+                  <option value="Marcos">Marcos</option>
+                  <option value="Constanza y Jona">Constanza y Jona</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3" id="grupoVentaRegla">
+              <label class="form-label small">Posesión del Perfume / Regla de Reparto *</label>
+              <select id="ventaRegla" class="form-select buscador-aeris" required>
+                <option value="jona_20_30">Stock Jona / Constanza → 30% Marcos | 70% Jona/Constanza (50% costo + 20% gan.)</option>
+                <option value="adrian_50_50">Stock Adrián → 50% Ganancia Marcos | 50% Recupera Adrián</option>
+              </select>
+            </div>
+            <div class="p-3 rounded mb-3" style="background-color: rgba(19, 36, 34, 0.65); border: 1px solid rgba(235, 211, 158, 0.25);">
+              <div class="d-flex justify-content-between small mb-1">
+                <span style="color: var(--aeris-muted);">Ganancia Marcos:</span>
+                <strong class="text-info" id="ventaPreviewMarcos">$0</strong>
+              </div>
+              <div class="d-flex justify-content-between small">
+                <span style="color: var(--aeris-muted);">Recupera Dueño / Jona-Constanza:</span>
+                <strong style="color: var(--aeris-gold);" id="ventaPreviewDueno">$0</strong>
+              </div>
+              <small class="d-block mt-1" style="color: var(--aeris-muted); font-size: 0.76rem;" id="ventaPreviewDetalle"></small>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="ventaMarcarSinStock">
+              <label class="form-check-label small" for="ventaMarcarSinStock">
+                Marcar este perfume como <strong>SIN STOCK</strong> en la tienda automáticamente
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-outline-aeris" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-aeris px-4">
+              <i class="bi bi-check2-circle me-1"></i> Guardar Venta
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="adminToast" class="toast align-items-center text-bg-dark border-warning" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="adminToastMsg">Cambio guardado</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="reparto.js"></script>
+  <script src="admin.js"></script>
+  <!-- MODAL INSTRUCCIONES INSTALAR APP (IPHONE & ANDROID) -->
+  <div class="modal fade" id="modalInstalarApp" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-aeris">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-phone me-2"></i>Instalar Aeris Admin en tu Celular</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="boxInstalacionDirecta" class="mb-3 d-none">
+            <button type="button" id="btnPromptNativoAndroid" class="btn btn-aeris w-100 py-2">
+              <i class="bi bi-download me-1"></i> Instalar App ahora en este teléfono
+            </button>
+            <hr style="border-color: rgba(235, 211, 158, 0.25);">
+          </div>
+
+          <div class="p-3 rounded mb-3" style="background-color: rgba(19, 36, 34, 0.65); border: 1px solid rgba(235, 211, 158, 0.25);">
+            <h6 class="mb-2" style="color: var(--aeris-gold);"><i class="bi bi-apple me-1"></i> En iPhone (iOS - Safari)</h6>
+            <ol class="small mb-0 ps-3" style="color: var(--aeris-text);">
+              <li>Abrí esta pantalla desde <strong>Safari</strong> (no desde Chrome ni Instagram).</li>
+              <li>Tocá el botón <strong>Compartir</strong> abajo en el centro (el cuadradito con la flecha hacia arriba <i class="bi bi-box-arrow-up"></i>).</li>
+              <li>Deslizá hacia abajo y tocá <strong>"Agregar a inicio"</strong>.</li>
+              <li>Tocá <strong>Agregar</strong> arriba a la derecha. ¡Listo! Te queda el ícono de <strong>Aeris Admin</strong> como app nativa.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded" style="background-color: rgba(19, 36, 34, 0.65); border: 1px solid rgba(235, 211, 158, 0.25);">
+            <h6 class="mb-2" style="color: var(--aeris-gold);"><i class="bi bi-android2 me-1"></i> En Android (Chrome)</h6>
+            <ol class="small mb-0 ps-3" style="color: var(--aeris-text);">
+              <li>Abrí esta pantalla desde <strong>Google Chrome</strong>.</li>
+              <li>Tocá los <strong>tres puntitos (⋮)</strong> arriba a la derecha.</li>
+              <li>Elegí <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong> y confirmá.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-aeris" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let deferredPromptPwa = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPromptPwa = e;
+      const box = document.getElementById("boxInstalacionDirecta");
+      if (box) box.classList.remove("d-none");
+    });
+
+    function abrirModalInstalarApp() {
+      const modalEl = document.getElementById("modalInstalarApp");
+      if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnNativo = document.getElementById("btnPromptNativoAndroid");
+      if (btnNativo) {
+        btnNativo.addEventListener("click", async () => {
+          if (!deferredPromptPwa) return;
+          deferredPromptPwa.prompt();
+          await deferredPromptPwa.userChoice;
+          deferredPromptPwa = null;
+          document.getElementById("boxInstalacionDirecta").classList.add("d-none");
+        });
+      }
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
+  </script>
+  <div id="aerisModalBackdrop" class="aeris-dialog-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="aeris-dialog-card">
+      <div class="aeris-dialog-header">
+        <h5 id="aerisModalTitle" class="aeris-dialog-title">Aviso</h5>
+        <button type="button" id="aerisModalClose" class="aeris-dialog-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="aerisModalBody" class="aeris-dialog-body"></p>
+      <div id="aerisModalActions" class="aeris-dialog-actions"></div>
+    </div>
+  </div>
+
+</body>
+</html>
