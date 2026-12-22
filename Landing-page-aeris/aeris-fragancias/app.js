@@ -475,49 +475,250 @@ async function cargarCatalogoDesdeNube() {
 }
 
 function configurarFiltrosPagina(listaBase, carpetaDefault, idContenedor) {
-  let textoActual = "";
-  let marcaActual = "todos";
-  let ordenActual = "disponibles";
+  const estado = {
+    texto: "",
+    categoria: "todos",
+    marcas: new Set(),
+    tamanos: new Set(),
+    orden: "disponibles",
+    onResetText: () => {
+      estado.texto = "";
+      const b = document.getElementById("buscador");
+      if (b) b.value = "";
+    }
+  };
 
   function aplicarFiltros() {
     const filtrados = listaBase.filter((p) => {
       const coincideTexto =
-        textoActual === "" ||
-        (p.nombre || "").toLowerCase().includes(textoActual) ||
-        (p.inspiracion || "").toLowerCase().includes(textoActual) ||
-        (p.familia || "").toLowerCase().includes(textoActual) ||
-        (p.notas || "").toLowerCase().includes(textoActual) ||
-        (p.precio || "").toLowerCase().includes(textoActual);
+        estado.texto === "" ||
+        (p.nombre || "").toLowerCase().includes(estado.texto) ||
+        (p.inspiracion || "").toLowerCase().includes(estado.texto) ||
+        (p.familia || "").toLowerCase().includes(estado.texto) ||
+        (p.notas || "").toLowerCase().includes(estado.texto) ||
+        (p.precio || "").toLowerCase().includes(estado.texto);
 
-      const coincideMarca = marcaActual === "todos" || obtenerMarcaPerfume(p) === marcaActual;
-      return coincideTexto && coincideMarca;
+      const coincideMarca = estado.marcas.size === 0 || estado.marcas.has(obtenerMarcaPerfume(p));
+      const coincideTamano = estado.tamanos.size === 0 || estado.tamanos.has(obtenerTamanoMl(p));
+      return coincideTexto && coincideMarca && coincideTamano;
     });
 
-    renderizarCatalogo(filtrados, carpetaDefault, idContenedor, ordenActual);
+    const contenedor = document.getElementById(idContenedor);
+    if (!contenedor) return;
+
+    if (filtrados.length === 0) {
+      contenedor.innerHTML = `<p class="text-center py-5 col-12" style="color: var(--aeris-muted);">No se encontraron fragancias que coincidan con tu búsqueda o filtros.</p>`;
+      return;
+    }
+
+    const ordenada = ordenarInventarioTienda(filtrados, estado.orden);
+    contenedor.innerHTML = ordenada
+      .map((perfume) => {
+        const carp = perfume.carpeta || (perfume.genero === "mujer" ? "MUJER JPG" : carpetaDefault);
+        return crearCardHtml(perfume, carp, "col-12 col-sm-6 col-xl-4");
+      })
+      .join("");
+    vincularEventosModal(contenedor, ordenada, carpetaDefault);
   }
 
-  construirChipsMarcas(listaBase, "filtros-marca", (nuevaMarca) => {
-    marcaActual = nuevaMarca;
-    aplicarFiltros();
+  renderizarSidebarFiltros({
+    sidebarId: "sidebar-filtros-pagina",
+    listaBase,
+    mostrarCategorias: false,
+    estado,
+    onChange: aplicarFiltros
   });
 
   const buscador = document.getElementById("buscador");
   if (buscador) {
     buscador.addEventListener("input", (e) => {
-      textoActual = e.target.value.toLowerCase().trim();
-      aplicarFiltros();
-    });
-  }
-
-  const selectOrden = document.getElementById("ordenar-catalogo");
-  if (selectOrden) {
-    selectOrden.addEventListener("change", (e) => {
-      ordenActual = e.target.value || "disponibles";
+      estado.texto = e.target.value.toLowerCase().trim();
       aplicarFiltros();
     });
   }
 
   aplicarFiltros();
+}
+
+
+// Extraer tamaño en ml del nombre o archivo (ej: "x 100 ml", "X 120Ml", "x85 ml")
+function obtenerTamanoMl(perfume) {
+  const txt = `${perfume.nombre || ""} ${perfume.archivo || ""}`;
+  const match = txt.match(/(\d{2,3})\s*ml/i);
+  if (match) return `${match[1]} ml`;
+  return "Otro";
+}
+
+function obtenerNumeroMl(label) {
+  const m = String(label).match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : 9999;
+}
+
+function obtenerGeneroNormalizado(perfume) {
+  const g = (perfume.genero || "").toLowerCase().trim();
+  if (g === "unisex") return "unisex";
+  if (g === "mujer") return "mujer";
+  return "hombre";
+}
+
+function renderizarSidebarFiltros({
+  sidebarId,
+  listaBase,
+  mostrarCategorias = true,
+  estado,
+  onChange
+}) {
+  const el = document.getElementById(sidebarId);
+  if (!el) return;
+
+  // Conteos
+  const catCounts = { todos: listaBase.length, hombre: 0, mujer: 0, unisex: 0 };
+  const marcaCounts = {};
+  const mlCounts = {};
+
+  listaBase.forEach((p) => {
+    const g = obtenerGeneroNormalizado(p);
+    catCounts[g] = (catCounts[g] || 0) + 1;
+
+    const m = obtenerMarcaPerfume(p);
+    marcaCounts[m] = (marcaCounts[m] || 0) + 1;
+
+    const ml = obtenerTamanoMl(p);
+    mlCounts[ml] = (mlCounts[ml] || 0) + 1;
+  });
+
+  const marcasOrdenadas = [
+    ...DEFINICION_MARCAS.filter((m) => marcaCounts[m.id] > 0).map((m) => ({ id: m.id, label: m.label, count: marcaCounts[m.id] }))
+  ];
+  if (marcaCounts["otras_marcas"] > 0) {
+    marcasOrdenadas.push({ id: "otras_marcas", label: "✨ Otras Marcas", count: marcaCounts["otras_marcas"] });
+  }
+
+  const tamanosOrdenados = Object.keys(mlCounts).sort((a, b) => obtenerNumeroMl(a) - obtenerNumeroMl(b));
+
+  const categoriasHtml = mostrarCategorias
+    ? `
+      <div class="filtro-grupo">
+        <div class="filtro-grupo-titulo">Categorías</div>
+        <div class="filtro-cat-list">
+          <button type="button" class="filtro-cat-btn ${estado.categoria === "todos" ? "active" : ""}" data-cat="todos">
+            <span>TODOS</span><span class="filtro-count">(${catCounts.todos})</span>
+          </button>
+          <button type="button" class="filtro-cat-btn ${estado.categoria === "hombre" ? "active" : ""}" data-cat="hombre">
+            <span>HOMBRE</span><span class="filtro-count">(${catCounts.hombre})</span>
+          </button>
+          <button type="button" class="filtro-cat-btn ${estado.categoria === "mujer" ? "active" : ""}" data-cat="mujer">
+            <span>MUJER</span><span class="filtro-count">(${catCounts.mujer})</span>
+          </button>
+          <button type="button" class="filtro-cat-btn ${estado.categoria === "unisex" ? "active" : ""}" data-cat="unisex">
+            <span>UNISEX</span><span class="filtro-count">(${catCounts.unisex})</span>
+          </button>
+        </div>
+      </div>`
+    : "";
+
+  const marcasHtml = marcasOrdenadas
+    .map(
+      (m) => `
+      <label class="filtro-check-item">
+        <input type="checkbox" data-filtro-marca="${m.id}" ${estado.marcas.has(m.id) ? "checked" : ""}>
+        <span>${m.label}</span>
+        <span class="filtro-count">(${m.count})</span>
+      </label>`
+    )
+    .join("");
+
+  const tamanosHtml = tamanosOrdenados
+    .map(
+      (ml) => `
+      <label class="filtro-check-item">
+        <input type="checkbox" data-filtro-ml="${ml}" ${estado.tamanos.has(ml) ? "checked" : ""}>
+        <span>${ml}</span>
+        <span class="filtro-count">(${mlCounts[ml]})</span>
+      </label>`
+    )
+    .join("");
+
+  el.innerHTML = `
+    <div class="filtros-sidebar-header">
+      <h3 class="filtros-sidebar-title"><i class="bi bi-sliders me-1"></i> Filtros</h3>
+      <button type="button" class="btn-limpiar-sidebar" data-action="limpiar-todo">Limpiar</button>
+    </div>
+
+    ${categoriasHtml}
+
+    <div class="filtro-grupo">
+      <div class="filtro-grupo-titulo">Marca / Diseñador</div>
+      <div class="filtro-check-list">
+        ${marcasHtml}
+      </div>
+    </div>
+
+    <div class="filtro-grupo">
+      <div class="filtro-grupo-titulo">Tamaño</div>
+      <div class="filtro-check-list">
+        ${tamanosHtml}
+      </div>
+    </div>
+
+    <div class="filtro-grupo">
+      <div class="filtro-grupo-titulo">Precio</div>
+      <select class="form-select buscador-aeris form-select-sm" data-filtro-orden>
+        <option value="disponibles" ${estado.orden === "disponibles" ? "selected" : ""}>Destacados / En stock primero</option>
+        <option value="precio-asc" ${estado.orden === "precio-asc" ? "selected" : ""}>Menor a mayor</option>
+        <option value="precio-desc" ${estado.orden === "precio-desc" ? "selected" : ""}>Mayor a menor</option>
+        <option value="az" ${estado.orden === "az" ? "selected" : ""}>Nombre: A - Z</option>
+      </select>
+    </div>
+  `;
+
+  // Bind events
+  el.querySelectorAll("[data-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      estado.categoria = btn.getAttribute("data-cat") || "todos";
+      el.querySelectorAll("[data-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+      onChange();
+    });
+  });
+
+  el.querySelectorAll("[data-filtro-marca]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const m = chk.getAttribute("data-filtro-marca");
+      if (chk.checked) estado.marcas.add(m);
+      else estado.marcas.delete(m);
+      onChange();
+    });
+  });
+
+  el.querySelectorAll("[data-filtro-ml]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const ml = chk.getAttribute("data-filtro-ml");
+      if (chk.checked) estado.tamanos.add(ml);
+      else estado.tamanos.delete(ml);
+      onChange();
+    });
+  });
+
+  const selOrden = el.querySelector("[data-filtro-orden]");
+  if (selOrden) {
+    selOrden.addEventListener("change", (e) => {
+      estado.orden = e.target.value || "disponibles";
+      onChange();
+    });
+  }
+
+  const btnLimpiar = el.querySelector('[data-action="limpiar-todo"]');
+  if (btnLimpiar) {
+    btnLimpiar.addEventListener("click", () => {
+      estado.categoria = "todos";
+      estado.marcas.clear();
+      estado.tamanos.clear();
+      estado.orden = "disponibles";
+      if (estado.onResetText) estado.onResetText();
+      renderizarSidebarFiltros({ sidebarId, listaBase, mostrarCategorias, estado, onChange });
+      onChange();
+    });
+  }
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -553,70 +754,96 @@ document.addEventListener("DOMContentLoaded", async () => {
   iniciarBloquesEditoriales();
 
   const buscadorGlobal = document.getElementById("buscador-global");
-  const seccionResultadosGlobales = document.getElementById("seccion-resultados-globales");
   const contResultadosGlobales = document.getElementById("contenedor-resultados-globales");
   const contadorGlobales = document.getElementById("contador-resultados-globales");
   const btnLimpiarGlobal = document.getElementById("btnLimpiarGlobal");
+  const sidebarGlobal = document.getElementById("sidebar-filtros-global");
 
-  if (buscadorGlobal && seccionResultadosGlobales && contResultadosGlobales) {
-    let marcaGlobalActual = "todos";
-    let mostrarTodosGlobal = false;
+  if (contResultadosGlobales && sidebarGlobal) {
+    const estadoGlobal = {
+      texto: "",
+      categoria: "todos",
+      marcas: new Set(),
+      tamanos: new Set(),
+      orden: "disponibles",
+      onResetText: () => {
+        estadoGlobal.texto = "";
+        if (buscadorGlobal) buscadorGlobal.value = "";
+        if (btnLimpiarGlobal) btnLimpiarGlobal.classList.add("d-none");
+      }
+    };
 
     function ejecutarBusquedaGlobal() {
-      const q = buscadorGlobal.value.toLowerCase().trim();
-      if (q === "" && marcaGlobalActual === "todos" && !mostrarTodosGlobal) {
-        seccionResultadosGlobales.classList.add("d-none");
-        if (btnLimpiarGlobal) btnLimpiarGlobal.classList.add("d-none");
-        return;
+      estadoGlobal.texto = buscadorGlobal ? buscadorGlobal.value.toLowerCase().trim() : "";
+      if (btnLimpiarGlobal) {
+        const hayFiltro = estadoGlobal.texto !== "" || estadoGlobal.categoria !== "todos" || estadoGlobal.marcas.size > 0 || estadoGlobal.tamanos.size > 0;
+        btnLimpiarGlobal.classList.toggle("d-none", !hayFiltro);
       }
 
-      if (btnLimpiarGlobal) btnLimpiarGlobal.classList.remove("d-none");
-      seccionResultadosGlobales.classList.remove("d-none");
-
       const matches = todosCatalogo.filter((p) => {
+        const g = obtenerGeneroNormalizado(p);
+        const coincideCat = estadoGlobal.categoria === "todos" || g === estadoGlobal.categoria;
         const coincideTexto =
-          q === "" ||
-          (p.nombre || "").toLowerCase().includes(q) ||
-          (p.inspiracion || "").toLowerCase().includes(q) ||
-          (p.familia || "").toLowerCase().includes(q) ||
-          (p.notas || "").toLowerCase().includes(q) ||
-          (p.precio || "").toLowerCase().includes(q);
-        const coincideMarca = marcaGlobalActual === "todos" || obtenerMarcaPerfume(p) === marcaGlobalActual;
-        return coincideTexto && coincideMarca;
+          estadoGlobal.texto === "" ||
+          (p.nombre || "").toLowerCase().includes(estadoGlobal.texto) ||
+          (p.inspiracion || "").toLowerCase().includes(estadoGlobal.texto) ||
+          (p.familia || "").toLowerCase().includes(estadoGlobal.texto) ||
+          (p.notas || "").toLowerCase().includes(estadoGlobal.texto) ||
+          (p.precio || "").toLowerCase().includes(estadoGlobal.texto);
+        const coincideMarca = estadoGlobal.marcas.size === 0 || estadoGlobal.marcas.has(obtenerMarcaPerfume(p));
+        const coincideTamano = estadoGlobal.tamanos.size === 0 || estadoGlobal.tamanos.has(obtenerTamanoMl(p));
+        return coincideCat && coincideTexto && coincideMarca && coincideTamano;
       });
 
       if (contadorGlobales) contadorGlobales.textContent = matches.length;
-      renderizarCatalogo(matches, "HOMBRE JPG", "contenedor-resultados-globales");
+
+      if (matches.length === 0) {
+        contResultadosGlobales.innerHTML = `<p class="text-center py-5 col-12" style="color: var(--aeris-muted);">No se encontraron fragancias que coincidan con tu búsqueda o filtros.</p>`;
+        return;
+      }
+
+      const ordenada = ordenarInventarioTienda(matches, estadoGlobal.orden);
+      contResultadosGlobales.innerHTML = ordenada
+        .map((perfume) => {
+          const carp = perfume.carpeta || (perfume.genero === "mujer" ? "MUJER JPG" : "HOMBRE JPG");
+          return crearCardHtml(perfume, carp, "col-12 col-sm-6 col-xl-4");
+        })
+        .join("");
+      vincularEventosModal(contResultadosGlobales, ordenada, "HOMBRE JPG");
     }
 
-    construirChipsMarcas(todosCatalogo, "filtros-marca-global", (nuevaMarca) => {
-      marcaGlobalActual = nuevaMarca;
-      mostrarTodosGlobal = (nuevaMarca === "todos");
-      ejecutarBusquedaGlobal();
+    renderizarSidebarFiltros({
+      sidebarId: "sidebar-filtros-global",
+      listaBase: todosCatalogo,
+      mostrarCategorias: true,
+      estado: estadoGlobal,
+      onChange: ejecutarBusquedaGlobal
     });
 
-    buscadorGlobal.addEventListener("input", () => {
-      if (buscadorGlobal.value.trim() === "" && marcaGlobalActual === "todos") {
-        mostrarTodosGlobal = false;
-      }
-      ejecutarBusquedaGlobal();
-    });
+    if (buscadorGlobal) {
+      buscadorGlobal.addEventListener("input", ejecutarBusquedaGlobal);
+    }
 
     if (btnLimpiarGlobal) {
       btnLimpiarGlobal.addEventListener("click", () => {
-        buscadorGlobal.value = "";
-        marcaGlobalActual = "todos";
-        mostrarTodosGlobal = false;
-        const wrapGlobal = document.getElementById("filtros-marca-global");
-        if (wrapGlobal) {
-          wrapGlobal.querySelectorAll(".chip-aroma").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-marca") === "todos");
-          });
-        }
+        estadoGlobal.texto = "";
+        estadoGlobal.categoria = "todos";
+        estadoGlobal.marcas.clear();
+        estadoGlobal.tamanos.clear();
+        estadoGlobal.orden = "disponibles";
+        if (buscadorGlobal) buscadorGlobal.value = "";
+        renderizarSidebarFiltros({
+          sidebarId: "sidebar-filtros-global",
+          listaBase: todosCatalogo,
+          mostrarCategorias: true,
+          estado: estadoGlobal,
+          onChange: ejecutarBusquedaGlobal
+        });
         ejecutarBusquedaGlobal();
-        buscadorGlobal.focus();
       });
     }
+
+    ejecutarBusquedaGlobal();
   }
 
   if (contDestacados) {
@@ -788,10 +1015,10 @@ function iniciarBloquesEditoriales() {
   document.querySelectorAll("[data-marca-filtro]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const marca = btn.getAttribute("data-marca-filtro");
-      const chip = document.querySelector(`#filtros-marca-global .chip-aroma[data-marca="${marca}"]`);
-      if (chip) {
-        chip.click();
-        chip.scrollIntoView({ behavior: "smooth", block: "center" });
+      const chk = document.querySelector(`#sidebar-filtros-global input[data-filtro-marca="${marca}"]`);
+      if (chk) {
+        if (!chk.checked) chk.click();
+        chk.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     });
   });

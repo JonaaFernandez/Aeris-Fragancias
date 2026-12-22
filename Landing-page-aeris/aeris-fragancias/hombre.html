@@ -44,33 +44,35 @@
   </nav>
 
   <main class="container my-5">
-    <div class="row align-items-center mb-3 g-3">
-      <div class="col-lg-5">
+    <div class="row align-items-center mb-4 g-3">
+      <div class="col-lg-6">
         <h1 class="display-5 mb-1">Fragancias Masculinas</h1>
-        <p class="mb-0" style="color: var(--aeris-muted);">Filtrá por marca inspirada o buscá tu fragancia favorita.</p>
+        <p class="mb-0" style="color: var(--aeris-muted);">Filtrá por marca, tamaño en ml o precio.</p>
       </div>
-      <div class="col-md-7 col-lg-4">
-        <input type="text" id="buscador" class="form-control form-control-lg buscador-aeris" placeholder="Buscar perfume o marca (ej: Sauvage, 212)...">
-      </div>
-      <div class="col-md-5 col-lg-3">
-        <select id="ordenar-catalogo" class="form-select form-select-lg buscador-aeris" aria-label="Ordenar catálogo">
-          <option value="disponibles">Ordenar: En stock primero</option>
-          <option value="precio-asc">Precio: Menor a mayor</option>
-          <option value="precio-desc">Precio: Mayor a menor</option>
-          <option value="az">Nombre: A - Z</option>
-        </select>
+      <div class="col-lg-6">
+        <div class="input-group input-group-lg">
+          <span class="input-group-text buscador-aeris border-end-0" style="color: var(--aeris-gold);">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" id="buscador" class="form-control buscador-aeris border-start-0" placeholder="Buscar perfume o marca...">
+        </div>
       </div>
     </div>
 
-    <!-- FILTROS VISIBLES POR MARCA / DISEÑADOR -->
-    <div class="mb-4">
-      <small class="d-block mb-2 text-uppercase" style="color: var(--aeris-muted); letter-spacing: 0.8px; font-size: 0.75rem;">
-        <i class="bi bi-tags me-1" style="color: var(--aeris-gold);"></i> Filtrar por Marca / Casa de Diseñador:
-      </small>
-      <div class="chips-aroma-wrap" id="filtros-marca"></div>
+    <div class="d-lg-none mb-3">
+      <button class="btn btn-outline-aeris w-100" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiltrosPagina" aria-expanded="false">
+        <i class="bi bi-sliders me-2"></i>Mostrar / Ocultar Filtros
+      </button>
     </div>
 
-    <div class="row g-4" id="contenedor-hombre"></div>
+    <div class="row g-4 align-items-start">
+      <aside class="col-lg-3 collapse d-lg-block" id="collapseFiltrosPagina">
+        <div class="filtros-sidebar" id="sidebar-filtros-pagina"></div>
+      </aside>
+      <div class="col-lg-9">
+        <div class="row g-4" id="contenedor-hombre"></div>
+      </div>
+    </div>
   </main>
 
   <!-- MODAL DETALLE DE PERFUME -->

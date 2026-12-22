@@ -69,29 +69,42 @@
     </button>
   </div>
 
-  <!-- BUSCADOR GLOBAL EN TODO EL CATÁLOGO -->
-  <section class="container mt-5">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
+  <!-- CATÁLOGO COMPLETO CON FILTROS A LA IZQUIERDA -->
+  <section class="container mt-5" id="seccion-catalogo-global">
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-9">
         <div class="input-group input-group-lg">
           <span class="input-group-text buscador-aeris border-end-0" style="color: var(--aeris-gold);">
             <i class="bi bi-search"></i>
           </span>
-          <input type="text" id="buscador-global" class="form-control buscador-aeris border-start-0" placeholder="Buscá en todo el catálogo por nombre o marca (ej: One Million, Yara, Sauvage, 212)...">
+          <input type="text" id="buscador-global" class="form-control buscador-aeris border-start-0" placeholder="Buscá en todo el catálogo por nombre, marca o nota (ej: One Million, Yara, Sauvage)...">
           <button type="button" id="btnLimpiarGlobal" class="btn btn-outline-aeris d-none">Limpiar</button>
         </div>
-        <div class="chips-aroma-wrap justify-content-center mt-3" id="filtros-marca-global"></div>
       </div>
     </div>
 
-    <!-- Resultados del buscador global (aparece al escribir o filtrar) -->
-    <div id="seccion-resultados-globales" class="mt-4 d-none">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="h4 mb-0">Resultados en todo el catálogo (<span id="contador-resultados-globales">0</span>)</h3>
-      </div>
-      <div class="row g-4" id="contenedor-resultados-globales"></div>
-      <hr class="my-5" style="border-color: rgba(235, 211, 158, 0.25);">
+    <!-- Botón de filtros visible solo en celular -->
+    <div class="d-lg-none mb-3">
+      <button class="btn btn-outline-aeris w-100" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiltrosGlobal" aria-expanded="false" aria-controls="collapseFiltrosGlobal">
+        <i class="bi bi-sliders me-2"></i>Mostrar / Ocultar Filtros
+      </button>
     </div>
+
+    <div class="row g-4 align-items-start">
+      <!-- SIDEBAR IZQUIERDA -->
+      <aside class="col-lg-3 collapse d-lg-block" id="collapseFiltrosGlobal">
+        <div class="filtros-sidebar" id="sidebar-filtros-global"></div>
+      </aside>
+
+      <!-- GRILLA DE RESULTADOS DERECHA -->
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <h2 class="h4 mb-0" id="titulo-resultados-globales">Catálogo Completo (<span id="contador-resultados-globales">0</span>)</h2>
+        </div>
+        <div class="row g-4" id="contenedor-resultados-globales"></div>
+      </div>
+    </div>
+    <hr class="my-5" style="border-color: rgba(235, 211, 158, 0.25);">
   </section>
 
   <!-- DESTACADOS EN STOCK -->

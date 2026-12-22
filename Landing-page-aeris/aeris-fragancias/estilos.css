@@ -473,3 +473,162 @@ footer.bg-aeris {
   background-color: var(--aeris-gold);
   color: var(--aeris-bg);
 }
+
+/* ===== PANEL LATERAL DE FILTROS (ESTILO E-COMMERCE) ===== */
+.filtros-sidebar {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.22);
+  border-radius: 14px;
+  padding: 20px;
+  position: sticky;
+  top: 96px;
+}
+
+.filtros-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(235, 211, 158, 0.18);
+}
+
+.filtros-sidebar-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--aeris-gold);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.filtro-grupo {
+  margin-bottom: 20px;
+}
+
+.filtro-grupo:last-child {
+  margin-bottom: 0;
+}
+
+.filtro-grupo-titulo {
+  color: var(--aeris-gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.filtro-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filtro-cat-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--aeris-text);
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.filtro-cat-btn:hover {
+  background-color: rgba(235, 211, 158, 0.08);
+  color: var(--aeris-gold);
+}
+
+.filtro-cat-btn.active {
+  background-color: rgba(235, 211, 158, 0.16);
+  border-color: rgba(235, 211, 158, 0.45);
+  color: var(--aeris-gold);
+  font-weight: 600;
+}
+
+.filtro-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.filtro-check-list::-webkit-scrollbar {
+  width: 5px;
+}
+.filtro-check-list::-webkit-scrollbar-thumb {
+  background: rgba(235, 211, 158, 0.3);
+  border-radius: 4px;
+}
+
+.filtro-check-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: var(--aeris-text);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.filtro-check-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  border: 1.5px solid rgba(235, 211, 158, 0.55);
+  border-radius: 4px;
+  background-color: rgba(19, 36, 34, 0.8);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: all 0.18s ease;
+}
+
+.filtro-check-item input[type="checkbox"]:checked {
+  background-color: var(--aeris-gold);
+  border-color: var(--aeris-gold);
+}
+
+.filtro-check-item input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #132422;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.filtro-count {
+  color: var(--aeris-muted);
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+.btn-limpiar-sidebar {
+  background: transparent;
+  border: none;
+  color: var(--aeris-muted);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-limpiar-sidebar:hover {
+  color: var(--aeris-gold);
+}
+
+@media (max-width: 991.98px) {
+  .filtros-sidebar {
+    position: static;
+  }
+}
