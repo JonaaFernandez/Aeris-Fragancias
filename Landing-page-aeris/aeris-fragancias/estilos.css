@@ -121,7 +121,6 @@ footer.bg-aeris {
   background-color: #ffffff;
 }
 
-/* Fotos más aireadas sin cortar tapas */
 .perfume-img-wrap img {
   height: 260px;
   width: 100%;
@@ -266,7 +265,6 @@ footer.bg-aeris {
   transform: translateY(-3px) scale(1.04);
 }
 
-/* Transición suave para los perfumes destacados */
 #contenedor-destacados {
   transition: opacity 0.45s ease, transform 0.45s ease;
   opacity: 1;
@@ -278,7 +276,6 @@ footer.bg-aeris {
   transform: translateY(10px);
 }
 
-/* Estilos para estado AGOTADO / SIN STOCK */
 .card-perfume.perfume-agotado {
   opacity: 0.85;
   border-color: rgba(220, 83, 83, 0.45);
@@ -305,7 +302,6 @@ footer.bg-aeris {
   z-index: 3;
 }
 
-/* Badge promo con efecto shimmer muy sutil */
 .badge-promo {
   position: absolute;
   top: 12px;
@@ -342,7 +338,6 @@ footer.bg-aeris {
   border-color: var(--aeris-gold);
 }
 
-/* Tarjetas editoriales "Encontrá tu aroma ideal" */
 .editorial-card {
   background: linear-gradient(145deg, rgba(27, 49, 46, 0.95) 0%, rgba(19, 36, 34, 0.98) 100%);
   border: 1px solid rgba(235, 211, 158, 0.26);
@@ -376,7 +371,6 @@ footer.bg-aeris {
   margin-bottom: 8px;
 }
 
-/* Botones del Quiz de Regalo */
 .quiz-option-btn {
   background-color: rgba(19, 36, 34, 0.72);
   border: 1px solid rgba(235, 211, 158, 0.32);
@@ -394,7 +388,6 @@ footer.bg-aeris {
   transform: translateY(-2px);
 }
 
-/* Chips de filtro por perfil olfativo / ocasión */
 .chips-aroma-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -426,7 +419,6 @@ footer.bg-aeris {
   font-weight: 600;
 }
 
-/* Banner comercial Tandil / Regalos */
 .banner-tandil-box {
   background: linear-gradient(135deg, rgba(27, 49, 46, 0.95) 0%, rgba(19, 36, 34, 0.98) 100%);
   border: 1px solid rgba(235, 211, 158, 0.32);
@@ -474,7 +466,7 @@ footer.bg-aeris {
   color: var(--aeris-bg);
 }
 
-/* ===== PANEL LATERAL DE FILTROS (ESTILO E-COMMERCE) ===== */
+/* ===== PANEL LATERAL DE FILTROS ===== */
 .filtros-sidebar {
   background-color: var(--aeris-card);
   border: 1px solid rgba(235, 211, 158, 0.22);
@@ -625,6 +617,182 @@ footer.bg-aeris {
 
 .btn-limpiar-sidebar:hover {
   color: var(--aeris-gold);
+}
+
+/* ===== PANEL ADMIN: TARJETAS, PESTAÑAS, TABLAS Y MINIATURAS ===== */
+.admin-card {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.stat-pill {
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.25);
+  border-radius: 12px;
+  padding: 16px 18px;
+  height: 100%;
+}
+
+.nav-pills-aeris .nav-link {
+  background-color: var(--aeris-card);
+  color: var(--aeris-text) !important;
+  border: 1px solid rgba(235, 211, 158, 0.28);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.nav-pills-aeris .nav-link:hover {
+  border-color: var(--aeris-gold);
+  color: var(--aeris-gold) !important;
+}
+
+.nav-pills-aeris .nav-link.active {
+  background-color: var(--aeris-gold) !important;
+  color: var(--aeris-bg) !important;
+  border-color: var(--aeris-gold);
+}
+
+.table-aeris,
+.table-aeris thead,
+.table-aeris tbody,
+.table-aeris tr,
+.table-aeris th,
+.table-aeris td {
+  background-color: var(--aeris-card) !important;
+  color: var(--aeris-text) !important;
+  border-color: rgba(235, 211, 158, 0.16) !important;
+  vertical-align: middle;
+}
+
+.table-aeris thead th {
+  color: var(--aeris-gold) !important;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+  border-bottom-width: 1px !important;
+}
+
+.thumb-admin {
+  width: 60px;
+  height: 60px;
+  max-width: 60px;
+  max-height: 60px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 4px;
+  border: 1px solid rgba(235, 211, 158, 0.3);
+  display: block;
+}
+
+.preview-upload-img {
+  width: 84px;
+  height: 84px;
+  max-width: 84px;
+  max-height: 84px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 6px;
+  border: 1px solid rgba(235, 211, 158, 0.35);
+}
+
+.precio-inline-input {
+  background-color: rgba(19, 36, 34, 0.85) !important;
+  color: var(--aeris-gold) !important;
+  border-color: rgba(235, 211, 158, 0.35) !important;
+  font-weight: 600;
+}
+
+.estado-select {
+  min-width: 145px;
+  font-weight: 600;
+  border-color: rgba(235, 211, 158, 0.35) !important;
+}
+
+.estado-select.estado-disponible {
+  background-color: rgba(25, 135, 84, 0.18) !important;
+  color: #75e6a8 !important;
+}
+
+.estado-select.estado-agotado {
+  background-color: rgba(185, 28, 28, 0.24) !important;
+  color: #ff9b9b !important;
+}
+
+.estado-select.estado-oculto {
+  background-color: rgba(163, 179, 176, 0.16) !important;
+  color: var(--aeris-muted) !important;
+}
+
+/* Modal de confirmación/alerta usado en admin.js */
+.aeris-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background-color: rgba(6, 13, 12, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.aeris-dialog-backdrop.is-open {
+  display: flex;
+  opacity: 1;
+}
+
+.aeris-dialog-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--aeris-card);
+  border: 1px solid rgba(235, 211, 158, 0.4);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.aeris-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.aeris-dialog-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  color: var(--aeris-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aeris-dialog-close {
+  background: transparent;
+  border: none;
+  color: var(--aeris-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.aeris-dialog-body {
+  color: var(--aeris-text);
+  font-size: 0.94rem;
+  margin-bottom: 18px;
+}
+
+.aeris-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 @media (max-width: 991.98px) {
