@@ -2,6 +2,7 @@ const CACHE_NAME = "aeris-admin-pwa-v1";
 const STATIC_ASSETS = [
   "./admin.html",
   "./admin.js",
+  "./pwa-admin.js",
   "./app.js",
   "./estilos.css",
   "./firebase-config.js",
